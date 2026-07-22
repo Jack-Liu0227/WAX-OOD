@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use alloy-wax, please cite this software and the WaX method paper."
+title: "alloy-wax: Explainable Wasserstein analysis for alloy dataset shifts"
+type: software
+version: 0.1.0
+date-released: 2026-07-16
+license: MIT
+authors:
+  - name: "alloy-wax contributors"
+references:
+  - type: article
+    title: "Wasserstein Distances Made Explainable: Insights Into Dataset Shifts and Transport Phenomena"
+    authors:
+      - family-names: Naumann
+        given-names: Philip
+      - family-names: Kauffmann
+        given-names: Jacob
+      - family-names: Montavon
+        given-names: Grégoire
+    year: 2026
+    doi: "10.1109/TPAMI.2026.3656947"
+    identifiers:
+      - type: other
+        value: "arXiv:2505.06123"
+
