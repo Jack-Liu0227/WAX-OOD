@@ -31,6 +31,9 @@ class PreprocessConfig:
 
     scaler: str | Any = "standard"
     missing: str | Any = "raise"
+    fit_scope: str = "joint"
+    variance_floor_abs: float = 0.0
+    variance_floor_rel: float = 0.0
     custom_scaler: Any | None = None
     custom_imputer: Any | None = None
 
@@ -39,6 +42,12 @@ class PreprocessConfig:
             raise ValueError("scaler must be one of none, standard, robust, minmax, custom, or an object")
         if isinstance(self.missing, str) and self.missing not in {"raise", "drop", "median", "custom"}:
             raise ValueError("missing must be one of raise, drop, median, custom, or an object")
+        if self.fit_scope not in {"joint", "train"}:
+            raise ValueError("fit_scope must be 'joint' or 'train'")
+        if not math.isfinite(float(self.variance_floor_abs)) or self.variance_floor_abs < 0:
+            raise ValueError("variance_floor_abs must be finite and non-negative")
+        if not math.isfinite(float(self.variance_floor_rel)) or self.variance_floor_rel < 0:
+            raise ValueError("variance_floor_rel must be finite and non-negative")
         if self.scaler == "custom" and self.custom_scaler is None:
             raise ValueError("custom_scaler is required when scaler='custom'")
         if self.missing == "custom" and self.custom_imputer is None:
@@ -54,7 +63,7 @@ class OTConfig:
     q: float = 2.0
     reg: float | None = None
     tol: float = 1e-8
-    max_iter: int = 10_000
+    max_iter: int = 1_000_000
 
     def __post_init__(self) -> None:
         if self.solver not in {"exact", "sinkhorn"}:
@@ -77,6 +86,7 @@ class AttributionConfig:
     alpha: float | None = None
     beta: float | None = None
     max_dense_bytes: int = 1 << 30
+    mode: str = "gradient"
 
     def __post_init__(self) -> None:
         if self.alpha is not None:
@@ -85,6 +95,8 @@ class AttributionConfig:
             object.__setattr__(self, "beta", _validate_order("beta", self.beta))
         if self.max_dense_bytes <= 0:
             raise ValueError("max_dense_bytes must be positive")
+        if self.mode not in {"gradient", "coupling_conditioned"}:
+            raise ValueError("mode must be 'gradient' or 'coupling_conditioned'")
 
 
 @dataclass(frozen=True)

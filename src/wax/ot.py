@@ -83,13 +83,26 @@ def solve_transport(
     cost_tensor = pairwise_cost(source, target, p=config.p, q=config.q, device=device)
     if config.solver == "exact":
         cost = cost_tensor.detach().cpu().numpy()
-        coupling, log = pot.emd(
-            np.asarray(source_weights, dtype=float),
-            np.asarray(target_weights, dtype=float),
-            cost,
-            numItermax=config.max_iter,
-            log=True,
+        with warnings.catch_warnings(record=True) as solver_warnings:
+            warnings.simplefilter("always")
+            coupling, log = pot.emd(
+                np.asarray(source_weights, dtype=float),
+                np.asarray(target_weights, dtype=float),
+                cost,
+                numItermax=config.max_iter,
+                log=True,
+            )
+        convergence_warning = next(
+            (
+                warning
+                for warning in solver_warnings
+                if "numitermax" in str(warning.message).lower()
+                or "before optimality" in str(warning.message).lower()
+            ),
+            None,
         )
+        if convergence_warning is not None:
+            raise TransportConvergenceError(str(convergence_warning.message))
         metadata = {"solver": "exact", "device": "cpu", "solver_log": log}
     else:
         a = torch.as_tensor(source_weights, dtype=torch.float64, device=cost_tensor.device)

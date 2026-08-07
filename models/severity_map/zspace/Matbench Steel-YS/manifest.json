@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "task_id": "Matbench Steel-YS",
+  "task_key": "MatbenchSteels__matbench_steels_ood__yield strength",
+  "alloy": "MatbenchSteels",
+  "dataset": "matbench_steels_ood",
+  "target": "yield strength",
+  "n_samples": 312,
+  "input_dimension": 14,
+  "feature_columns": [
+    "Al(at%)",
+    "C(at%)",
+    "Co(at%)",
+    "Cr(at%)",
+    "Fe(at%)",
+    "Mn(at%)",
+    "Mo(at%)",
+    "N(at%)",
+    "Nb(at%)",
+    "Ni(at%)",
+    "Si(at%)",
+    "Ti(at%)",
+    "V(at%)",
+    "W(at%)"
+  ],
+  "input_sha256": "4ed4577b451d3f05664ae12b5afc0ad3d7480f96772ce0611557437c77d5e9e0",
+  "coordinate_sha256": "dfaad7b698d60d752f3c235fac67a0ca467e73bc378cdb642cc04e093c3653ac",
+  "parameters": {
+    "standard_scaler": {},
+    "pca": {
+      "n_components": 14,
+      "random_state": 42
+    },
+    "tsne": {
+      "n_components": 2,
+      "perplexity": 30.0,
+      "init": "pca",
+      "learning_rate": "auto",
+      "random_state": 42
+    }
+  },
+  "settings": {
+    "pca_max_components": 20,
+    "n_components": 2,
+    "perplexity_max": 30.0,
+    "init": "pca",
+    "learning_rate": "auto",
+    "random_state": 42,
+    "expected_python_version": "3.10.18",
+    "expected_sklearn_version": "1.6.1",
+    "legacy_tolerance": 1e-05
+  },
+  "dependencies": {
+    "python": "3.10.18",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.15.3",
+    "joblib": "1.5.1",
+    "POT": "0.9.7",
+    "torch": "2.6.0+cu124"
+  },
+  "platform": "Windows-10-10.0.26200-SP0",
+  "python_executable": "C:\\Users\\HK\\miniconda3\\envs\\llm\\python.exe",
+  "trace_sources": [
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\MatbenchSteels\\matbench_steels_ood\\yield strength\\loco\\folds\\fold_0\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "59d4fdb2dd0ce63736842445a29fb291eef5b560dc91dabdc3682a920df8a7ae",
+      "content_sha256": "4ed4577b451d3f05664ae12b5afc0ad3d7480f96772ce0611557437c77d5e9e0"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\MatbenchSteels\\matbench_steels_ood\\yield strength\\loco\\folds\\fold_1\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "59d4fdb2dd0ce63736842445a29fb291eef5b560dc91dabdc3682a920df8a7ae",
+      "content_sha256": "4ed4577b451d3f05664ae12b5afc0ad3d7480f96772ce0611557437c77d5e9e0"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\MatbenchSteels\\matbench_steels_ood\\yield strength\\loco\\folds\\fold_2\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "59d4fdb2dd0ce63736842445a29fb291eef5b560dc91dabdc3682a920df8a7ae",
+      "content_sha256": "4ed4577b451d3f05664ae12b5afc0ad3d7480f96772ce0611557437c77d5e9e0"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\MatbenchSteels\\matbench_steels_ood\\yield strength\\loco\\folds\\fold_3\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "59d4fdb2dd0ce63736842445a29fb291eef5b560dc91dabdc3682a920df8a7ae",
+      "content_sha256": "4ed4577b451d3f05664ae12b5afc0ad3d7480f96772ce0611557437c77d5e9e0"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\MatbenchSteels\\matbench_steels_ood\\yield strength\\loco\\folds\\fold_4\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "59d4fdb2dd0ce63736842445a29fb291eef5b560dc91dabdc3682a920df8a7ae",
+      "content_sha256": "4ed4577b451d3f05664ae12b5afc0ad3d7480f96772ce0611557437c77d5e9e0"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\MatbenchSteels\\matbench_steels_ood\\yield strength\\random_cv_baseline\\folds\\fold_0\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "59d4fdb2dd0ce63736842445a29fb291eef5b560dc91dabdc3682a920df8a7ae",
+      "content_sha256": "4ed4577b451d3f05664ae12b5afc0ad3d7480f96772ce0611557437c77d5e9e0"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\MatbenchSteels\\matbench_steels_ood\\yield strength\\random_cv_baseline\\folds\\fold_1\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "59d4fdb2dd0ce63736842445a29fb291eef5b560dc91dabdc3682a920df8a7ae",
+      "content_sha256": "4ed4577b451d3f05664ae12b5afc0ad3d7480f96772ce0611557437c77d5e9e0"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\MatbenchSteels\\matbench_steels_ood\\yield strength\\random_cv_baseline\\folds\\fold_2\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "59d4fdb2dd0ce63736842445a29fb291eef5b560dc91dabdc3682a920df8a7ae",
+      "content_sha256": "4ed4577b451d3f05664ae12b5afc0ad3d7480f96772ce0611557437c77d5e9e0"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\MatbenchSteels\\matbench_steels_ood\\yield strength\\random_cv_baseline\\folds\\fold_3\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "59d4fdb2dd0ce63736842445a29fb291eef5b560dc91dabdc3682a920df8a7ae",
+      "content_sha256": "4ed4577b451d3f05664ae12b5afc0ad3d7480f96772ce0611557437c77d5e9e0"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\MatbenchSteels\\matbench_steels_ood\\yield strength\\random_cv_baseline\\folds\\fold_4\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "59d4fdb2dd0ce63736842445a29fb291eef5b560dc91dabdc3682a920df8a7ae",
+      "content_sha256": "4ed4577b451d3f05664ae12b5afc0ad3d7480f96772ce0611557437c77d5e9e0"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\MatbenchSteels\\matbench_steels_ood\\yield strength\\sparse_x_cluster\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "59d4fdb2dd0ce63736842445a29fb291eef5b560dc91dabdc3682a920df8a7ae",
+      "content_sha256": "4ed4577b451d3f05664ae12b5afc0ad3d7480f96772ce0611557437c77d5e9e0"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\MatbenchSteels\\matbench_steels_ood\\yield strength\\sparse_x_single\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "59d4fdb2dd0ce63736842445a29fb291eef5b560dc91dabdc3682a920df8a7ae",
+      "content_sha256": "4ed4577b451d3f05664ae12b5afc0ad3d7480f96772ce0611557437c77d5e9e0"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\MatbenchSteels\\matbench_steels_ood\\yield strength\\sparse_y_cluster\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "59d4fdb2dd0ce63736842445a29fb291eef5b560dc91dabdc3682a920df8a7ae",
+      "content_sha256": "4ed4577b451d3f05664ae12b5afc0ad3d7480f96772ce0611557437c77d5e9e0"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\MatbenchSteels\\matbench_steels_ood\\yield strength\\sparse_y_single\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "59d4fdb2dd0ce63736842445a29fb291eef5b560dc91dabdc3682a920df8a7ae",
+      "content_sha256": "4ed4577b451d3f05664ae12b5afc0ad3d7480f96772ce0611557437c77d5e9e0"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\MatbenchSteels\\matbench_steels_ood\\yield strength\\target_extrapolation\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "59d4fdb2dd0ce63736842445a29fb291eef5b560dc91dabdc3682a920df8a7ae",
+      "content_sha256": "4ed4577b451d3f05664ae12b5afc0ad3d7480f96772ce0611557437c77d5e9e0"
+    }
+  ],
+  "master_data": {
+    "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\datasets\\matbench_convert\\matbench_steels_ood.csv",
+    "sha256": "859d1e944f0ee2c52ea9ff21fa4f1e3ef10f403293b1a37e46f0453224bcb836"
+  },
+  "assets": {
+    "model": "model.joblib",
+    "coordinates": "coordinates.csv",
+    "manifest": "manifest.json"
+  }
+}

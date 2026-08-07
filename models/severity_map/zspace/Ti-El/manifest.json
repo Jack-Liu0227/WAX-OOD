@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "task_id": "Ti-El",
+  "task_key": "Ti__titanium__El(%)",
+  "alloy": "Ti",
+  "dataset": "titanium",
+  "target": "El(%)",
+  "n_samples": 233,
+  "input_dimension": 15,
+  "feature_columns": [
+    "Al(wt%)",
+    "Cr(wt%)",
+    "Fe(wt%)",
+    "Mo(wt%)",
+    "Nb(wt%)",
+    "Sn(wt%)",
+    "Ti(wt%)",
+    "V(wt%)",
+    "Zr(wt%)",
+    "Solution Temperature(℃)",
+    "Solution Time(h)",
+    "Aging Temperature(℃)",
+    "Aging Time(h)",
+    "Thermo-Mechanical Treatment Temperature(℃)",
+    "Deformation(%)"
+  ],
+  "input_sha256": "c8c66c2a57051a96dfa47a332ea1b3f7f363152e13aecd0d57af35b5d73e941c",
+  "coordinate_sha256": "13253a6f052623134a872c76ad1da9955b77100c628f6c6af84277d642a544c1",
+  "parameters": {
+    "standard_scaler": {},
+    "pca": {
+      "n_components": 15,
+      "random_state": 42
+    },
+    "tsne": {
+      "n_components": 2,
+      "perplexity": 30.0,
+      "init": "pca",
+      "learning_rate": "auto",
+      "random_state": 42
+    }
+  },
+  "settings": {
+    "pca_max_components": 20,
+    "n_components": 2,
+    "perplexity_max": 30.0,
+    "init": "pca",
+    "learning_rate": "auto",
+    "random_state": 42,
+    "expected_python_version": "3.10.18",
+    "expected_sklearn_version": "1.6.1",
+    "legacy_tolerance": 1e-05
+  },
+  "dependencies": {
+    "python": "3.10.18",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.15.3",
+    "joblib": "1.5.1",
+    "POT": "0.9.7",
+    "torch": "2.6.0+cu124"
+  },
+  "platform": "Windows-10-10.0.26200-SP0",
+  "python_executable": "C:\\Users\\HK\\miniconda3\\envs\\llm\\python.exe",
+  "trace_sources": [
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\Ti\\titanium\\El(%)\\loco\\folds\\fold_0\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "b0ecf7c99ab807144d6ce83cc7839e0aa7efa9dd3507655d177f34f8bbb9d551",
+      "content_sha256": "c8c66c2a57051a96dfa47a332ea1b3f7f363152e13aecd0d57af35b5d73e941c"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\Ti\\titanium\\El(%)\\loco\\folds\\fold_1\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "b0ecf7c99ab807144d6ce83cc7839e0aa7efa9dd3507655d177f34f8bbb9d551",
+      "content_sha256": "c8c66c2a57051a96dfa47a332ea1b3f7f363152e13aecd0d57af35b5d73e941c"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\Ti\\titanium\\El(%)\\loco\\folds\\fold_2\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "b0ecf7c99ab807144d6ce83cc7839e0aa7efa9dd3507655d177f34f8bbb9d551",
+      "content_sha256": "c8c66c2a57051a96dfa47a332ea1b3f7f363152e13aecd0d57af35b5d73e941c"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\Ti\\titanium\\El(%)\\loco\\folds\\fold_3\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "b0ecf7c99ab807144d6ce83cc7839e0aa7efa9dd3507655d177f34f8bbb9d551",
+      "content_sha256": "c8c66c2a57051a96dfa47a332ea1b3f7f363152e13aecd0d57af35b5d73e941c"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\Ti\\titanium\\El(%)\\loco\\folds\\fold_4\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "b0ecf7c99ab807144d6ce83cc7839e0aa7efa9dd3507655d177f34f8bbb9d551",
+      "content_sha256": "c8c66c2a57051a96dfa47a332ea1b3f7f363152e13aecd0d57af35b5d73e941c"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\Ti\\titanium\\El(%)\\random_cv_baseline\\folds\\fold_0\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "b0ecf7c99ab807144d6ce83cc7839e0aa7efa9dd3507655d177f34f8bbb9d551",
+      "content_sha256": "c8c66c2a57051a96dfa47a332ea1b3f7f363152e13aecd0d57af35b5d73e941c"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\Ti\\titanium\\El(%)\\random_cv_baseline\\folds\\fold_1\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "b0ecf7c99ab807144d6ce83cc7839e0aa7efa9dd3507655d177f34f8bbb9d551",
+      "content_sha256": "c8c66c2a57051a96dfa47a332ea1b3f7f363152e13aecd0d57af35b5d73e941c"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\Ti\\titanium\\El(%)\\random_cv_baseline\\folds\\fold_2\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "b0ecf7c99ab807144d6ce83cc7839e0aa7efa9dd3507655d177f34f8bbb9d551",
+      "content_sha256": "c8c66c2a57051a96dfa47a332ea1b3f7f363152e13aecd0d57af35b5d73e941c"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\Ti\\titanium\\El(%)\\random_cv_baseline\\folds\\fold_3\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "b0ecf7c99ab807144d6ce83cc7839e0aa7efa9dd3507655d177f34f8bbb9d551",
+      "content_sha256": "c8c66c2a57051a96dfa47a332ea1b3f7f363152e13aecd0d57af35b5d73e941c"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\Ti\\titanium\\El(%)\\random_cv_baseline\\folds\\fold_4\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "b0ecf7c99ab807144d6ce83cc7839e0aa7efa9dd3507655d177f34f8bbb9d551",
+      "content_sha256": "c8c66c2a57051a96dfa47a332ea1b3f7f363152e13aecd0d57af35b5d73e941c"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\Ti\\titanium\\El(%)\\sparse_x_cluster\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "b0ecf7c99ab807144d6ce83cc7839e0aa7efa9dd3507655d177f34f8bbb9d551",
+      "content_sha256": "c8c66c2a57051a96dfa47a332ea1b3f7f363152e13aecd0d57af35b5d73e941c"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\Ti\\titanium\\El(%)\\sparse_x_single\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "b0ecf7c99ab807144d6ce83cc7839e0aa7efa9dd3507655d177f34f8bbb9d551",
+      "content_sha256": "c8c66c2a57051a96dfa47a332ea1b3f7f363152e13aecd0d57af35b5d73e941c"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\Ti\\titanium\\El(%)\\sparse_y_cluster\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "b0ecf7c99ab807144d6ce83cc7839e0aa7efa9dd3507655d177f34f8bbb9d551",
+      "content_sha256": "c8c66c2a57051a96dfa47a332ea1b3f7f363152e13aecd0d57af35b5d73e941c"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\Ti\\titanium\\El(%)\\sparse_y_single\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "b0ecf7c99ab807144d6ce83cc7839e0aa7efa9dd3507655d177f34f8bbb9d551",
+      "content_sha256": "c8c66c2a57051a96dfa47a332ea1b3f7f363152e13aecd0d57af35b5d73e941c"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\Ti\\titanium\\El(%)\\target_extrapolation\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "b0ecf7c99ab807144d6ce83cc7839e0aa7efa9dd3507655d177f34f8bbb9d551",
+      "content_sha256": "c8c66c2a57051a96dfa47a332ea1b3f7f363152e13aecd0d57af35b5d73e941c"
+    }
+  ],
+  "master_data": {
+    "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\datasets\\Ti_alloys\\titanium.csv",
+    "sha256": "3355af5510fab640620c095549f6dbd882b98a5bf855c96d9c06503fec259d6e"
+  },
+  "assets": {
+    "model": "model.joblib",
+    "coordinates": "coordinates.csv",
+    "manifest": "manifest.json"
+  }
+}

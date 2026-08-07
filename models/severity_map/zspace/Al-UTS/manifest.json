@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "task_id": "Al-UTS",
+  "task_key": "Al__aluminum__UTS(MPa)",
+  "alloy": "Al",
+  "dataset": "aluminum",
+  "target": "UTS(MPa)",
+  "n_samples": 831,
+  "input_dimension": 31,
+  "feature_columns": [
+    "Ag(wt%)",
+    "Al(wt%)",
+    "Be(wt%)",
+    "Ce(wt%)",
+    "Cr(wt%)",
+    "Cu(wt%)",
+    "Fe(wt%)",
+    "Li(wt%)",
+    "Mg(wt%)",
+    "Mn(wt%)",
+    "Ni(wt%)",
+    "Re(wt%)",
+    "Si(wt%)",
+    "Sn(wt%)",
+    "Ti(wt%)",
+    "V(wt%)",
+    "Zn(wt%)",
+    "Zr(wt%)",
+    "ST1",
+    "TIME1",
+    "ST2",
+    "TIME2",
+    "ST3",
+    "TIME3",
+    "Cold_Deformation_percent",
+    "First_Aging_Temp_C",
+    "First_Aging_Time_h",
+    "Second_Aging_Temp_C",
+    "Second_Aging_Time_h",
+    "Third_Aging_Temp_C",
+    "Third_Aging_Time_h"
+  ],
+  "input_sha256": "5d95e569da942d83369204d8650d11d31ea201f575a02b30c59c0edb2c02d8c6",
+  "coordinate_sha256": "b3e405b31dcfd315e896a29e132e5b32b5e62e3298ba07d83cb7b83e72567ddd",
+  "parameters": {
+    "standard_scaler": {},
+    "pca": {
+      "n_components": 20,
+      "random_state": 42
+    },
+    "tsne": {
+      "n_components": 2,
+      "perplexity": 30.0,
+      "init": "pca",
+      "learning_rate": "auto",
+      "random_state": 42
+    }
+  },
+  "settings": {
+    "pca_max_components": 20,
+    "n_components": 2,
+    "perplexity_max": 30.0,
+    "init": "pca",
+    "learning_rate": "auto",
+    "random_state": 42,
+    "expected_python_version": "3.10.18",
+    "expected_sklearn_version": "1.6.1",
+    "legacy_tolerance": 1e-05
+  },
+  "dependencies": {
+    "python": "3.10.18",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.15.3",
+    "joblib": "1.5.1",
+    "POT": "0.9.7",
+    "torch": "2.6.0+cu124"
+  },
+  "platform": "Windows-10-10.0.26200-SP0",
+  "python_executable": "C:\\Users\\HK\\miniconda3\\envs\\llm\\python.exe",
+  "trace_sources": [
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\Al\\aluminum\\UTS(MPa)\\loco\\folds\\fold_0\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "1417541c2036d38b1711d8e14a94440f4ab1bbd1844af3e2c809e6e643bb0980",
+      "content_sha256": "5d95e569da942d83369204d8650d11d31ea201f575a02b30c59c0edb2c02d8c6"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\Al\\aluminum\\UTS(MPa)\\loco\\folds\\fold_1\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "1417541c2036d38b1711d8e14a94440f4ab1bbd1844af3e2c809e6e643bb0980",
+      "content_sha256": "5d95e569da942d83369204d8650d11d31ea201f575a02b30c59c0edb2c02d8c6"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\Al\\aluminum\\UTS(MPa)\\loco\\folds\\fold_2\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "1417541c2036d38b1711d8e14a94440f4ab1bbd1844af3e2c809e6e643bb0980",
+      "content_sha256": "5d95e569da942d83369204d8650d11d31ea201f575a02b30c59c0edb2c02d8c6"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\Al\\aluminum\\UTS(MPa)\\loco\\folds\\fold_3\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "1417541c2036d38b1711d8e14a94440f4ab1bbd1844af3e2c809e6e643bb0980",
+      "content_sha256": "5d95e569da942d83369204d8650d11d31ea201f575a02b30c59c0edb2c02d8c6"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\Al\\aluminum\\UTS(MPa)\\loco\\folds\\fold_4\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "1417541c2036d38b1711d8e14a94440f4ab1bbd1844af3e2c809e6e643bb0980",
+      "content_sha256": "5d95e569da942d83369204d8650d11d31ea201f575a02b30c59c0edb2c02d8c6"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\Al\\aluminum\\UTS(MPa)\\random_cv_baseline\\folds\\fold_0\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "1417541c2036d38b1711d8e14a94440f4ab1bbd1844af3e2c809e6e643bb0980",
+      "content_sha256": "5d95e569da942d83369204d8650d11d31ea201f575a02b30c59c0edb2c02d8c6"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\Al\\aluminum\\UTS(MPa)\\random_cv_baseline\\folds\\fold_1\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "1417541c2036d38b1711d8e14a94440f4ab1bbd1844af3e2c809e6e643bb0980",
+      "content_sha256": "5d95e569da942d83369204d8650d11d31ea201f575a02b30c59c0edb2c02d8c6"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\Al\\aluminum\\UTS(MPa)\\random_cv_baseline\\folds\\fold_2\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "1417541c2036d38b1711d8e14a94440f4ab1bbd1844af3e2c809e6e643bb0980",
+      "content_sha256": "5d95e569da942d83369204d8650d11d31ea201f575a02b30c59c0edb2c02d8c6"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\Al\\aluminum\\UTS(MPa)\\random_cv_baseline\\folds\\fold_3\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "1417541c2036d38b1711d8e14a94440f4ab1bbd1844af3e2c809e6e643bb0980",
+      "content_sha256": "5d95e569da942d83369204d8650d11d31ea201f575a02b30c59c0edb2c02d8c6"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\Al\\aluminum\\UTS(MPa)\\random_cv_baseline\\folds\\fold_4\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "1417541c2036d38b1711d8e14a94440f4ab1bbd1844af3e2c809e6e643bb0980",
+      "content_sha256": "5d95e569da942d83369204d8650d11d31ea201f575a02b30c59c0edb2c02d8c6"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\Al\\aluminum\\UTS(MPa)\\sparse_x_cluster\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "1417541c2036d38b1711d8e14a94440f4ab1bbd1844af3e2c809e6e643bb0980",
+      "content_sha256": "5d95e569da942d83369204d8650d11d31ea201f575a02b30c59c0edb2c02d8c6"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\Al\\aluminum\\UTS(MPa)\\sparse_x_single\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "1417541c2036d38b1711d8e14a94440f4ab1bbd1844af3e2c809e6e643bb0980",
+      "content_sha256": "5d95e569da942d83369204d8650d11d31ea201f575a02b30c59c0edb2c02d8c6"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\Al\\aluminum\\UTS(MPa)\\sparse_y_cluster\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "1417541c2036d38b1711d8e14a94440f4ab1bbd1844af3e2c809e6e643bb0980",
+      "content_sha256": "5d95e569da942d83369204d8650d11d31ea201f575a02b30c59c0edb2c02d8c6"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\Al\\aluminum\\UTS(MPa)\\sparse_y_single\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "1417541c2036d38b1711d8e14a94440f4ab1bbd1844af3e2c809e6e643bb0980",
+      "content_sha256": "5d95e569da942d83369204d8650d11d31ea201f575a02b30c59c0edb2c02d8c6"
+    },
+    {
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\output\\ood_splits\\Al\\aluminum\\UTS(MPa)\\target_extrapolation\\split_data\\trace\\x_space_features.parquet",
+      "file_sha256": "1417541c2036d38b1711d8e14a94440f4ab1bbd1844af3e2c809e6e643bb0980",
+      "content_sha256": "5d95e569da942d83369204d8650d11d31ea201f575a02b30c59c0edb2c02d8c6"
+    }
+  ],
+  "master_data": {
+    "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\datasets\\Al_Alloys\\aluminum.csv",
+    "sha256": "e6cd6b643280346b1a785940a500ef1fd424e3343bf1fec08d3876119670cf56"
+  },
+  "assets": {
+    "model": "model.joblib",
+    "coordinates": "coordinates.csv",
+    "manifest": "manifest.json"
+  }
+}

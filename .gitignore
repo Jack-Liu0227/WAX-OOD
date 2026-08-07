@@ -9,5 +9,33 @@ dist/
 *.egg-info/
 .venv/
 
+# Generated interactive-explorer state and on-demand exports.
+wax_error_relationship/data/*.duckdb
+wax_error_relationship/data/*.duckdb.wal
+wax_error_relationship/data/manifest.json
+wax_error_relationship/data/validation_report.json
+wax_error_relationship/exports/
+wax_error_relationship/logs/
+
 datasets/
 tests/
+!tests/
+tests/*
+!tests/data_processing/
+!tests/data_processing/*.py
+!tests/wax/
+!tests/wax/*.py
+!tests/ood_wax_analysis/
+!tests/ood_wax_analysis/*.py
+!tests/severity_map/
+!tests/severity_map/*.py
+wax_error_relationship/
+pure_ood_above_train_max/
+output/
+OOD/
+.playwright-mcp/
+tests/
+submission_package/
+skills/
+.codex-tmp/
+revised_submission_package_20260805/

@@ -121,3 +121,16 @@ class WaxResult:
 
         return plot_pair_relevance(self, **kwargs)
 
+    def sample_feature_relevance(self, side: str = "target") -> pd.DataFrame:
+        """Return sample-by-feature WaX relevance for the selected domain."""
+
+        from .decomposition import sample_feature_relevance
+
+        return sample_feature_relevance(self, side=side)
+
+    def matched_feature_values(self, side: str = "target") -> pd.DataFrame:
+        """Return coupling-matched values in the scaled WaX feature space."""
+
+        from .decomposition import matched_feature_values
+
+        return matched_feature_values(self, side=side)

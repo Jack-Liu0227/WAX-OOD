@@ -71,7 +71,10 @@ class WaxPipeline:
             config=self.preprocess,
         )
         estimated = estimate_dense_bytes(
-            prepared.source.shape[0], prepared.target.shape[0], prepared.source.shape[1]
+            prepared.source.shape[0],
+            prepared.target.shape[0],
+            prepared.source.shape[1],
+            mode=self.attribution.mode,
         )
         if estimated > self.attribution.max_dense_bytes:
             raise DenseMemoryError(
