@@ -6,7 +6,7 @@ import argparse
 import sys
 from pathlib import Path
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 SRC_ROOT = PROJECT_ROOT / "src"
 for import_root in (PROJECT_ROOT, SRC_ROOT):
     if str(import_root) not in sys.path:
@@ -47,7 +47,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--max-dense-bytes", type=int, default=1 << 30)
     parser.add_argument("--max-iter", type=int, default=1_000_000)
     parser.add_argument("--device", default="cpu")
-    parser.add_argument("--formats", nargs="+", default=["png", "pdf"])
+    parser.add_argument("--formats", nargs="+", choices=("png",), default=["png"])
     parser.add_argument("--dpi", type=int, default=300)
     parser.add_argument("--force", action="store_true", help="ignore cached distances")
     parser.add_argument("--no-figures", action="store_true")

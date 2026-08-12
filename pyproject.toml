@@ -46,13 +46,19 @@ explorer = [
   "PyYAML>=6.0",
   "uvicorn>=0.30",
 ]
+acquisition-models = [
+  "catboost>=1.2",
+  "lightgbm>=4.0",
+  "PyYAML>=6.0",
+  "xgboost>=2.0",
+]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/wax", "src/data_processing", "src/severity_map"]
 
 [tool.pytest.ini_options]
 addopts = "-ra --import-mode=importlib"
-pythonpath = ["src", "tests/data_processing"]
+pythonpath = [".", "src", "tests/data_processing"]
 testpaths = ["tests"]
 markers = [
   "golden: compares OOD sample identities with the BERT_ML reference artifacts",

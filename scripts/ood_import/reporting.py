@@ -24,7 +24,7 @@ def write_readme(path: Path) -> None:
     path.write_text(
         """# OOD 结果归档
 
-本目录由 `scripts/import_ood_results.py` 以复制方式生成；源文件不会移动、重命名或删除。
+本目录由 `scripts.ood_import.import_ood_results` 以复制方式生成；源文件不会移动、重命名或删除。
 
 - `results/pure_ood/`：Pure OOD，包括 target extrapolation、random-CV baseline 和五种 k5 协议。
 - `results/hybrid_ood/k5/`：Hybrid OOD 六种协议。

@@ -54,7 +54,7 @@ class SeverityMapConfig:
     settings: WSettings = field(default_factory=WSettings)
     tasks: tuple[str, ...] | None = None
     methods: tuple[str, ...] | None = None
-    formats: tuple[str, ...] = ("png", "pdf")
+    formats: tuple[str, ...] = ("png",)
     dpi: int = 300
     force: bool = False
     figures: bool = True

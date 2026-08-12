@@ -200,8 +200,11 @@ def _legend_row_major(labels: Sequence[str], ncol: int) -> list[int]:
 
 def _save(figure: plt.Figure, base: Path, formats: Iterable[str], dpi: int) -> list[Path]:
     base.parent.mkdir(parents=True, exist_ok=True)
+    requested_formats = tuple(str(fmt).lower() for fmt in formats)
+    if requested_formats != ("png",):
+        raise ValueError("generated figures must use PNG-only output")
     written: list[Path] = []
-    for fmt in formats:
+    for fmt in requested_formats:
         path = base.with_suffix(f".{fmt}")
         figure.savefig(path, dpi=dpi, bbox_inches="tight")
         written.append(path)
@@ -214,7 +217,7 @@ def plot_overview(
     output_dir: str | Path,
     *,
     title: str = "Pure OOD: Y-X severity across tasks",
-    formats: Iterable[str] = ("png", "pdf"),
+    formats: Iterable[str] = ("png",),
     dpi: int = 300,
     highlight_region: tuple[float, float] | None = HIGH_SEVERITY_REGION,
     stem: str = "yx_severity_map_all_tasks",
@@ -322,7 +325,7 @@ def plot_by_task(
     output_dir: str | Path,
     *,
     scope_label: str = "Pure OOD",
-    formats: Iterable[str] = ("png", "pdf"),
+    formats: Iterable[str] = ("png",),
     dpi: int = 300,
     stem: str = "yx_severity_map",
     x_column: str = "Ry",
@@ -397,7 +400,7 @@ def plot_yz_overview(
     output_dir: str | Path,
     *,
     title: str = "Pure OOD: Y-Z severity across tasks",
-    formats: Iterable[str] = ("png", "pdf"),
+    formats: Iterable[str] = ("png",),
     dpi: int = 300,
     highlight_region: tuple[float, float] | None = HIGH_SEVERITY_REGION,
 ) -> list[Path]:
@@ -423,7 +426,7 @@ def plot_yz_by_task(
     output_dir: str | Path,
     *,
     scope_label: str = "Pure OOD",
-    formats: Iterable[str] = ("png", "pdf"),
+    formats: Iterable[str] = ("png",),
     dpi: int = 300,
 ) -> list[Path]:
     """Draw one Ry/Rz panel per task."""

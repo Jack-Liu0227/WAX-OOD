@@ -83,6 +83,7 @@ class WaxSettings:
 @dataclass(slots=True)
 class WaxComputation:
     distance: float
+    source_sample_ids: tuple[str, ...]
     sample_ids: tuple[str, ...]
     feature_names: tuple[str, ...]
     feature_roles: dict[str, str]
@@ -124,7 +125,7 @@ def wax_cache_key(job: SplitJob, settings: WaxSettings) -> str:
         "features": list(job.feature_columns),
         "roles": job.feature_roles,
         "settings": settings.as_dict(),
-        "schema_version": 2,
+        "schema_version": 3,
     }
     serialized = json.dumps(payload, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(serialized.encode("utf-8")).hexdigest()
@@ -155,6 +156,9 @@ def _numeric_feature_frames(
 
 def _load_cache(path: Path, job: SplitJob, cache_key: str) -> WaxComputation:
     with np.load(path, allow_pickle=False) as data:
+        source_sample_ids = tuple(
+            str(value) for value in data["source_sample_ids"].tolist()
+        )
         sample_ids = tuple(str(value) for value in data["sample_ids"].tolist())
         feature_names = tuple(str(value) for value in data["feature_names"].tolist())
         expected_order = tuple(
@@ -165,6 +169,7 @@ def _load_cache(path: Path, job: SplitJob, cache_key: str) -> WaxComputation:
         preprocess_metadata = json.loads(str(data["preprocess_json"].item()))
         computation = WaxComputation(
             distance=float(data["distance"]),
+            source_sample_ids=source_sample_ids,
             sample_ids=sample_ids,
             feature_names=feature_names,
             feature_roles={feature: job.feature_roles[feature] for feature in feature_names},
@@ -195,6 +200,8 @@ def compute_or_load_wax(
     cache_path = Path(cache_dir) / f"{cache_key}.npz"
     if cache_path.is_file() and not force:
         cached = _load_cache(cache_path, job, cache_key)
+        if cached.source_sample_ids != _sample_ids(train, "train"):
+            raise ValueError(f"WaX cache source identity mismatch: {cache_path}")
         if cached.sample_ids != _sample_ids(test, "test"):
             raise ValueError(f"WaX cache sample identity mismatch: {cache_path}")
         return cached
@@ -238,6 +245,7 @@ def compute_or_load_wax(
 
     computation = WaxComputation(
         distance=float(result.distance),
+        source_sample_ids=train_ids,
         sample_ids=test_ids,
         feature_names=feature_names,
         feature_roles={feature: job.feature_roles[feature] for feature in feature_names},
@@ -268,6 +276,7 @@ def compute_or_load_wax(
     np.savez_compressed(
         cache_path,
         distance=np.asarray(computation.distance),
+        source_sample_ids=np.asarray(computation.source_sample_ids),
         sample_ids=np.asarray(computation.sample_ids),
         feature_names=np.asarray(computation.feature_names),
         target_relevance=computation.target_relevance,

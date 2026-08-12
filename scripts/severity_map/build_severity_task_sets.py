@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pandas as pd
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 SRC_ROOT = PROJECT_ROOT / "src"
 for import_root in (PROJECT_ROOT, SRC_ROOT):
     if str(import_root) not in sys.path:
@@ -181,7 +181,7 @@ def _write_workbooks(
         runtime_root / "node" / "node_modules",
         "--artifact-node-modules",
     )
-    exporter = PROJECT_ROOT / "scripts" / "export_severity_workbooks.mjs"
+    exporter = PROJECT_ROOT / "scripts" / "severity_map" / "export_severity_workbooks.mjs"
     with tempfile.TemporaryDirectory(prefix="wax-severity-xlsx-") as temp_dir:
         temp_root = Path(temp_dir)
         payload_path = temp_root / "payload.json"

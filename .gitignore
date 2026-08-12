@@ -39,3 +39,11 @@ submission_package/
 skills/
 .codex-tmp/
 revised_submission_package_20260805/
+
+# Acquisition pipeline tests are part of the local code deliverable.
+!tests/
+tests/*
+!tests/acquisition_analysis/
+!tests/acquisition_analysis/*.py
+draft-*/
+WAX_latest_results_review.md

@@ -81,13 +81,47 @@ def solve_transport(
     """Solve exact or entropic optimal transport for two empirical distributions."""
 
     cost_tensor = pairwise_cost(source, target, p=config.p, q=config.q, device=device)
+    return solve_cost_transport(
+        cost_tensor.detach().cpu().numpy(),
+        source_weights,
+        target_weights,
+        config,
+        device=device,
+    )
+
+
+def solve_cost_transport(
+    cost_matrix: np.ndarray,
+    source_weights: np.ndarray,
+    target_weights: np.ndarray,
+    config: OTConfig,
+    *,
+    device: str | torch.device = 'cpu',
+) -> TransportResult:
+    '''Solve transport from a precomputed cost matrix.'''
+
+    cost = np.asarray(cost_matrix, dtype=float)
+    source_mass = np.asarray(source_weights, dtype=float)
+    target_mass = np.asarray(target_weights, dtype=float)
+    if cost.ndim != 2 or cost.size == 0:
+        raise ValueError('cost_matrix must be a non-empty two-dimensional matrix')
+    if not np.isfinite(cost).all() or np.any(cost < 0):
+        raise ValueError('cost_matrix must be finite and non-negative')
+    if source_mass.ndim != 1 or source_mass.shape[0] != cost.shape[0]:
+        raise ValueError('source_weights length must match cost_matrix rows')
+    if target_mass.ndim != 1 or target_mass.shape[0] != cost.shape[1]:
+        raise ValueError('target_weights length must match cost_matrix columns')
+    if not np.isclose(source_mass.sum(), 1.0) or not np.isclose(target_mass.sum(), 1.0):
+        raise ValueError('source_weights and target_weights must each sum to 1')
+    if np.any(source_mass < 0) or np.any(target_mass < 0):
+        raise ValueError('source_weights and target_weights must be non-negative')
+
     if config.solver == "exact":
-        cost = cost_tensor.detach().cpu().numpy()
         with warnings.catch_warnings(record=True) as solver_warnings:
             warnings.simplefilter("always")
             coupling, log = pot.emd(
-                np.asarray(source_weights, dtype=float),
-                np.asarray(target_weights, dtype=float),
+                source_mass,
+                target_mass,
                 cost,
                 numItermax=config.max_iter,
                 log=True,
@@ -105,8 +139,9 @@ def solve_transport(
             raise TransportConvergenceError(str(convergence_warning.message))
         metadata = {"solver": "exact", "device": "cpu", "solver_log": log}
     else:
-        a = torch.as_tensor(source_weights, dtype=torch.float64, device=cost_tensor.device)
-        b = torch.as_tensor(target_weights, dtype=torch.float64, device=cost_tensor.device)
+        cost_tensor = torch.as_tensor(cost, dtype=torch.float64, device=device)
+        a = torch.as_tensor(source_mass, dtype=torch.float64, device=cost_tensor.device)
+        b = torch.as_tensor(target_mass, dtype=torch.float64, device=cost_tensor.device)
         with warnings.catch_warnings(record=True) as solver_warnings:
             warnings.simplefilter("always")
             coupling_tensor, log = pot.sinkhorn(
@@ -131,7 +166,6 @@ def solve_transport(
         if convergence_warning is not None:
             raise TransportConvergenceError(str(convergence_warning.message))
         coupling = coupling_tensor.detach().cpu().numpy()
-        cost = cost_tensor.detach().cpu().numpy()
         errors = log.get("err", [])
         if errors:
             last_error = errors[-1]
@@ -141,8 +175,8 @@ def solve_transport(
         else:
             final_error = 0.0
         marginal_error = max(
-            float(np.max(np.abs(coupling.sum(axis=1) - source_weights))),
-            float(np.max(np.abs(coupling.sum(axis=0) - target_weights))),
+            float(np.max(np.abs(coupling.sum(axis=1) - source_mass))),
+            float(np.max(np.abs(coupling.sum(axis=0) - target_mass))),
         )
         if not np.isfinite(coupling).all() or marginal_error > max(config.tol * 10.0, 1e-7):
             raise TransportConvergenceError(
@@ -157,7 +191,12 @@ def solve_transport(
             "marginal_error": marginal_error,
         }
 
-    coupling, _, _ = validate_coupling(coupling, source_weights, target_weights, atol=max(config.tol * 10, 1e-7))
+    coupling, _, _ = validate_coupling(
+        coupling,
+        source_mass,
+        target_mass,
+        atol=max(config.tol * 10, 1e-7),
+    )
     transport_cost = float(np.sum(coupling * cost))
     distance = transport_cost ** (1.0 / config.p)
     return TransportResult(

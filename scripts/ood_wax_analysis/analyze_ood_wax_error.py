@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 SRC_ROOT = PROJECT_ROOT / "src"
 for import_root in (PROJECT_ROOT, SRC_ROOT):
     if str(import_root) not in sys.path:

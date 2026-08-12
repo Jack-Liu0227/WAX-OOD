@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 
-WAX_ROOT = Path(__file__).resolve().parents[1]
+WAX_ROOT = Path(__file__).resolve().parents[2]
 if str(WAX_ROOT) not in sys.path:
     sys.path.insert(0, str(WAX_ROOT))
 

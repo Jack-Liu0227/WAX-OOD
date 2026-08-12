@@ -24,12 +24,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from matplotlib import gridspec
-from matplotlib.colors import Normalize
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
+from matplotlib.patches import FancyBboxPatch, Rectangle
 from scipy.stats import false_discovery_control, pearsonr, spearmanr
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_ANALYSIS_ID = "wax_v2_p1_q2_cc_train_standard_median_vfa0_vfr1e-08_exact_i1000000"
 DEFAULT_SEVERITY_CSV = PROJECT_ROOT / "output" / "yx_severity_map" / "csv" / "yx_split_distances.csv"
 DEFAULT_DB = PROJECT_ROOT / "wax_error_relationship" / "data" / "results.duckdb"
@@ -1520,16 +1519,18 @@ def export_outputs(
     png_dpi: int,
     tiff_dpi: int,
 ) -> list[Path]:
+    requested_formats = tuple(str(file_format).lower() for file_format in formats)
+    if requested_formats != ("png",):
+        raise ValueError("generated figures must use PNG-only output")
     output_dir.mkdir(parents=True, exist_ok=True)
     write_source_data(bundle, output_dir)
     write_figure_legend(bundle, output_dir)
     figure = render_figure(bundle)
     stem = output_dir / "figure_wx_wy_wax_framework"
     outputs: list[Path] = []
-    for file_format in formats:
+    for file_format in requested_formats:
         path = stem.with_suffix(f".{file_format}")
-        dpi = tiff_dpi if file_format in {"tif", "tiff"} else png_dpi
-        figure.savefig(path, dpi=dpi, facecolor="white")
+        figure.savefig(path, dpi=png_dpi, facecolor="white")
         outputs.append(path)
     plt.close(figure)
     return outputs
@@ -1544,7 +1545,7 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--bootstrap", type=int, default=2000)
     parser.add_argument("--hsic-permutations", type=int, default=2000)
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--formats", nargs="+", default=["svg", "pdf", "png", "tiff"])
+    parser.add_argument("--formats", nargs="+", choices=("png",), default=["png"])
     parser.add_argument("--png-dpi", type=int, default=300)
     parser.add_argument("--tiff-dpi", type=int, default=600)
     return parser.parse_args(argv)
