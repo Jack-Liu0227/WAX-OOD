@@ -12,6 +12,7 @@ from .predictions import PredictionCatalog, load_aligned_predictions
 from .reporting import write_csv, write_job_report, write_json, write_run_report
 from .splits import SplitJob, discover_split_jobs, load_split_frames
 from .statistics import correlation_analysis, mediation_analysis
+from .local_support import build_local_support_metrics
 from .wax_compute import WaxSettings, build_wax_tables, compute_or_load_wax
 
 
@@ -312,6 +313,13 @@ def run_workflow(config: WorkflowConfig) -> Path:
                 force=config.force,
             )
             wax_samples, wax_features = build_wax_tables(job, test, computation)
+            support = build_local_support_metrics(
+                train,
+                test,
+                target=job.target,
+                computation=computation,
+            )
+            wax_samples = wax_samples.merge(support, on="sample_id", validate="one_to_one")
         except Exception as exc:
             for model in aligned_by_model:
                 coverage_records.append(
@@ -350,6 +358,7 @@ def run_workflow(config: WorkflowConfig) -> Path:
             try:
                 directory.mkdir(parents=True, exist_ok=True)
                 samples = wax_samples.merge(predictions, on="sample_id", validate="one_to_one")
+                samples["absolute_error"] = (samples["y_pred"] - samples["y_true"]).abs()
                 samples["relative_error"] = _relative_error(samples["y_true"], samples["y_pred"])
                 samples["zero_true_target"] = samples["y_true"].eq(0.0)
                 features = wax_features.copy()

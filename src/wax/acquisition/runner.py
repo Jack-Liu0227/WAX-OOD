@@ -22,10 +22,20 @@ from scripts.ood_wax_analysis.splits import discover_split_jobs
 from scripts.ood_wax_analysis.task_scope import job_task_id
 
 from .ensemble import PredictionCommittee
-from .manifests import ManifestBundle, build_manifest_bundle, canonical_selection_rows
+from .manifests import (
+    ManifestBundle,
+    build_manifest_bundle,
+    canonical_selection_rows,
+    recompute_canonical_selection_rows,
+)
 from .models import TrainOnlyPreprocessor, ids_hash, stable_hash
 from .policies import LabelVault, select_highest, uncertainty_scores, wax_distance
-from .schema import CsvResultStore, ModelComparisonConfig, atomic_json
+from .schema import (
+    MODEL_COMPARISON_SCHEMA_VERSION,
+    CsvResultStore,
+    ModelComparisonConfig,
+    atomic_json,
+)
 from .tuning import TuningResult, parameter_grid, tune_model_t0
 
 
@@ -91,14 +101,17 @@ class PreparedState:
 class ReferenceGeometry:
     preprocessor: TrainOnlyPreprocessor
     evaluation_x: pd.DataFrame
+    randcv_x: pd.DataFrame
     scaler_hash: str
 
 
 @dataclass(frozen=True, slots=True)
 class Baselines:
     evaluation_mae: float
+    randcv_mae: float
     ood_gap: float
-    wx_reference: float
+    wx_evaluation_reference: float
+    wx_randcv_reference: float
 
 
 def _preprocessor(config: ModelComparisonConfig) -> TrainOnlyPreprocessor:
@@ -117,6 +130,7 @@ def _reference_geometry(bundle: ManifestBundle, config: ModelComparisonConfig) -
     return ReferenceGeometry(
         preprocessor=preprocessor,
         evaluation_x=preprocessor.transform(bundle.features(bundle.evaluation)),
+        randcv_x=preprocessor.transform(bundle.features(bundle.randcv)),
         scaler_hash=stable_hash(metadata),
     )
 
@@ -182,20 +196,42 @@ def _round_metrics(
     degradation = mae / randcv_mae if randcv_mae > 0 else float("nan")
     gap = mae - randcv_mae
     reference_train_x = reference.preprocessor.transform(state.train_raw_x)
-    wx = wax_distance(reference_train_x, reference.evaluation_x, config.wax)
+    wx_evaluation = wax_distance(reference_train_x, reference.evaluation_x, config.wax)
+    wx_randcv = wax_distance(reference_train_x, reference.randcv_x, config.wax)
     local_support = _local_support(reference.evaluation_x, reference_train_x)
     if baselines is None:
-        baselines = Baselines(mae, gap, wx)
-    relative = mae / baselines.evaluation_mae if baselines.evaluation_mae > 0 else float("nan")
+        baselines = Baselines(mae, randcv_mae, gap, wx_evaluation, wx_randcv)
+    tolerance = np.finfo(float).eps * max(1.0, abs(mae), abs(randcv_mae)) * 32
+    if baselines.evaluation_mae <= tolerance:
+        raise ValueError("budget-0 OOD evaluation MAE is too small for normalization")
+    if baselines.randcv_mae <= tolerance:
+        raise ValueError("budget-0 RandCV MAE is too small for normalization")
+    relative_evaluation = mae / baselines.evaluation_mae
+    relative_randcv = randcv_mae / baselines.randcv_mae
     gap_closure = 1.0 - gap / baselines.ood_gap if baselines.ood_gap > 0 else float("nan")
-    wx_closure = 1.0 - wx / baselines.wx_reference if baselines.wx_reference > 0 else 0.0
+    if baselines.wx_evaluation_reference <= tolerance:
+        raise ValueError("budget-0 OOD evaluation W_x is too small for closure")
+    if baselines.wx_randcv_reference <= tolerance:
+        raise ValueError("budget-0 RandCV W_x is too small for closure")
+    wx_evaluation_closure = 1.0 - wx_evaluation / baselines.wx_evaluation_reference
+    wx_randcv_closure = 1.0 - wx_randcv / baselines.wx_randcv_reference
     return {
         "mae": mae, "rmse": rmse, "randcv_mae": randcv_mae,
-        "relative_mae": relative, "t0_nmae": mae / t0_scale,
+        "relative_mae": relative_evaluation,
+        "relative_evaluation_mae": relative_evaluation,
+        "relative_randcv_mae": relative_randcv,
+        "t0_nmae": mae / t0_scale,
         "t0_scale": t0_scale, "t0_scale_method": t0_scale_method,
         "ood_degradation_ratio": degradation, "ood_gap": gap,
-        "ood_gap_closure": gap_closure, "wx_reference": wx,
-        "wx_closure": wx_closure, "local_support_reference": local_support,
+        "ood_gap_closure": gap_closure,
+        "wx_evaluation_reference": wx_evaluation,
+        "wx_evaluation_closure": wx_evaluation_closure,
+        "wx_randcv_reference": wx_randcv,
+        "wx_randcv_closure": wx_randcv_closure,
+        # Backward-compatible aliases retain their historical OOD meaning.
+        "wx_reference": wx_evaluation,
+        "wx_closure": wx_evaluation_closure,
+        "local_support_reference": local_support,
     }, baselines
 
 
@@ -208,7 +244,8 @@ def _trajectory_id(
 ) -> str:
     return stable_hash(
         {
-            "schema_version": 1, "manifest_id": bundle.manifest.manifest_id,
+            "schema_version": MODEL_COMPARISON_SCHEMA_VERSION,
+            "manifest_id": bundle.manifest.manifest_id,
             "model_name": model_name, "policy": policy,
             "acquisition_seed": int(acquisition_seed), "committee_hash": committee_hash,
         }
@@ -216,22 +253,34 @@ def _trajectory_id(
 
 
 def _long_metric_rows(common: Mapping[str, Any], metrics: Mapping[str, Any]) -> list[dict[str, Any]]:
-    definitions = {
-        "mae": ("evaluation", "lower"), "rmse": ("evaluation", "lower"),
-        "randcv_mae": ("randcv_test", "lower"), "relative_mae": ("paired", "lower"),
-        "t0_nmae": ("evaluation", "lower"), "ood_degradation_ratio": ("paired", "lower"),
-        "ood_gap": ("paired", "lower"), "ood_gap_closure": ("paired", "higher"),
-        "wx_reference": ("support", "lower"), "wx_closure": ("support", "higher"),
-        "local_support_reference": ("support", "lower"),
-    }
+    definitions = (
+        ("mae", "ood_evaluation", "mae", "lower"),
+        ("rmse", "ood_evaluation", "rmse", "lower"),
+        ("relative_evaluation_mae", "ood_evaluation", "relative_mae", "lower"),
+        ("randcv_mae", "randcv_test", "mae", "lower"),
+        ("relative_randcv_mae", "randcv_test", "relative_mae", "lower"),
+        ("t0_nmae", "ood_evaluation", "t0_nmae", "lower"),
+        ("ood_degradation_ratio", "paired", "ood_degradation_ratio", "lower"),
+        ("ood_gap", "paired", "ood_gap", "lower"),
+        ("ood_gap_closure", "paired", "ood_gap_closure", "higher"),
+        ("wx_evaluation_reference", "ood_support", "wx_reference", "lower"),
+        ("wx_evaluation_closure", "ood_support", "wx_closure", "higher"),
+        ("wx_randcv_reference", "randcv_support", "wx_reference", "lower"),
+        ("wx_randcv_closure", "randcv_support", "wx_closure", "higher"),
+        ("wx_reference", "support", "wx_reference", "lower"),
+        ("wx_closure", "support", "wx_closure", "higher"),
+        ("local_support_reference", "support", "local_support_reference", "lower"),
+    )
     sizes = {
-        "evaluation": int(common["evaluation_size"]),
+        "ood_evaluation": int(common["evaluation_size"]),
         "randcv_test": int(common["randcv_size"]),
         "paired": min(int(common["evaluation_size"]), int(common["randcv_size"])),
+        "ood_support": int(common["evaluation_size"]),
+        "randcv_support": int(common["randcv_size"]),
         "support": int(common["evaluation_size"]),
     }
     rows = []
-    for metric, (split, direction) in definitions.items():
+    for source_metric, split, metric, direction in definitions:
         rows.append(
             {
                 **{key: common[key] for key in [
@@ -240,7 +289,7 @@ def _long_metric_rows(common: Mapping[str, Any], metrics: Mapping[str, Any]) -> 
                     "round", "budget_count", "budget_fraction",
                 ]},
                 "evaluation_split": split, "metric": metric,
-                "value": float(metrics[metric]), "n_samples": sizes[split],
+                "value": float(metrics[source_metric]), "n_samples": sizes[split],
                 "direction": direction,
             }
         )
@@ -609,12 +658,50 @@ def _failure_row(bundle: ManifestBundle, model_name: str, error: BaseException, 
     }
 
 
+def _canonical_rows_for_config(
+    config: ModelComparisonConfig,
+    bundles: list[ManifestBundle],
+) -> list[dict[str, Any]]:
+    if config.canonical_selection_mode == "historical":
+        assert config.historical_selection_source is not None
+        return canonical_selection_rows(config.historical_selection_source, bundles)
+
+    current = recompute_canonical_selection_rows(bundles, config)
+    if config.historical_selection_source is None:
+        return current
+    if not config.historical_selection_source.is_file():
+        raise FileNotFoundError(
+            "configured historical selection audit source does not exist: "
+            f"{config.historical_selection_source}"
+        )
+    historical = canonical_selection_rows(config.historical_selection_source, bundles)
+    identity = (
+        "manifest_id",
+        "policy",
+        "acquisition_seed",
+        "round",
+        "selection_rank",
+        "sample_id",
+    )
+    current_ids = {
+        tuple(str(row[key]) for key in identity)
+        for row in current
+    }
+    historical_ids = {
+        tuple(str(row[key]) for key in identity)
+        for row in historical
+    }
+    if current_ids != historical_ids:
+        raise RuntimeError("recomputed canonical selections differ from historical audit")
+    return current
+
+
 def run_model_comparison(config: ModelComparisonConfig, *, tune_only: bool = False) -> Path:
     if not config.splits_root.is_dir():
         raise FileNotFoundError(f"split root does not exist: {config.splits_root}")
     store = CsvResultStore(config, _environment(config))
     bundles = discover_bundles(config)
-    canonical_rows = canonical_selection_rows(config.historical_selection_source, bundles)
+    canonical_rows = _canonical_rows_for_config(config, bundles)
     store.upsert("canonical_selection_manifest", canonical_rows)
     canonical = pd.read_csv(
         store.path("canonical_selection_manifest"),
@@ -663,6 +750,8 @@ def validate_model_comparison(config: ModelComparisonConfig) -> dict[str, Any]:
     runs = pd.read_csv(root / "model_acquisition_runs.csv")
     events = pd.read_csv(root / "model_selection_events.csv")
     tuning = pd.read_csv(root / "model_tuning.csv")
+    bundles = discover_bundles(config)
+    bundles_by_manifest = {bundle.manifest.manifest_id: bundle for bundle in bundles}
     trajectories = runs.groupby("trajectory_id", dropna=False)
     problems: list[str] = []
     if not failures.empty:
@@ -675,10 +764,91 @@ def validate_model_comparison(config: ModelComparisonConfig) -> dict[str, Any]:
         problems.append(f"tuning row count is {len(tuning)}, expected 200")
     if not trajectories["status"].apply(lambda values: values.iloc[-1] == "complete").all():
         problems.append("one or more trajectories are incomplete")
-    metric_columns = ["mae", "rmse", "relative_mae", "t0_nmae", "wx_reference", "wx_closure"]
+    expected_manifests = set(bundles_by_manifest)
+    observed_manifests = set(runs["manifest_id"].astype(str))
+    if observed_manifests != expected_manifests:
+        problems.append("run table manifest IDs do not match the fixed acquisition manifests")
+    else:
+        incomplete_budgets = []
+        invalid_sizes = []
+        for trajectory_id, group in trajectories:
+            manifest_id = str(group["manifest_id"].iloc[0])
+            bundle = bundles_by_manifest[manifest_id]
+            expected_budgets = set(
+                budget_targets(len(bundle.pool), config.budgets.fractions)
+            )
+            observed_budgets = set(group["budget_count"].astype(int))
+            if observed_budgets != expected_budgets:
+                incomplete_budgets.append(str(trajectory_id))
+            if (
+                group["evaluation_size"].nunique() != 1
+                or int(group["evaluation_size"].iloc[0]) != len(bundle.evaluation)
+                or group["randcv_size"].nunique() != 1
+                or int(group["randcv_size"].iloc[0]) != len(bundle.randcv)
+            ):
+                invalid_sizes.append(str(trajectory_id))
+        if incomplete_budgets:
+            problems.append(
+                f"{len(incomplete_budgets)} trajectories do not contain every budget state"
+            )
+        if invalid_sizes:
+            problems.append(
+                f"{len(invalid_sizes)} trajectories changed a fixed test-set size"
+            )
+    metric_columns = [
+        "mae", "rmse", "randcv_mae", "relative_mae",
+        "relative_evaluation_mae", "relative_randcv_mae",
+        "t0_nmae", "wx_evaluation_reference", "wx_evaluation_closure",
+        "wx_randcv_reference", "wx_randcv_closure", "wx_reference", "wx_closure",
+    ]
     if not np.isfinite(runs[metric_columns].to_numpy(dtype=float)).all():
         problems.append("core run metrics contain non-finite values")
+    budget_zero = runs[runs["budget_count"].eq(0)]
+    for metric in ("relative_evaluation_mae", "relative_randcv_mae"):
+        if not np.allclose(budget_zero[metric].to_numpy(dtype=float), 1.0, atol=1e-12, rtol=0):
+            problems.append(f"budget-0 {metric} is not exactly one")
+    for metric in ("wx_evaluation_closure", "wx_randcv_closure", "wx_closure"):
+        if not np.allclose(
+            budget_zero[metric].to_numpy(dtype=float), 0.0, atol=1e-12, rtol=0
+        ):
+            problems.append(f"budget-0 {metric} is not exactly zero")
+    if not np.allclose(
+        runs["wx_reference"].to_numpy(dtype=float),
+        runs["wx_evaluation_reference"].to_numpy(dtype=float),
+        atol=0,
+        rtol=0,
+    ):
+        problems.append("legacy wx_reference alias differs from OOD evaluation W_x")
+    if not np.allclose(
+        runs["wx_closure"].to_numpy(dtype=float),
+        runs["wx_evaluation_closure"].to_numpy(dtype=float),
+        atol=0,
+        rtol=0,
+    ):
+        problems.append("legacy wx_closure alias differs from OOD evaluation closure")
     canonical_events = events[events["policy"].isin(["wax_contribution", "random"])].copy()
+    invalid_event_manifests = set(events["manifest_id"].astype(str)) - expected_manifests
+    if invalid_event_manifests:
+        problems.append("selection events contain unknown manifest IDs")
+    else:
+        leaked_events = []
+        duplicate_event_trajectories = []
+        for trajectory_id, group in events.groupby("trajectory_id", dropna=False):
+            manifest_id = str(group["manifest_id"].iloc[0])
+            bundle = bundles_by_manifest[manifest_id]
+            selected = group["sample_id"].astype(str)
+            if not set(selected).issubset(set(bundle.manifest.pool_ids)):
+                leaked_events.append(str(trajectory_id))
+            if selected.duplicated().any():
+                duplicate_event_trajectories.append(str(trajectory_id))
+        if leaked_events:
+            problems.append(
+                f"{len(leaked_events)} trajectories selected IDs outside the acquisition pool"
+            )
+        if duplicate_event_trajectories:
+            problems.append(
+                f"{len(duplicate_event_trajectories)} trajectories selected a sample more than once"
+            )
     keys = ["manifest_id", "policy", "acquisition_seed", "budget_count"]
     sequences = (
         canonical_events.sort_values(["selection_rank", "sample_id"])
@@ -704,7 +874,7 @@ def smoke_validate_models(config: ModelComparisonConfig) -> dict[str, Any]:
     """Exercise every installed model on the smallest real T0 without starting tuning."""
 
     bundles = discover_bundles(config)
-    canonical = canonical_selection_rows(config.historical_selection_source, bundles)
+    canonical = _canonical_rows_for_config(config, bundles)
     bundle = min(bundles, key=lambda value: (len(value.t0), value.manifest.task_id, value.manifest.loco_cluster))
     raw_train = bundle.features(bundle.t0)
     raw_evaluation = bundle.features(bundle.evaluation)

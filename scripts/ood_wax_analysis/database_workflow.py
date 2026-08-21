@@ -10,6 +10,7 @@ from .duckdb_store import DuckDBStore
 from .predictions import PredictionCatalog, load_aligned_predictions
 from .splits import discover_split_jobs, load_split_frames
 from .statistics import correlation_analysis, mediation_analysis
+from .local_support import build_local_support_metrics
 from .task_scope import apply_task_scope, load_task_scope, normalized_subset
 from .wax_compute import build_preprocessing_table, build_wax_tables, compute_or_load_wax
 
@@ -122,6 +123,15 @@ def run_database_workflow(config: WorkflowConfig) -> Path:
                         force=config.force,
                     )
                     wax_samples, wax_features = build_wax_tables(job, test, computation)
+                    support = build_local_support_metrics(
+                        train,
+                        test,
+                        target=job.target,
+                        computation=computation,
+                    )
+                    wax_samples = wax_samples.merge(
+                        support, on="sample_id", validate="one_to_one"
+                    )
                     preprocessing = build_preprocessing_table(job, computation)
                     wax_samples["test_subset"] = wax_samples["test_subset"].map(normalized_subset)
                     store.write_wax(
@@ -153,6 +163,7 @@ def run_database_workflow(config: WorkflowConfig) -> Path:
                     continue
                 try:
                     samples = wax_samples.merge(predictions, on="sample_id", validate="one_to_one")
+                    samples["absolute_error"] = (samples["y_pred"] - samples["y_true"]).abs()
                     samples["relative_error"] = _relative_error(
                         samples["y_true"], samples["y_pred"]
                     )

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+from dataclasses import replace
 import sys
 from pathlib import Path
 
@@ -16,7 +17,6 @@ from scripts.ood_wax_analysis.wax_compute import WaxSettings  # noqa: E402
 from scripts.ood_wax_analysis.workflow import (  # noqa: E402
     WorkflowConfig,
     run_workflow,
-    settings_slug,
 )
 
 
@@ -54,6 +54,12 @@ def build_parser() -> argparse.ArgumentParser:
         choices=("coupling_conditioned", "gradient"),
         default="coupling_conditioned",
     )
+    parser.add_argument(
+        "--attribution-modes",
+        nargs="+",
+        choices=("coupling_conditioned", "gradient"),
+        help="Run multiple attribution methods sequentially with distinct analysis identities.",
+    )
     parser.add_argument("--max-dense-bytes", type=int, default=1 << 30)
     parser.add_argument("--max-iter", type=int, default=1_000_000)
     parser.add_argument("--bootstrap", type=int, default=2_000)
@@ -74,6 +80,9 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+    requested_modes = tuple(
+        dict.fromkeys(args.attribution_modes or (args.attribution_mode,))
+    )
     if args.solver == "sinkhorn" and args.reg is None:
         parser.error("--reg is required when --solver sinkhorn is selected")
     if args.bootstrap <= 0:
@@ -96,16 +105,15 @@ def main(argv: list[str] | None = None) -> int:
             fit_scope=args.fit_scope,
             variance_floor_abs=args.variance_floor_abs,
             variance_floor_rel=args.variance_floor_rel,
-            attribution_mode=args.attribution_mode,
+            attribution_mode=requested_modes[0],
             max_dense_bytes=args.max_dense_bytes,
             max_iter=args.max_iter,
         )
     except ValueError as exc:
         parser.error(str(exc))
     analysis_id = args.analysis_id
-    if args.output_backend == "duckdb" and analysis_id is None:
-        analysis_id = f"wax_v2_{settings_slug(settings)}"
-    config = WorkflowConfig(
+    modes = requested_modes
+    base_config = WorkflowConfig(
         project_root=PROJECT_ROOT,
         splits_root=args.splits_root,
         ood_root=args.ood_root,
@@ -131,11 +139,27 @@ def main(argv: list[str] | None = None) -> int:
         replace_run=args.replace_run,
     )
     try:
-        run_root = run_workflow(config)
+        outputs = []
+        for attribution_mode in modes:
+            method_settings = replace(settings, attribution_mode=attribution_mode)
+            method_analysis_id = analysis_id
+            if args.output_backend == "duckdb":
+                prefix = analysis_id or "local_support_v3"
+                method_analysis_id = (
+                    prefix if len(modes) == 1 else f"{prefix}_{attribution_mode}"
+                )
+            config = replace(
+                base_config,
+                settings=method_settings,
+                analysis_id=method_analysis_id,
+                replace_run=args.replace_run,
+            )
+            outputs.append(run_workflow(config))
     except (FileNotFoundError, ValueError, RuntimeError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
-    print(run_root)
+    for output in outputs:
+        print(output)
     return 0
 
 

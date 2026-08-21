@@ -1,49 +1,51 @@
+# Python bytecode and caches
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .ruff_cache/
 .coverage
 htmlcov/
+
+# Build artifacts and virtual environments
 build/
 dist/
 *.egg-info/
 .venv/
 
-# Generated interactive-explorer state and on-demand exports.
-wax_error_relationship/data/*.duckdb
-wax_error_relationship/data/*.duckdb.wal
-wax_error_relationship/data/manifest.json
-wax_error_relationship/data/validation_report.json
-wax_error_relationship/exports/
-wax_error_relationship/logs/
+# Repository-local agent, editor, and automation state
+/.aionrs/
+/.claude/
+/.codex/
+/.codex_docx_tmp/
+/.codex-tasks/
+/.codex-tmp/
+/.opencode/
+/.orca/
+/.pi/
+/.playwright-mcp/
+/.pytest_cache/
+/.pytest_tmp_task_effects/
+/.ruff_cache/
 
-datasets/
-tests/
-!tests/
-tests/*
-!tests/data_processing/
-!tests/data_processing/*.py
-!tests/wax/
-!tests/wax/*.py
-!tests/ood_wax_analysis/
-!tests/ood_wax_analysis/*.py
-!tests/severity_map/
-!tests/severity_map/*.py
-wax_error_relationship/
-pure_ood_above_train_max/
-output/
-OOD/
-.playwright-mcp/
-tests/
-submission_package/
-skills/
-.codex-tmp/
-revised_submission_package_20260805/
+# Local research inputs, archives, documents, tests, and explorer workspace
+archive/
+/data/
+/manuscript/
+/review/
+/tests/
+/wax_error_relationship/
 
-# Acquisition pipeline tests are part of the local code deliverable.
-!tests/
-tests/*
-!tests/acquisition_analysis/
-!tests/acquisition_analysis/*.py
-draft-*/
-WAX_latest_results_review.md
+# Generated workflow and result directories
+/pure_ood_above_train_max/
+/output/
+/OOD/
+/submission_package/
+/skills/
+/revised_submission_package_20260805/
+/draft-*/
+
+# Root-level temporary and review files
+/AI4Materials WeChat Digest TO DO list.csv
+/NUL
+/visual_qa_demo.png
+/WAX_latest_results_review.md

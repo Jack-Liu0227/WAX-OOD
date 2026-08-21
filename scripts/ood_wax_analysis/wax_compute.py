@@ -89,6 +89,7 @@ class WaxComputation:
     feature_roles: dict[str, str]
     target_relevance: np.ndarray
     target_feature_relevance: np.ndarray
+    source_scaled: np.ndarray
     target_scaled: np.ndarray
     matched_scaled: np.ndarray
     source_relevance: np.ndarray
@@ -125,7 +126,7 @@ def wax_cache_key(job: SplitJob, settings: WaxSettings) -> str:
         "features": list(job.feature_columns),
         "roles": job.feature_roles,
         "settings": settings.as_dict(),
-        "schema_version": 3,
+        "schema_version": 4,
     }
     serialized = json.dumps(payload, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(serialized.encode("utf-8")).hexdigest()
@@ -175,6 +176,7 @@ def _load_cache(path: Path, job: SplitJob, cache_key: str) -> WaxComputation:
             feature_roles={feature: job.feature_roles[feature] for feature in feature_names},
             target_relevance=data["target_relevance"].astype(float),
             target_feature_relevance=data["target_feature_relevance"].astype(float),
+            source_scaled=data["source_scaled"].astype(float),
             target_scaled=data["target_scaled"].astype(float),
             matched_scaled=data["matched_scaled"].astype(float),
             source_relevance=data["source_relevance"].astype(float),
@@ -241,6 +243,7 @@ def compute_or_load_wax(
     matched = result.matched_feature_values("target")
     feature_names = tuple(str(feature) for feature in target_feature.columns)
     target_scaled = result._target_scaled.copy()
+    source_scaled = result._source_scaled.copy()
     preprocess_metadata = dict(result.metadata["preprocess"])
 
     computation = WaxComputation(
@@ -251,6 +254,7 @@ def compute_or_load_wax(
         feature_roles={feature: job.feature_roles[feature] for feature in feature_names},
         target_relevance=result.target_relevance.to_numpy(dtype=float),
         target_feature_relevance=target_feature.to_numpy(dtype=float),
+        source_scaled=np.asarray(source_scaled, dtype=float),
         target_scaled=np.asarray(target_scaled, dtype=float),
         matched_scaled=matched.to_numpy(dtype=float),
         source_relevance=result.source_relevance.to_numpy(dtype=float),
@@ -281,6 +285,7 @@ def compute_or_load_wax(
         feature_names=np.asarray(computation.feature_names),
         target_relevance=computation.target_relevance,
         target_feature_relevance=computation.target_feature_relevance,
+        source_scaled=computation.source_scaled,
         target_scaled=computation.target_scaled,
         matched_scaled=computation.matched_scaled,
         source_relevance=computation.source_relevance,

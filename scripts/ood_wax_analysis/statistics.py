@@ -6,6 +6,8 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
+from .local_support import DEFAULT_K_VALUES, partial_spearman
+
 
 def benjamini_hochberg(values: Iterable[float]) -> np.ndarray:
     pvalues = np.asarray(list(values), dtype=float)
@@ -68,6 +70,55 @@ def correlation_analysis(samples: pd.DataFrame, feature_table: pd.DataFrame) -> 
                 **metrics,
             }
         )
+        absolute_error = pd.to_numeric(scoped_samples.get("absolute_error"), errors="coerce")
+        support_signals = [("sample_wax", "sample_wax_intensity")]
+        support_signals.extend(
+            (f"knn_k{k}", f"knn_distance_k{k}")
+            for k in DEFAULT_K_VALUES
+            if f"knn_distance_k{k}" in scoped_samples
+        )
+        for signal, column in support_signals:
+            records.append(
+                {
+                    "scope": scope,
+                    "relation": f"{signal}_to_absolute_error",
+                    "feature": "__all__",
+                    "role": "all",
+                    "x": column,
+                    "y": "absolute_error",
+                    **_correlation(scoped_samples[column], absolute_error),
+                }
+            )
+            if "target_extremity" in scoped_samples:
+                partial = partial_spearman(
+                    scoped_samples[column], absolute_error, scoped_samples["target_extremity"]
+                )
+                records.append(
+                    {
+                        "scope": scope,
+                        "relation": f"{signal}_to_absolute_error_partial_target_extremity",
+                        "feature": "__all__",
+                        "role": "all",
+                        "x": column,
+                        "y": "absolute_error",
+                        "control": "target_extremity",
+                        **partial,
+                        "pearson_r": np.nan,
+                        "pearson_p": np.nan,
+                    }
+                )
+        if "target_extremity" in scoped_samples:
+            records.append(
+                {
+                    "scope": scope,
+                    "relation": "target_extremity_to_absolute_error",
+                    "feature": "__all__",
+                    "role": "target_control",
+                    "x": "target_extremity",
+                    "y": "absolute_error",
+                    **_correlation(scoped_samples["target_extremity"], absolute_error),
+                }
+            )
         scoped_features = feature_table[feature_table["sample_id"].isin(sample_ids)]
         sample_lookup = scoped_samples.set_index("sample_id")
         for (feature, role), group in scoped_features.groupby(["feature", "role"], sort=True):
@@ -100,6 +151,9 @@ def correlation_analysis(samples: pd.DataFrame, feature_table: pd.DataFrame) -> 
         return output
     output["spearman_q"] = np.nan
     output["pearson_q"] = np.nan
+    if "control" not in output:
+        output["control"] = ""
+    output["control"] = output["control"].fillna("")
     for _, indices in output.groupby(["scope", "relation"], sort=False).groups.items():
         output.loc[indices, "spearman_q"] = benjamini_hochberg(output.loc[indices, "spearman_p"])
         output.loc[indices, "pearson_q"] = benjamini_hochberg(output.loc[indices, "pearson_p"])

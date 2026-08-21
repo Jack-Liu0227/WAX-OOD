@@ -39,6 +39,15 @@ UNIQUE_X_TASKS = (
     "ti_uts",
 )
 
+# These figures compare composition and processing within the same X space.
+# Steel X spaces have no processing variables, so they remain in the audit tables
+# but are excluded from the role-comparison figures.
+ROLE_COMPARISON_X_TASKS = (
+    "al_uts",
+    "hea_uts",
+    "ti_uts",
+)
+
 X_SPACE_TASKS = {
     "al_uts": ("al_uts",),
     "hea_uts": ("hea_el", "hea_uts"),
@@ -93,6 +102,18 @@ class FollowupConfig:
     @property
     def cache_dir(self) -> Path:
         return self.output_root / "cache"
+
+    @property
+    def role_subgroup_root(self) -> Path:
+        return self.output_root / "composition_processing_subgroups"
+
+    @property
+    def role_subgroup_source_data_dir(self) -> Path:
+        return self.role_subgroup_root / "source_data"
+
+    @property
+    def role_subgroup_figure_dir(self) -> Path:
+        return self.role_subgroup_root / "figures"
 
     @property
     def derived_database(self) -> Path:

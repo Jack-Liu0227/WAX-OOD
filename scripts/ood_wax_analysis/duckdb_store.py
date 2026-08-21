@@ -24,7 +24,7 @@ from .task_scope import (
 )
 
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 
 
 _SCHEMA_SQL = """
@@ -116,6 +116,22 @@ CREATE TABLE IF NOT EXISTS sample_wax (
     PRIMARY KEY (analysis_id, split_id, sample_id)
 );
 
+CREATE TABLE IF NOT EXISTS sample_support (
+    analysis_id VARCHAR NOT NULL,
+    split_id VARCHAR NOT NULL,
+    sample_id VARCHAR NOT NULL,
+    knn_distance_k1 DOUBLE,
+    knn_effective_k1 INTEGER NOT NULL,
+    knn_distance_k5 DOUBLE,
+    knn_effective_k5 INTEGER NOT NULL,
+    knn_distance_k10 DOUBLE,
+    knn_effective_k10 INTEGER NOT NULL,
+    target_extremity DOUBLE,
+    target_train_mean DOUBLE,
+    target_train_sd DOUBLE,
+    PRIMARY KEY (analysis_id, split_id, sample_id)
+);
+
 CREATE TABLE IF NOT EXISTS global_feature_wax (
     analysis_id VARCHAR NOT NULL,
     split_id VARCHAR NOT NULL,
@@ -176,6 +192,7 @@ CREATE TABLE IF NOT EXISTS correlations (
     role VARCHAR NOT NULL,
     x VARCHAR NOT NULL,
     y VARCHAR NOT NULL,
+    control VARCHAR NOT NULL DEFAULT '',
     n INTEGER,
     spearman_r DOUBLE,
     spearman_p DOUBLE,
@@ -264,6 +281,10 @@ SELECT
     sw.sample_wax_intensity,
     sw.composition_wax_relevance,
     sw.process_wax_relevance,
+    ss.knn_distance_k1,
+    ss.knn_distance_k5,
+    ss.knn_distance_k10,
+    ss.target_extremity,
     mp.prediction_path
 FROM model_predictions AS mp
 JOIN analysis_runs AS ar USING (analysis_id)
@@ -271,7 +292,8 @@ JOIN splits AS sp USING (split_id)
 JOIN tasks AS t USING (task_id)
 JOIN models AS m USING (model_id)
 JOIN samples AS s USING (split_id, sample_id)
-JOIN sample_wax AS sw USING (analysis_id, split_id, sample_id);
+JOIN sample_wax AS sw USING (analysis_id, split_id, sample_id)
+LEFT JOIN sample_support AS ss USING (analysis_id, split_id, sample_id);
 
 CREATE OR REPLACE VIEW v_sample_features AS
 SELECT
@@ -323,6 +345,7 @@ SELECT
     c.role,
     c.x,
     c.y,
+    c.control,
     c.n,
     c.spearman_r,
     c.spearman_p,
@@ -510,6 +533,7 @@ _ANALYSIS_TABLES = (
     "global_feature_wax",
     "feature_preprocessing",
     "sample_feature_wax",
+    "sample_support",
     "sample_wax",
     "coverage",
 )
@@ -551,11 +575,11 @@ class DuckDBStore:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.connection = duckdb.connect(str(self.path))
         self.connection.execute(_SCHEMA_SQL)
-        self._migrate_analysis_runs()
+        self._migrate_schema()
         self.connection.execute(_VIEWS_SQL)
 
-    def _migrate_analysis_runs(self) -> None:
-        """Add method-identity columns when opening a schema-v1 explorer database."""
+    def _migrate_schema(self) -> None:
+        """Add backward-compatible method and local-support columns."""
 
         existing = {
             str(row[0]) for row in self.connection.execute("DESCRIBE analysis_runs").fetchall()
@@ -575,6 +599,13 @@ class DuckDBStore:
                 self.connection.execute(
                     f'ALTER TABLE analysis_runs ADD COLUMN "{column}" {definition}'
                 )
+        correlation_columns = {
+            str(row[0]) for row in self.connection.execute("DESCRIBE correlations").fetchall()
+        }
+        if "control" not in correlation_columns:
+            self.connection.execute(
+                "ALTER TABLE correlations ADD COLUMN control VARCHAR DEFAULT ''"
+            )
 
     def close(self) -> None:
         self.connection.close()
@@ -764,11 +795,15 @@ class DuckDBStore:
         self._upsert("samples", samples, samples.columns)
 
     def has_wax(self, analysis_id: str, split_id: str) -> bool:
-        count = self.connection.execute(
-            "SELECT COUNT(*) FROM sample_wax WHERE analysis_id = ? AND split_id = ?",
-            [analysis_id, split_id],
-        ).fetchone()[0]
-        return bool(count)
+        wax_count, support_count = self.connection.execute(
+            """
+            SELECT
+                (SELECT COUNT(*) FROM sample_wax WHERE analysis_id = ? AND split_id = ?),
+                (SELECT COUNT(*) FROM sample_support WHERE analysis_id = ? AND split_id = ?)
+            """,
+            [analysis_id, split_id, analysis_id, split_id],
+        ).fetchone()
+        return bool(wax_count and wax_count == support_count)
 
     def write_wax(
         self,
@@ -793,6 +828,21 @@ class DuckDBStore:
             "process_wax_relevance",
         ]
         self._upsert("sample_wax", sample_rows, sample_columns)
+        support_columns = [
+            "analysis_id",
+            "split_id",
+            "sample_id",
+            "knn_distance_k1",
+            "knn_effective_k1",
+            "knn_distance_k5",
+            "knn_effective_k5",
+            "knn_distance_k10",
+            "knn_effective_k10",
+            "target_extremity",
+            "target_train_mean",
+            "target_train_sd",
+        ]
+        self._upsert("sample_support", sample_rows, support_columns)
         global_rows = (
             feature_table[["feature", "global_feature_wax_relevance"]]
             .drop_duplicates()
@@ -850,9 +900,14 @@ class DuckDBStore:
             """
             SELECT w.sample_id, s.test_subset, w.wax_distance, w.sample_wax_relevance,
                    w.sample_wax_share, w.sample_wax_intensity,
-                   w.composition_wax_relevance, w.process_wax_relevance
+                   w.composition_wax_relevance, w.process_wax_relevance,
+                   ss.knn_distance_k1, ss.knn_effective_k1,
+                   ss.knn_distance_k5, ss.knn_effective_k5,
+                   ss.knn_distance_k10, ss.knn_effective_k10,
+                   ss.target_extremity, ss.target_train_mean, ss.target_train_sd
             FROM sample_wax AS w
             JOIN samples AS s USING (split_id, sample_id)
+            LEFT JOIN sample_support AS ss USING (analysis_id, split_id, sample_id)
             WHERE w.analysis_id = ? AND w.split_id = ?
             ORDER BY w.sample_id
             """,
@@ -969,6 +1024,7 @@ class DuckDBStore:
                     "role",
                     "x",
                     "y",
+                    "control",
                     "n",
                     "spearman_r",
                     "spearman_p",

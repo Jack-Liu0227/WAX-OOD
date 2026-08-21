@@ -1,0 +1,42 @@
+schema_version: 1
+project_root: .
+output_dir: output/elastic_modulus_rx_analysis/composition_fraction
+splits_dir: output/elastic_modulus_rx_analysis/composition_fraction/splits
+ofm_split_distances: output/yx_severity_map/csv/yx_split_distances.csv
+ofm_severity_summary: output/yx_severity_map/csv/yx_severity_summary.csv
+random_cv_task_metrics: output/random_cv_rx_analysis/catboost_nested_cv/task_metrics.csv
+dpi: 600
+tail_fractions: [0.1, 0.2, 0.3]
+
+tasks:
+  - task_id: Matbench log-KVRH
+    alloy_type: MatbenchLogKvrh
+    data_path: datasets/matbench_convert/matbench_log_kvrh.csv
+    target_column: log10(K_VRH)
+    structure_column: structure
+  - task_id: Matbench log-GVRH
+    alloy_type: MatbenchLogGvrh
+    data_path: datasets/matbench_convert/matbench_log_gvrh.csv
+    target_column: log10(G_VRH)
+    structure_column: structure
+
+split:
+  random_state: 42
+  test_size: 0.2
+  extrapolation_side: low_to_high
+  random_cv_folds: 5
+  loco_cluster_count: 50
+  sparse_candidate_pool_size: 500
+  sparse_cluster_count: 50
+  sparse_samples_per_cluster: 1
+  sparse_neighbors_per_seed: 5
+  pca_components: 20
+
+inference:
+  seed: 314159
+  bootstrap_replicates: 2000
+  permutation_replicates: 10000
+  max_pair_draws: 100000
+  bootstrap_pair_draws: 512
+  permutation_pair_pool: 25000
+  structural_bootstrap_replicates: 2000

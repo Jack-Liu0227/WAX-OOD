@@ -1,0 +1,30 @@
+schema_version: 1
+project_root: .
+baseline_run_dir: output/random_cv_rx_analysis/catboost_nested_cv
+composition_split_root: output/elastic_modulus_rx_analysis/composition_fraction/splits
+composition_rx_summary: output/elastic_modulus_rx_analysis/composition_fraction/csv/severity_summary.csv
+output_dir: output/yz_severity_map_task_sets/10_tasks/random_cv_rx_composition_aligned
+task_order:
+  - Al-UTS
+  - HEA-El
+  - HEA-UTS
+  - Matbench Steel-YS
+  - Steel-El
+  - Steel-UTS
+  - Ti-El
+  - Ti-UTS
+  - Matbench log-GVRH
+  - Matbench log-KVRH
+replacement_tasks:
+  - Matbench log-GVRH
+  - Matbench log-KVRH
+expected_representation_id: composition_fraction_v1
+expected_representation_kind: composition
+inner_splits: 3
+tuning_seed: 314159
+model_seed: 42
+thread_count: 1
+max_inner_candidates: null
+bootstrap_replicates: 2000
+bootstrap_seed: 42
+dpi: 600

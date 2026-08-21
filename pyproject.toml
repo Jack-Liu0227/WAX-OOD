@@ -19,6 +19,7 @@ dependencies = [
   "scikit-learn>=1.4",
   "scipy>=1.11",
   "torch>=2.1",
+  "PyYAML>=6.0",
 ]
 
 [project.optional-dependencies]
@@ -54,7 +55,7 @@ acquisition-models = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/wax", "src/data_processing", "src/severity_map"]
+packages = ["src/wax", "src/data_processing", "src/severity_map", "src/wax_causal_discovery"]
 
 [tool.pytest.ini_options]
 addopts = "-ra --import-mode=importlib"

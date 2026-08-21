@@ -14,7 +14,7 @@ import pandas as pd
 from matplotlib.colors import to_rgba
 from matplotlib.lines import Line2D
 from matplotlib.patches import Rectangle
-from matplotlib.ticker import NullFormatter
+from matplotlib.ticker import AutoMinorLocator, MaxNLocator, NullFormatter
 
 from .config import (
     HIGH_SEVERITY_REGION,
@@ -88,7 +88,22 @@ def multiplier_ticks(values: pd.Series) -> list[float]:
     return [tick for tick in TICK_CANDIDATES if lower <= tick <= upper]
 
 
-def _set_ticks(axes: plt.Axes, x_values: pd.Series, y_values: pd.Series) -> None:
+def _set_ticks(
+    axes: plt.Axes,
+    x_values: pd.Series,
+    y_values: pd.Series,
+    *,
+    log_scale: bool = True,
+) -> None:
+    axes.set_xlim(*axis_limits(x_values))
+    axes.set_ylim(*axis_limits(y_values))
+    if not log_scale:
+        locator = MaxNLocator(nbins=8, steps=(1, 2, 2.5, 5, 10))
+        axes.xaxis.set_major_locator(locator)
+        axes.yaxis.set_major_locator(MaxNLocator(nbins=8, steps=(1, 2, 2.5, 5, 10)))
+        axes.xaxis.set_minor_locator(AutoMinorLocator())
+        axes.yaxis.set_minor_locator(AutoMinorLocator())
+        return
     x_ticks = multiplier_ticks(x_values)
     y_ticks = multiplier_ticks(y_values)
     axes.set_xticks(x_ticks)
@@ -99,8 +114,6 @@ def _set_ticks(axes: plt.Axes, x_values: pd.Series, y_values: pd.Series) -> None
     # minor ticks, which prints 2x10^0 next to our plain "2". Keep minors unlabelled.
     axes.xaxis.set_minor_formatter(NullFormatter())
     axes.yaxis.set_minor_formatter(NullFormatter())
-    axes.set_xlim(*axis_limits(x_values))
-    axes.set_ylim(*axis_limits(y_values))
 
 
 def _style_axis(
@@ -225,8 +238,13 @@ def plot_overview(
     y_column: str = "Rx",
     x_label: str = X_LABEL,
     y_label: str = Y_LABEL,
+    log_scale: bool = True,
 ) -> list[Path]:
-    """Draw every task and protocol on one log-log severity map."""
+    """Draw every task and protocol on one severity map.
+
+    ``log_scale=True`` preserves the published log-log view.  Set it to ``False``
+    for a linear-coordinate rendering of the same severity ratios.
+    """
 
     work = plottable_yz_summary(summary) if y_column == "Rz" else plottable_summary(summary)
     if work.empty:
@@ -268,9 +286,10 @@ def plot_overview(
             ),
         )
 
-    axes.set_xscale("log")
-    axes.set_yscale("log")
-    _set_ticks(axes, work[x_column], work[y_column])
+    scale = "log" if log_scale else "linear"
+    axes.set_xscale(scale)
+    axes.set_yscale(scale)
+    _set_ticks(axes, work[x_column], work[y_column], log_scale=log_scale)
     if highlight_region is not None:
         _high_severity_region(axes, highlight_region[0], highlight_region[1])
     _reference_lines(axes)
@@ -332,6 +351,7 @@ def plot_by_task(
     y_column: str = "Rx",
     x_label: str = X_LABEL,
     y_label: str = Y_LABEL,
+    log_scale: bool = True,
 ) -> list[Path]:
     """Draw one small panel per task, annotating each protocol inline."""
 
@@ -367,9 +387,10 @@ def plot_by_task(
                 fontsize=6.5,
                 color="#222222",
             )
-        axes.set_xscale("log")
-        axes.set_yscale("log")
-        _set_ticks(axes, group[x_column], group[y_column])
+        scale = "log" if log_scale else "linear"
+        axes.set_xscale(scale)
+        axes.set_yscale(scale)
+        _set_ticks(axes, group[x_column], group[y_column], log_scale=log_scale)
         _reference_lines(axes)
         _style_axis(
             axes,
@@ -403,6 +424,7 @@ def plot_yz_overview(
     formats: Iterable[str] = ("png",),
     dpi: int = 300,
     highlight_region: tuple[float, float] | None = HIGH_SEVERITY_REGION,
+    log_scale: bool = True,
 ) -> list[Path]:
     """Draw the new Ry/Rz overview while leaving the Y-X plot unchanged."""
 
@@ -418,6 +440,7 @@ def plot_yz_overview(
         y_column="Rz",
         x_label=X_LABEL,
         y_label=Z_LABEL,
+        log_scale=log_scale,
     )
 
 
@@ -428,6 +451,7 @@ def plot_yz_by_task(
     scope_label: str = "Pure OOD",
     formats: Iterable[str] = ("png",),
     dpi: int = 300,
+    log_scale: bool = True,
 ) -> list[Path]:
     """Draw one Ry/Rz panel per task."""
 
@@ -442,4 +466,5 @@ def plot_yz_by_task(
         y_column="Rz",
         x_label=X_LABEL,
         y_label=Z_LABEL,
+        log_scale=log_scale,
     )

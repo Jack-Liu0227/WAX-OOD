@@ -27,6 +27,19 @@
 - `datasets/`, `models/`, and result/output directories: research inputs and generated
   artifacts. Avoid broad rewrites or cleanup in these directories.
 
+## Dataset-Agnostic Analysis Modules
+
+- Reusable packages under `src/` must not hard-code alloy families, dataset
+  paths, task IDs, target names, feature names, treatment names, or
+  dataset-specific thresholds.
+- Dataset- and task-specific choices must be supplied through versioned configs,
+  manifests, registries, or CLI arguments.
+- Core workflows must load feature roles, targets, sample identities, treatment
+  encodings, and output namespaces from validated specifications.
+- A new reusable analysis package must include a synthetic test using unrelated
+  dataset, task, target, and feature names to demonstrate that its behavior is
+  not tied to the dataset used for its first production run.
+
 ## Environment And Commands
 
 - Run commands from the repository root.

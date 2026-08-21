@@ -1,0 +1,57 @@
+schema_version: 3
+project_root: .
+splits_root: output/ood_splits
+output_dir: output/acquisition/.model_comparison_staging
+
+canonical_selection_mode: recompute
+historical_selection_source: null
+
+task_ids:
+  - al_uts
+  - hea_el
+  - hea_uts
+  - matbench_steel_ys
+  - steel_el
+  - steel_uts
+  - ti_el
+  - ti_uts
+folds: [0, 1, 2, 3, 4]
+
+models: [sklearn_rf, xgboost, lightgbm, catboost, mlp]
+policies: [wax_contribution, uncertainty, random]
+
+partition:
+  pool_fraction: 0.5
+  partition_seeds: [17, 29, 43]
+  randcv_fraction: 0.2
+  randcv_seed: 314159
+
+budgets:
+  fractions: [0.0, 0.05, 0.1, 0.2, 0.4]
+
+committee:
+  seeds: [42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+
+seeds:
+  acquisition: 101
+  random_acquisition: [101, 211, 307]
+
+tuning_seed: 314159
+
+preprocessing:
+  missing: median
+  variance_floor_abs: 0.0
+  variance_floor_rel: 1.0e-8
+
+wax:
+  solver: exact
+  reg: null
+  tol: 1.0e-8
+  max_iter: 1000000
+
+runtime:
+  resume: true
+  fail_fast: false
+  max_workers: 4
+  estimator_threads: 1
+  max_retries: 2

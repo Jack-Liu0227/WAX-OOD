@@ -14,7 +14,7 @@ from .statistics import quantile_trend
 
 def _finish(figure: plt.Figure, path: Path) -> None:
     figure.tight_layout()
-    figure.savefig(path, dpi=180, bbox_inches="tight")
+    figure.savefig(path.with_suffix(".png"), dpi=600, bbox_inches="tight")
     plt.close(figure)
 
 

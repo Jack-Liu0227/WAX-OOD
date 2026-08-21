@@ -79,14 +79,18 @@ def atomic_json(path: Path, payload: Any) -> None:
 def write_tables(
     config: FollowupConfig,
     tables: Mapping[str, pd.DataFrame],
+    *,
+    source_data_dir: Path | None = None,
 ) -> None:
+    output_dir = source_data_dir or config.source_data_dir
+    output_dir.mkdir(parents=True, exist_ok=True)
     connection = duckdb.connect(str(config.derived_database))
     try:
         for name, frame in tables.items():
             connection.register("incoming_frame", frame)
             connection.execute(f'CREATE OR REPLACE TABLE "{name}" AS SELECT * FROM incoming_frame')
             connection.unregister("incoming_frame")
-            output = config.source_data_dir / f"{name}.csv"
+            output = output_dir / f"{name}.csv"
             temporary = output.with_suffix(".csv.tmp")
             frame.to_csv(temporary, index=False)
             temporary.replace(output)

@@ -56,6 +56,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--task-sets", nargs="+", choices=TASK_SET_ORDER, default=TASK_SET_ORDER)
     parser.add_argument("--dpi", type=int, default=300)
+    parser.add_argument(
+        "--scale",
+        choices=("log", "linear"),
+        default="log",
+        help="coordinate scale for exported figures; linear outputs use a _linear suffix",
+    )
     parser.add_argument("--node", type=Path)
     parser.add_argument("--artifact-node-modules", type=Path)
     parser.add_argument("--no-workbooks", action="store_true")
@@ -82,10 +88,13 @@ def _plot_profile(
     *,
     compact: bool,
     dpi: int,
+    scale: str = "log",
 ) -> None:
     methods = CORE_METHODS if compact else METHOD_ORDER
     work = ordered_method_summary(summary, methods)
     suffix = "_3_methods" if compact else ""
+    if scale == "linear":
+        suffix += "_linear"
     scope = "Core OOD" if compact else "Pure OOD"
     specs = (
         (
@@ -142,6 +151,7 @@ def _plot_profile(
             y_column=y_column,
             x_label=x_label,
             y_label=y_label,
+            log_scale=scale == "log",
         )
 
 
@@ -210,8 +220,8 @@ def main(argv: list[str] | None = None) -> int:
         task_set_root = args.output_root / name
         task_set_root.mkdir(parents=True, exist_ok=True)
         _clean_obsolete_layout(task_set_root)
-        _plot_profile(summary, task_set_root, compact=False, dpi=args.dpi)
-        _plot_profile(summary, task_set_root, compact=True, dpi=args.dpi)
+        _plot_profile(summary, task_set_root, compact=False, dpi=args.dpi, scale=args.scale)
+        _plot_profile(summary, task_set_root, compact=True, dpi=args.dpi, scale=args.scale)
         if not args.no_workbooks:
             _write_workbooks(
                 summary,

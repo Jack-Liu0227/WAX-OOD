@@ -13,7 +13,7 @@ from .models import MODEL_NAMES
 
 
 POLICY_NAMES = ("wax_contribution", "uncertainty", "random")
-MODEL_COMPARISON_SCHEMA_VERSION = 1
+MODEL_COMPARISON_SCHEMA_VERSION = 3
 
 
 def _tuple(raw: Any, cast: type = str) -> tuple:
@@ -103,7 +103,7 @@ class ModelComparisonConfig:
     project_root: Path
     splits_root: Path
     output_dir: Path
-    historical_selection_source: Path
+    historical_selection_source: Path | None
     task_ids: tuple[str, ...]
     folds: tuple[int, ...]
     models: tuple[str, ...] = MODEL_NAMES
@@ -116,6 +116,7 @@ class ModelComparisonConfig:
     wax: WaxSpec = field(default_factory=WaxSpec)
     runtime: RuntimeSpec = field(default_factory=RuntimeSpec)
     tuning_seed: int = 314159
+    canonical_selection_mode: str = "recompute"
     schema_version: int = MODEL_COMPARISON_SCHEMA_VERSION
 
     def __post_init__(self) -> None:
@@ -129,6 +130,10 @@ class ModelComparisonConfig:
             raise ValueError("formal scope requires eight tasks and LOCO folds 0-4")
         if self.tuning_seed != 314159:
             raise ValueError("formal T0-only tuning seed must be 314159")
+        if self.canonical_selection_mode not in {"recompute", "historical"}:
+            raise ValueError("canonical selection mode must be recompute or historical")
+        if self.canonical_selection_mode == "historical" and self.historical_selection_source is None:
+            raise ValueError("historical canonical selection mode requires a source CSV")
 
     @property
     def trajectories_per_block(self) -> int:
@@ -146,8 +151,10 @@ class ModelComparisonConfig:
 
     def as_dict(self) -> dict[str, Any]:
         payload = asdict(self)
-        for key in ("project_root", "splits_root", "output_dir", "historical_selection_source"):
+        for key in ("project_root", "splits_root", "output_dir"):
             payload[key] = str(payload[key])
+        source = payload["historical_selection_source"]
+        payload["historical_selection_source"] = None if source is None else str(source)
         return payload
 
     @property
@@ -179,16 +186,13 @@ def load_model_comparison_config(path: str | Path) -> ModelComparisonConfig:
     prep_raw = dict(raw.get("preprocessing", {}))
     wax_raw = dict(raw.get("wax", {}))
     runtime_raw = dict(raw.get("runtime", {}))
+    historical_raw = raw.get("historical_selection_source")
     return ModelComparisonConfig(
         project_root=project,
         splits_root=_resolve(project, raw.get("splits_root", "output/ood_splits")),
         output_dir=_resolve(project, raw.get("output_dir", "output/acquisition/model_comparison")),
-        historical_selection_source=_resolve(
-            project,
-            raw.get(
-                "historical_selection_source",
-                "output/acquisition/full_acquisition/selected_samples.csv",
-            ),
+        historical_selection_source=(
+            None if historical_raw is None else _resolve(project, historical_raw)
         ),
         task_ids=_tuple(raw.get("task_ids")),
         folds=_tuple(raw.get("folds"), int),
@@ -227,6 +231,7 @@ def load_model_comparison_config(path: str | Path) -> ModelComparisonConfig:
             max_retries=int(runtime_raw.get("max_retries", 2)),
         ),
         tuning_seed=int(raw.get("tuning_seed", 314159)),
+        canonical_selection_mode=str(raw.get("canonical_selection_mode", "recompute")),
         schema_version=int(raw.get("schema_version", MODEL_COMPARISON_SCHEMA_VERSION)),
     )
 
@@ -249,9 +254,13 @@ TABLE_SCHEMAS: dict[str, list[str]] = {
         "partition_seed", "model_name", "policy", "acquisition_seed", "round",
         "budget_count", "budget_fraction", "pool_size_initial", "train_size",
         "evaluation_size", "randcv_size", "mae", "rmse", "randcv_mae",
-        "relative_mae", "t0_nmae", "t0_scale", "t0_scale_method",
-        "ood_degradation_ratio", "ood_gap", "ood_gap_closure", "wx_reference",
-        "wx_closure", "local_support_reference", "preprocess_fit_ids_hash",
+        "relative_mae", "relative_evaluation_mae", "relative_randcv_mae",
+        "t0_nmae", "t0_scale", "t0_scale_method",
+        "ood_degradation_ratio", "ood_gap", "ood_gap_closure",
+        "wx_evaluation_reference", "wx_evaluation_closure",
+        "wx_randcv_reference", "wx_randcv_closure",
+        "wx_reference", "wx_closure", "local_support_reference",
+        "preprocess_fit_ids_hash",
         "reference_scaler_hash", "model_parameter_hash", "committee_hash",
         "selected_batch_ids", "selected_ids_hash", "status",
     ],

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "period": "7d",
+  "max_papers": 8,
+  "min_score": 4,
+  "notify_when_empty": true,
+  "archive_dir": "archive/literature_digest",
+  "delivery_provider": "auto",
+  "preferences": {
+    "version": 2,
+    "core_interests": [
+      "AI for materials",
+      "materials discovery",
+      "materials informatics",
+      "autonomous materials discovery",
+      "alloy",
+      "metallic materials",
+      "high-entropy alloy"
+    ],
+    "methods_interests": [
+      "agentic AI",
+      "AI agent",
+      "multi-agent system",
+      "Wasserstein distance",
+      "optimal transport",
+      "property prediction",
+      "surrogate model",
+      "active learning",
+      "machine learning potential",
+      "interatomic potential",
+      "graph neural network"
+    ],
+    "positive_signals": [
+      "LLM agent",
+      "scientific agent",
+      "closed-loop laboratory",
+      "autonomous experimentation",
+      "inverse design",
+      "model prediction"
+    ],
+    "negative_signals": [],
+    "favorite_authors": [],
+    "arxiv_categories": [
+      "cs.AI",
+      "cs.LG",
+      "stat.ML",
+      "cond-mat.mtrl-sci",
+      "physics.comp-ph"
+    ],
+    "last_updated": "2026-08-16",
+    "history": []
+  }
+}

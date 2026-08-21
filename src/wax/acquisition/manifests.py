@@ -14,8 +14,14 @@ from scripts.ood_wax_analysis.predictions import normalize_sample_id
 from scripts.ood_wax_analysis.splits import SplitJob, load_split_frames
 from scripts.ood_wax_analysis.task_scope import job_task_id
 
-from .models import stable_hash
-from .schema import PartitionSpec
+from .models import TrainOnlyPreprocessor, stable_hash
+from .policies import (
+    compute_wax_diagnostics,
+    random_scores,
+    select_highest,
+    wax_contribution_scores,
+)
+from .schema import ModelComparisonConfig, PartitionSpec
 
 
 def _rank(seed: int, purpose: str, sample_id: str) -> str:
@@ -219,3 +225,136 @@ def canonical_selection_rows(
             }
         )
     return rows
+
+
+def _canonical_budget_targets(pool_size: int, fractions: Iterable[float]) -> tuple[int, ...]:
+    targets = {
+        0 if fraction == 0 else min(pool_size, int(math.ceil(pool_size * fraction)))
+        for fraction in fractions
+    }
+    targets.add(0)
+    return tuple(sorted(targets))
+
+
+def _canonical_preprocessor(config: ModelComparisonConfig) -> TrainOnlyPreprocessor:
+    return TrainOnlyPreprocessor(
+        missing=config.preprocessing.missing,
+        variance_floor_abs=config.preprocessing.variance_floor_abs,
+        variance_floor_rel=config.preprocessing.variance_floor_rel,
+    )
+
+
+def recompute_canonical_selection_rows(
+    bundles: Iterable[ManifestBundle],
+    config: ModelComparisonConfig,
+) -> list[dict[str, Any]]:
+    """Build model-independent WaX/random sequences without accessing labels."""
+
+    records: list[dict[str, Any]] = []
+    policies = (
+        ("wax_contribution", (config.seeds.acquisition_seed,)),
+        ("random", config.seeds.random_acquisition_seeds),
+    )
+    provenance = stable_hash(
+        {
+            "schema_version": config.schema_version,
+            "mode": "recompute",
+            "budgets": config.budgets.fractions,
+            "preprocessing": {
+                "missing": config.preprocessing.missing,
+                "variance_floor_abs": config.preprocessing.variance_floor_abs,
+                "variance_floor_rel": config.preprocessing.variance_floor_rel,
+            },
+            "wax": {
+                "solver": config.wax.solver,
+                "reg": config.wax.reg,
+                "tol": config.wax.tol,
+                "max_iter": config.wax.max_iter,
+                "p": 1,
+                "q": 2,
+            },
+        }
+    )
+    for bundle in bundles:
+        manifest = bundle.manifest
+        targets = _canonical_budget_targets(len(bundle.pool), config.budgets.fractions)
+        for policy, seeds in policies:
+            for acquisition_seed in seeds:
+                selected_ids: list[str] = []
+                for round_index, target_budget in enumerate(targets[1:], start=1):
+                    # Selection scores are computed from the state before this acquisition
+                    # round. The legacy workflow therefore used state round 0 for the
+                    # samples recorded as round 1, state round 1 for recorded round 2, etc.
+                    state_round_index = round_index - 1
+                    remaining = [
+                        sample_id
+                        for sample_id in manifest.pool_ids
+                        if sample_id not in set(selected_ids)
+                    ]
+                    count = target_budget - len(selected_ids)
+                    if policy == "wax_contribution":
+                        selected_frame = (
+                            bundle.pool.loc[selected_ids]
+                            if selected_ids
+                            else bundle.pool.iloc[:0]
+                        )
+                        train_raw = pd.concat([bundle.t0, selected_frame], axis=0)
+                        preprocessor = _canonical_preprocessor(config)
+                        train_x = preprocessor.fit_transform(bundle.features(train_raw))
+                        candidate_x = preprocessor.transform(
+                            bundle.features(bundle.pool.loc[remaining])
+                        )
+                        scores = wax_contribution_scores(
+                            compute_wax_diagnostics(train_x, candidate_x, config.wax),
+                            candidate_x.index,
+                        )
+                    else:
+                        scores = random_scores(
+                            pd.Index(remaining), acquisition_seed, state_round_index
+                        )
+                    selected_batch = select_highest(
+                        scores,
+                        count,
+                        acquisition_seed=acquisition_seed,
+                        round_index=state_round_index,
+                    )
+                    budget_before = len(selected_ids)
+                    for selection_rank, sample_id in enumerate(selected_batch, start=1):
+                        score = scores.loc[sample_id]
+                        identity = {
+                            "manifest_id": manifest.manifest_id,
+                            "policy": policy,
+                            "acquisition_seed": acquisition_seed,
+                            "round": round_index,
+                            "sample_id": sample_id,
+                        }
+                        records.append(
+                            {
+                                "canonical_id": stable_hash(identity),
+                                "manifest_id": manifest.manifest_id,
+                                "task_id": manifest.task_id,
+                                "loco_cluster": manifest.loco_cluster,
+                                "partition_seed": manifest.partition_seed,
+                                "policy": policy,
+                                "acquisition_seed": acquisition_seed,
+                                "round": round_index,
+                                "budget_before": budget_before,
+                                "budget_count": target_budget,
+                                "selection_rank": selection_rank,
+                                "sample_id": sample_id,
+                                "score": float(score["score"]),
+                                "score_definition": str(score["score_definition"]),
+                                "wax_raw_relevance": float(score["wax_raw_relevance"]),
+                                "wax_share": float(score["wax_share"]),
+                                "wax_intensity": float(score["wax_intensity"]),
+                                "source_model_seed": -1,
+                                "source_run_id": "recomputed_from_manifest",
+                                "source_sha256": provenance,
+                            }
+                        )
+                    selected_ids.extend(selected_batch)
+                if len(selected_ids) != targets[-1] or len(selected_ids) != len(set(selected_ids)):
+                    raise RuntimeError("recomputed canonical selection is incomplete or duplicated")
+    if not records:
+        raise ValueError("cannot recompute canonical selections without manifest bundles")
+    return records

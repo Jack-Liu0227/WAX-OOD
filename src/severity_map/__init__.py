@@ -17,9 +17,25 @@ from .distances import (
     y_space_distance,
     z_space_distance,
 )
+from .model_baselines import (
+    ALL_METHODS,
+    MODEL_TO_METHOD,
+    build_baseline_manifest,
+    family_table,
+    fixed_baseline_table,
+    mapping_table,
+)
 from .plotting import plot_by_task, plot_overview, plot_yz_by_task, plot_yz_overview
 from .splits import SeveritySplit, discover_splits, load_frames
 from .summary import aggregate_folds, build_severity_summary, plottable_summary, plottable_yz_summary
+from .two_axis_stats import (
+    load_environments,
+    power_to_exclude,
+    task_aggregate_bootstrap,
+    task_aggregate_correlation,
+    task_cluster_bootstrap,
+    within_task_permutation,
+)
 from .workflow import SeverityMapConfig, compute_split_table, run_severity_map
 from .zspace import (
     ZEmbeddingSettings,
@@ -35,8 +51,10 @@ from .zspace import (
 )
 
 __all__ = [
+    "ALL_METHODS",
     "METHOD_COLORS",
     "METHOD_ORDER",
+    "MODEL_TO_METHOD",
     "TASK_ORDER",
     "SeverityMapConfig",
     "SeveritySplit",
@@ -45,7 +63,13 @@ __all__ = [
     "ZEmbeddingSettings",
     "ZSpaceModel",
     "aggregate_folds",
+    "build_baseline_manifest",
     "build_severity_summary",
+    "family_table",
+    "fixed_baseline_table",
+    "load_environments",
+    "mapping_table",
+    "power_to_exclude",
     "compute_split_table",
     "discover_splits",
     "load_frames",
@@ -65,8 +89,12 @@ __all__ = [
     "legacy_coordinate_path",
     "validate_legacy_coordinates",
     "split_distances",
+    "task_aggregate_bootstrap",
+    "task_aggregate_correlation",
+    "task_cluster_bootstrap",
     "task_id_for",
     "weighted_fold_mean",
+    "within_task_permutation",
     "x_space_distance",
     "y_space_distance",
     "z_space_distance",

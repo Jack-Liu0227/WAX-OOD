@@ -1,8 +1,9 @@
-schema_version: 1
+schema_version: 3
 project_root: .
 splits_root: output/ood_splits
 output_dir: output/acquisition/model_comparison
-historical_selection_source: output/acquisition/full_acquisition/selected_samples.csv
+canonical_selection_mode: recompute
+historical_selection_source: null
 
 task_ids:
   - al_uts

@@ -17,6 +17,7 @@ from .plots import (
     plot_subgroup_supplement,
 )
 from .roles import compare_w1_w2, compute_w2_uwax, load_w1_role_tables
+from .role_subgroup_workflow import run_role_subgroup_workflow
 from .subgroups import compute_loco_subgroups
 
 
@@ -74,6 +75,8 @@ def _write_claim_map(config: FollowupConfig) -> None:
 | `figure_role_w2_sensitivity` | Separate-coupling robustness | `uwax_role_attribution`, `w1_w2_role_comparison`, `feature_role_audit` | W1 and W2 values are never merged |
 | `figure_loco_subgroup_main` | Source-cluster mismatch structure | `cluster_wax`, `cluster_max_burden` | All 25 source-cluster maxima are shown; high burden is not causal coverage importance |
 | `figure_loco_subgroup_all_*` | Five independent X-space audits | `cluster_wax`, `cluster_mapping_audit` | Shared-X prediction targets are not duplicated; diagonal cells are unavailable by LOCO construction |
+| `composition_processing_subgroups/figures/figure_cluster_role_contribution` | Source-cluster contribution to total W_x by physical role | `cluster_role_wax`, `source_sample_role_wax` | Composition and processing add to the fixed-coupling total; unavailable processing is N/A |
+| `composition_processing_subgroups/figures/figure_cluster_role_burden` | Within-role disproportionate source-cluster workload | `cluster_role_wax`, `cluster_role_audit` | Burden is normalized within each available role and does not measure role magnitude |
 | Acquisition figures | Prospective policy comparison | Acquisition schema-v2 tables | No efficiency claim before all runs complete |
 
 ## Required manuscript linkage after author approval
@@ -102,6 +105,12 @@ def _write_figure_legends(config: FollowupConfig) -> None:
 ## LOCO subgroup attribution
 
 **Figure | Training-cluster transport burden under LOCO.** **a-e,** Cluster-pooled source WaX relevance share for five independent X spaces. Rows denote held-out test clusters and columns denote available source training clusters; diagonal cells are unavailable by construction. **f,** Maximum transport burden for every source cluster in every X space (25 points). Each maximum is taken over the four LOCO folds in which that source cluster remains in training. Values above one indicate disproportionate mismatch burden relative to training mass, not causal coverage importance.
+
+## Composition/processing LOCO subgroup attribution
+
+**Supplementary Figure | Physical subspace contributions by source cluster.** Rows denote held-out test clusters and columns denote source training clusters. The upper and lower matrix rows show composition and processing relevance divided by the fold-specific total W1 distance, respectively. Composition and processing cells add to the corresponding total cluster relevance share. Processing is N/A for Steel and Matbench steel.
+
+**Supplementary Figure | Within-role source-cluster transport burden.** Each composition or processing relevance matrix is normalized within its role and divided by source training mass share. Values above one indicate disproportionate workload within that role; they do not indicate the role's contribution to total W1.
 """
     (config.output_root / "figure_legends_draft.md").write_text(content, encoding="utf-8")
 
@@ -193,6 +202,12 @@ def run_followup_workflow(config: FollowupConfig) -> Path:
     }
     write_tables(config, tables)
 
+    role_subgroup_tables, role_subgroup_validation = run_role_subgroup_workflow(
+        config,
+        w1_split=w1_split,
+        cluster_wax=subgroup_tables["cluster_wax"],
+    )
+
     plot_role_attribution_main(
         role_tables["role_task_loco_summary"],
         w1_split,
@@ -239,6 +254,10 @@ def run_followup_workflow(config: FollowupConfig) -> Path:
         "subgroup_max_source_conservation_residual": float(
             np.max(np.abs(subgroup_audit["source_relevance_conservation_residual"]))
         ),
+        "role_subgroup_table_rows": {
+            name: int(len(frame)) for name, frame in role_subgroup_tables.items()
+        },
+        "role_subgroup_validation": role_subgroup_validation,
         "w1_w2_statistics": comparison_statistics,
     }
     atomic_json(config.output_root / "validation_summary.json", validation)
