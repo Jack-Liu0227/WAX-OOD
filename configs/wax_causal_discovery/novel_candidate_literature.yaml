@@ -1,0 +1,458 @@
+schema_version: 1
+novelty_wording: no_exact_or_near_match_found
+
+studies:
+  - study_id: wen2020_al_zn_aging
+    title: Aging precipitation characteristics and tensile properties of Al-Zn-Mg-Cu alloys with different additional Zn contents
+    authors: [Kai Wen, Bai-Qing Xiong, Yong-An Zhang, Xi-Wu Li, Zhi-Hui Li, Li-Zhen Yan, Hong-Wei Yan, Hong-Wei Liu]
+    year: 2021
+    journal: Rare Metals
+    doi: 10.1007/s12598-020-01495-1
+    url: https://doi.org/10.1007/s12598-020-01495-1
+    study_type: primary_experimental
+    material_system: Al-9.3Zn-2.0Mg-1.8Cu and Al-9.8Zn-2.0Mg-1.8Cu alloys
+    experimental_evidence: >-
+      TEM and tensile tests found similar strength after single-stage peak aging, but higher
+      strength for 9.8 wt% Zn after matched double-stage aging; the difference tracked GP-zone,
+      eta-prime, and eta precipitation characteristics.
+    applicability_boundary: >-
+      Directly relevant only near 9.3-9.8 wt% Zn with fixed Mg and Cu under the reported aging
+      schedules; it does not establish a monotonic Zn effect across heterogeneous Al-alloy routes.
+    verified_on: 2026-08-23
+    verification_basis: [DOI metadata, publisher abstract, experimental composition and tensile methods]
+
+  - study_id: ren2012_hea_aging
+    title: Aging behavior of a CuCr2Fe2NiMn high-entropy alloy
+    authors: [Baozeng Ren, Zhongyi Liu, Bin Cai, Minghuan Wang, L. Shi]
+    year: 2012
+    journal: Materials & Design
+    doi: 10.1016/j.matdes.2011.07.005
+    url: https://doi.org/10.1016/j.matdes.2011.07.005
+    study_type: primary_experimental
+    material_system: CuCr2Fe2NiMn high-entropy alloy
+    experimental_evidence: >-
+      Aging experiments produced peak hardness near 800 degC and softening near 1100 degC;
+      microscopy associated hardening with rho-phase precipitation and softening with phase
+      decomposition and coarsening.
+    applicability_boundary: >-
+      Hardness and microstructure in one Cu-rich HEA cannot be converted into a universal tensile
+      response or transferred to other HEA chemistries without phase confirmation.
+    verified_on: 2026-08-23
+    verification_basis: [DOI metadata, publisher abstract, reported heat-treatment experiment]
+
+  - study_id: werner2024_mea_recrystallization
+    title: Recrystallization and mechanical behavior of Co40(CrFeNi)60 medium-entropy alloy
+    authors: [Konstantin V. Werner, Reza Gholizadeh, Frank Niessen, Nobuhiro Tsuji, Grethe Winther, Oleg V. Mishin]
+    year: 2024
+    journal: Materials Letters
+    doi: 10.1016/j.matlet.2024.137351
+    url: https://doi.org/10.1016/j.matlet.2024.137351
+    study_type: primary_experimental
+    material_system: 80% cold-rolled Co40(CrFeNi)60 medium-entropy alloy
+    experimental_evidence: >-
+      Annealing at 600 degC for 15 min produced about 45% recrystallization, lowering yield strength
+      from the rolled state while increasing ductility from 12% to 30%; deformation twinning was
+      linked to the improved strength-ductility balance.
+    applicability_boundary: >-
+      Applies to the reported Co-rich FCC medium-entropy alloy, 80% reduction, and 600 degC
+      annealing; it is not an annealing-temperature dose study over the WaX interval.
+    verified_on: 2026-08-23
+    verification_basis: [DOI metadata, institutional full record, tensile and recrystallization results]
+
+  - study_id: wu2022_hea_cryoroll
+    title: Microstructures and mechanical properties of a CoCrFeNiMn high-entropy alloy obtained by 223 K cryorolling and subsequent annealing
+    authors: [Yuze Wu, Kaiguang Luo, Yun Zhang, Charlie Kong, Hailiang Yu]
+    year: 2022
+    journal: Journal of Alloys and Compounds
+    doi: 10.1016/j.jallcom.2022.166166
+    url: https://doi.org/10.1016/j.jallcom.2022.166166
+    study_type: primary_experimental
+    material_system: Co30Cr20Fe20Ni20Mn10 high-entropy alloy after rolling and annealing
+    experimental_evidence: >-
+      Cryorolling and subsequent annealing were compared with room-temperature rolling; tensile and
+      microscopy results connected strength-ductility changes to nano-twins, secondary twins, and
+      continuous versus discontinuous recrystallization.
+    applicability_boundary: >-
+      Supports rolling-recrystallization mechanisms in one FCC HEA only; reduction path, composition,
+      and annealing schedule must match before quantitative transfer.
+    verified_on: 2026-08-23
+    verification_basis: [DOI metadata, publisher abstract, stated tensile and microscopy experiment]
+
+  - study_id: peng2016_ti_microalloyed_steel
+    title: Precipitation strengthening of titanium microalloyed high-strength steel plates with isothermal treatment
+    authors: [Zhengwu Peng, et al.]
+    year: 2016
+    journal: "Materials Science and Engineering: A"
+    doi: 10.1016/j.msea.2016.01.064
+    url: https://doi.org/10.1016/j.msea.2016.01.064
+    study_type: primary_experimental
+    material_system: Low-carbon steel with 0.1 wt% Ti processed by controlled rolling
+    experimental_evidence: >-
+      A 600 degC one-hour isothermal treatment increased nanoscale TiC precipitation; microscopy and
+      strength decomposition identified TiC precipitation as the major yield-strength increment.
+    applicability_boundary: >-
+      The 0.1 wt% Ti microalloy regime is far below the 2.1275-2.902 at% WaX interval and cannot
+      validate that high-Ti interval or exclude coarse Ti compounds.
+    verified_on: 2026-08-23
+    verification_basis: [DOI metadata, publisher abstract, reported TEM and strength decomposition]
+
+  - study_id: badkoobeh2020_si_dual_phase
+    title: Microstructure and mechanical properties of resistance spot welded dual-phase steels with various silicon contents
+    authors: [F. Badkoobeh, A. Nouri, H. Hassannejad, H. Mostaan]
+    year: 2020
+    journal: "Materials Science and Engineering: A"
+    doi: 10.1016/j.msea.2020.139703
+    url: https://doi.org/10.1016/j.msea.2020.139703
+    study_type: primary_experimental
+    material_system: Dual-phase steels with 0.34, 1.51, and 2.26 wt% Si
+    experimental_evidence: >-
+      Tensile tests after matched intercritical treatment found lower yield and ultimate strength
+      and higher ductility as Si increased from 0.34 to 2.26 wt%, alongside a lower martensite fraction.
+    applicability_boundary: >-
+      The sign is specific to the reported dual-phase heat treatment and martensite fraction; it
+      need not hold in quenched-partitioned or tempered martensitic steels.
+    verified_on: 2026-08-23
+    verification_basis: [DOI metadata, publisher methods and tensile results, reported compositions]
+
+  - study_id: aalipour2026_qp_steel
+    title: Combined effects of silicon content, prior deformation and partitioning conditions on retained austenite and mechanical properties of a quenched and partitioned 0.4% C advanced high-strength steel
+    authors: [Zeynab Aalipour, Sumit Ghosh, Pentti Karjalainen, Jukka Komi, Pasi Suikkanen, Vahid Javaheri]
+    year: 2026
+    journal: "Materials Science and Engineering: A"
+    doi: 10.1016/j.msea.2026.150164
+    url: https://doi.org/10.1016/j.msea.2026.150164
+    study_type: primary_experimental
+    material_system: 0.4C-2Mn-XSi-1Cr-0.02Al-0.49Ni quenched-and-partitioned steels
+    experimental_evidence: >-
+      At fixed 0.4 wt% C, 1.5 wt% Si suppressed cementite and bainite and stabilized about 17-20 vol%
+      retained austenite; route-specific conditions reached 1.822-2.009 GPa UTS with
+      8.2-9.3% elongation.
+    applicability_boundary: >-
+      Applies only with the reported deformation, quench, and partition schedules; Si and C cannot
+      be interpreted independently of retained-austenite stability and phase fractions.
+    verified_on: 2026-08-23
+    verification_basis: [DOI metadata, publisher full experimental section, institutional article record]
+
+  - study_id: jiang2017_high_si_martensitic
+    title: A high performance martensitic stainless steel containing 1.5 wt% Si
+    authors: [Tao Jiang, Junjie Sun, Hongji Liu, Yingjun Wang, Shengwu Guo, Yu Sun, Yongning Liu]
+    year: 2017
+    journal: Materials & Design
+    doi: 10.1016/j.matdes.2017.03.078
+    url: https://doi.org/10.1016/j.matdes.2017.03.078
+    study_type: primary_experimental
+    material_system: Fe-0.2C-15Cr-3Ni-1.5Si-1.0Mn martensitic stainless steel
+    experimental_evidence: >-
+      The designed steel reached 1680 MPa UTS and 16% elongation; microscopy showed lath martensite,
+      retained austenite, and nanoscale carbides, with Si used to suppress carbide coarsening.
+    applicability_boundary: >-
+      A single designed composition demonstrates feasibility rather than a monotonic Si or C dose
+      effect and does not transfer across steel microstructures.
+    verified_on: 2026-08-23
+    verification_basis: [DOI metadata, publisher abstract, reported composition and microscopy]
+
+  - study_id: peng2013_twip_steel
+    title: Stacking fault energy and tensile deformation behavior of high-carbon twinning-induced plasticity steels - Effect of Cu addition
+    authors: [X. Peng, D. Zhu, Z. Hu, W. Yi, H. Liu, M. Wang]
+    year: 2013
+    journal: Materials & Design
+    doi: 10.1016/j.matdes.2012.09.014
+    url: https://doi.org/10.1016/j.matdes.2012.09.014
+    study_type: primary_experimental
+    material_system: Fe-20Mn-XCu-1.3C fully austenitic TWIP steels
+    experimental_evidence: >-
+      Tensile tests and TEM linked high elongation to fully austenitic TWIP deformation; the study
+      thermodynamically calculated stacking-fault energies, and Cu additions raised elongation
+      without a tensile-strength penalty.
+    applicability_boundary: >-
+      Supports the mechanism near 20 wt% Mn in high-C fully austenitic TWIP steel, not all high-Mn
+      steels or a direct Mn concentration effect.
+    verified_on: 2026-08-23
+    verification_basis: [DOI metadata, publisher abstract, reported SFE, TEM, and tensile tests]
+
+  - study_id: zhao2011_nine_ni_steel
+    title: Effect of Tempering Temperature on Microstructure and Mechanical Properties of Steel Containing Ni of 9%
+    authors: [Xiqing Zhao, Tao Pan, Qingfeng Wang, Hang Su, Caifu Yang, Qingxiang Yang]
+    year: 2011
+    journal: Journal of Iron and Steel Research International
+    doi: 10.1016/s1006-706x(11)60064-2
+    url: https://doi.org/10.1016/s1006-706x(11)60064-2
+    study_type: primary_experimental
+    material_system: Quenched, intercritically quenched, and tempered 9 wt% Ni steel
+    experimental_evidence: >-
+      Mechanical tests, XRD, optical microscopy, and TEM tied the heat-treatment response to lamellar
+      structure, cementite, and reverted-austenite fraction and stability.
+    applicability_boundary: >-
+      Establishes processing-sensitive behavior of one 9% Ni cryogenic steel, not that increasing Ni
+      to 8.33-8.5 wt% independently raises room-temperature elongation.
+    verified_on: 2026-08-23
+    verification_basis: [DOI metadata, publisher abstract, reported mechanical and phase measurements]
+
+  - study_id: wang2023_beta_ti_aging
+    title: Effect of aging treatment on microstructure and tensile properties of Ti-4Al-6Mo-2V-5Cr-2Zr
+    authors: [Shengyuan Wang, Lijia Chen, Xiao-Bo Chen, Haoyu Zhang, Ge Zhou, et al.]
+    year: 2023
+    journal: Journal of Materials Research and Technology
+    doi: 10.1016/j.jmrt.2022.12.058
+    url: https://doi.org/10.1016/j.jmrt.2022.12.058
+    study_type: primary_experimental
+    material_system: Metastable beta Ti-4Al-6Mo-2V-5Cr-2Zr alloy
+    experimental_evidence: >-
+      At 600 degC the measured strength first increased and then decreased with aging time, peaking
+      at 6 h; aging-temperature and time effects tracked secondary-alpha fraction and length scale.
+    applicability_boundary: >-
+      Direct support is limited to this chemistry and aging temperature; its Al and V contents differ
+      from the WaX ranges and 8 h was already beyond the measured strength peak.
+    verified_on: 2026-08-23
+    verification_basis: [DOI metadata, publisher figures and tensile results, reported microscopy]
+
+  - study_id: zhou2023_beta_ti_precipitation
+    title: Ageing precipitation sequence and effect of omega and secondary alpha phases on tensile properties of metastable beta Ti-6Cr-5Mo-5V-4Al alloy
+    authors: [Wei Zhou, Chang Wang, Jixiong Liu, Siyun Li, Huiqun Liu]
+    year: 2023
+    journal: Transactions of Nonferrous Metals Society of China
+    doi: 10.1016/s1003-6326(23)66218-1
+    url: https://doi.org/10.1016/s1003-6326(23)66218-1
+    study_type: primary_experimental
+    material_system: Metastable beta Ti-6Cr-5Mo-5V-4Al alloy
+    experimental_evidence: >-
+      TEM and tensile tests showed brittle high strength with isothermal omega after lower-temperature
+      aging and higher elongation with coarser secondary alpha after 600 degC aging.
+    applicability_boundary: >-
+      Cr and V are close to parts of the WaX fingerprint, but Al, Mo, temperature, and aging duration
+      differ; phase sequence must be measured in the proposed alloy.
+    verified_on: 2026-08-23
+    verification_basis: [DOI metadata, publisher full abstract, reported TEM and tensile results]
+
+  - study_id: moshokoa2021_ti_mo
+    title: The effect of molybdenum content on the microstructural evolution and tensile properties of as-cast Ti-Mo alloys
+    authors: [N. A. Moshokoa, M. L. Raganya, R. Machaka, M. E. Makhatha, B. A. Obadele]
+    year: 2021
+    journal: Materials Today Communications
+    doi: 10.1016/j.mtcomm.2021.102347
+    url: https://doi.org/10.1016/j.mtcomm.2021.102347
+    study_type: primary_experimental
+    material_system: As-cast binary Ti-Mo alloys containing about 10-15 wt% Mo
+    experimental_evidence: >-
+      XRD, microscopy, and tensile tests found declining UTS from 10.83 to 15.05 wt% Mo and a shift
+      toward brittle fracture as Mo increased, alongside changes in beta and alpha-double-prime phases.
+    applicability_boundary: >-
+      The tested Mo contents exceed most of the 1.944-8.7095 wt% WaX interval and the alloys were
+      binary and as-cast, so only the direction is a near-boundary comparison.
+    verified_on: 2026-08-23
+    verification_basis: [DOI metadata, institutional publication record, publisher tensile summary]
+
+  - study_id: sabat2017_ti_reverse_rolling
+    title: Improvement in mechanical properties of commercially pure titanium through reverse rolling
+    authors: [R. K. Sabat, S. K. Sahoo, B. D. Bishoyi, N. Bibhanshu, S. Suwas]
+    year: 2017
+    journal: Philosophical Magazine Letters
+    doi: 10.1080/09500839.2017.1341647
+    url: https://doi.org/10.1080/09500839.2017.1341647
+    study_type: primary_experimental
+    material_system: Commercially pure Ti after 90% unidirectional or reverse cold rolling and annealing
+    experimental_evidence: >-
+      At the same 90% reduction, reverse rolling produced higher strength than unidirectional
+      rolling; 600 degC for 20 min annealing slightly lowered reverse-rolled yield strength and
+      improved ductility.
+    applicability_boundary: >-
+      The experiment used commercially pure Ti and a specified rolling path plus anneal, so high
+      deformation alone cannot be credited with higher elongation in multicomponent Ti alloys.
+    verified_on: 2026-08-23
+    verification_basis: [DOI metadata, publisher abstract, stated 90% reduction and tensile comparison]
+
+tasks:
+  - task_id: al_uts
+    trend_verdict: mixed
+    fingerprint_trends:
+      - {feature_name: Zn(wt%), direction: high, range_low: 8.13, range_high: 12.82, unit: wt%}
+    mechanism_hypotheses:
+      - hypothesis: >-
+          In an Al-Zn-Mg-Cu-compatible chemistry, increased Zn may raise UTS by changing GP-zone and
+          eta-prime precipitate number density and size, but the effect is aging-route dependent.
+        mediators: [GP-zone number density, eta-prime size and volume fraction, Zn-to-Mg ratio]
+        falsifiers:
+          - Matched Zn-substitution specimens show no ordered UTS contrast under the same aging route.
+          - TEM or scattering shows no systematic precipitate change across the Zn levels.
+    applicability_boundary: >-
+      The WaX interval crosses many Al-alloy families. Apply the hypothesis only after fixing Mg, Cu,
+      composition closure, solution treatment, quench, and aging schedule.
+    study_ids: [wen2020_al_zn_aging]
+    search_provenance:
+      searched_on: 2026-08-23
+      providers: [DOI metadata, publisher article pages, academic web search]
+      queries: [Al-Zn-Mg-Cu zinc content tensile strength precipitation experimental DOI, 9.3Zn 9.8Zn aging tensile]
+      inclusion_rule: Primary experiments varying Zn near the WaX range with tensile and microstructure measurements.
+
+  - task_id: hea_uts
+    trend_verdict: mixed
+    fingerprint_trends:
+      - {feature_name: Anneal_Time(h), direction: low, range_low: 8.0, range_high: 24.05, unit: h}
+      - {feature_name: aging temperature/K, direction: high, range_low: 919.2, range_high: 1033.0, unit: K}
+    mechanism_hypotheses:
+      - hypothesis: >-
+          Shorter annealing may retain twins and dislocations while limiting complete recrystallization,
+          whereas aging temperature may move the alloy between precipitation hardening and coarsening.
+        mediators: [recrystallized fraction, dislocation density, twin density, precipitate size and phase fraction]
+        falsifiers:
+          - UTS is unchanged after controlling composition and initial cold work across the time-temperature grid.
+          - Microscopy shows neither recrystallization nor precipitate evolution across the tested levels.
+    applicability_boundary: >-
+      HEA chemistry controls phase stability; the current task lacks family and source grouping, and its
+      high aging-temperature WaX trend already conflicts with supported decreasing response segments.
+    study_ids: [ren2012_hea_aging, werner2024_mea_recrystallization]
+    search_provenance:
+      searched_on: 2026-08-23
+      providers: [DOI metadata, publisher article pages, institutional full record, academic web search]
+      queries: [high entropy alloy aging temperature strength precipitation experimental DOI, medium entropy alloy annealing time recrystallization tensile]
+      inclusion_rule: Primary HEA or MEA experiments measuring treatment, microstructure, and strength.
+
+  - task_id: hea_el
+    trend_verdict: insufficient
+    fingerprint_trends:
+      - {feature_name: Anneal_Temp(K), direction: high, range_low: 1085.5, range_high: 1385.5, unit: K}
+      - {feature_name: CR(%), direction: high, range_low: 24.0, range_high: 90.0, unit: percent reduction}
+      - {feature_name: Cr(at%), direction: high, range_low: 10.27, range_high: 33.33565, unit: at%}
+    mechanism_hypotheses:
+      - hypothesis: >-
+          Cold-work stored energy followed by partial or complete recrystallization may restore
+          elongation through lower dislocation density and a twin-capable FCC grain structure.
+        mediators: [stored energy, recrystallized fraction, grain-size distribution, stacking-fault energy, twin density]
+        falsifiers:
+          - Elongation does not track recrystallized fraction in matched composition and cold-reduction specimens.
+          - The proposed condition produces coarse brittle phases or grain-boundary fracture instead of ductile flow.
+    applicability_boundary: >-
+      Literature supports a rolling-annealing interaction, not independent beneficial effects of Cr,
+      cold reduction, or temperature; the task has no source groups and only Anneal_Temp has an aligned
+      modeled response, with source validation unavailable.
+    study_ids: [werner2024_mea_recrystallization, wu2022_hea_cryoroll]
+    search_provenance:
+      searched_on: 2026-08-23
+      providers: [DOI metadata, publisher article pages, institutional full record, academic web search]
+      queries: [CoCrFeNiMn cold rolling annealing elongation DOI, high entropy alloy recrystallization tensile ductility]
+      inclusion_rule: Primary FCC HEA or MEA experiments measuring rolling, annealing, tensile ductility, and microstructure.
+
+  - task_id: matbench_steel_ys
+    trend_verdict: insufficient
+    fingerprint_trends:
+      - {feature_name: Ti(at%), direction: high, range_low: 2.1275, range_high: 2.902, unit: at%}
+    mechanism_hypotheses:
+      - hypothesis: >-
+          Ti-bearing carbides or carbonitrides could raise yield strength by precipitation hardening and
+          austenite-grain pinning, provided Ti remains in a fine dispersion rather than coarse compounds.
+        mediators: [TiC number density and radius, TiN size, ferrite grain size, dissolved Ti fraction]
+        falsifiers:
+          - Phase analysis finds Ti tied up in coarse particles with no nanoscale TiC population.
+          - Yield strength does not change in a controlled Ti series at fixed carbon and processing.
+    applicability_boundary: >-
+      Available primary evidence is for about 0.1 wt% Ti microalloying, far below this WaX at% range;
+      the mechanism is a search lead, not support for the interval.
+    study_ids: [peng2016_ti_microalloyed_steel]
+    search_provenance:
+      searched_on: 2026-08-23
+      providers: [DOI metadata, publisher article pages, academic web search]
+      queries: [titanium microalloyed steel TiC precipitation yield strength DOI, high Ti steel yield strength experiment]
+      inclusion_rule: Primary Ti-bearing steel experiments with microscopy and quantitative yield-strength evidence.
+
+  - task_id: steel_uts
+    trend_verdict: mixed
+    fingerprint_trends:
+      - {feature_name: C(wt%), direction: high, range_low: 0.275, range_high: 0.538, unit: wt%}
+      - {feature_name: Si(wt%), direction: high, range_low: 1.4, range_high: 2.83, unit: wt%}
+    mechanism_hypotheses:
+      - hypothesis: >-
+          Carbon can increase hard-phase strength while Si can suppress carbide precipitation and
+          preserve carbon-enriched retained austenite, but phase fractions set the net UTS sign.
+        mediators: [martensite fraction, martensite carbon content, retained-austenite fraction and stability, carbide fraction]
+        falsifiers:
+          - Matched C-Si steels show no UTS increase after holding transformation and tempering paths fixed.
+          - Phase measurements contradict the predicted carbide suppression or retained-austenite stabilization.
+    applicability_boundary: >-
+      High Si lowered UTS in one dual-phase route but supported high strength in Q-and-P and tempered
+      martensitic routes; no composition-only rule is transferable across the mixed steel database.
+    study_ids: [badkoobeh2020_si_dual_phase, aalipour2026_qp_steel, jiang2017_high_si_martensitic]
+    search_provenance:
+      searched_on: 2026-08-23
+      providers: [DOI metadata, publisher full article pages, institutional article record, academic web search]
+      queries: [silicon content dual phase steel tensile strength DOI, 0.4C 1.5Si retained austenite UTS experiment, martensitic steel 1.5Si tensile]
+      inclusion_rule: Primary steel experiments varying or fixing C and Si with tensile and phase measurements.
+
+  - task_id: steel_el
+    trend_verdict: insufficient
+    fingerprint_trends:
+      - {feature_name: Mn(wt%), direction: high, range_low: 19.572, range_high: 24.0, unit: wt%}
+      - {feature_name: Ni(wt%), direction: high, range_low: 8.33, range_high: 8.5, unit: wt%}
+    mechanism_hypotheses:
+      - hypothesis: >-
+          Near 20 wt% Mn, a stable austenitic matrix with suitable stacking-fault energy may sustain
+          twinning-assisted strain hardening; near 9 wt% Ni, reverted austenite may improve toughness
+          and plastic accommodation after suitable intercritical treatment.
+        mediators: [stacking-fault energy, deformation-twin density, retained or reverted austenite fraction and stability]
+        falsifiers:
+          - EBSD or TEM shows neither twinning nor stable austenite during tensile deformation.
+          - High-Mn or high-Ni matched specimens lose elongation after composition and heat treatment are controlled.
+    applicability_boundary: >-
+      The two fingerprints may represent different steel families and cannot be combined into one
+      composition; the studies support family-level mechanisms, not independent Mn or Ni dose effects.
+    study_ids: [peng2013_twip_steel, zhao2011_nine_ni_steel]
+    search_provenance:
+      searched_on: 2026-08-23
+      providers: [DOI metadata, publisher article pages, academic web search]
+      queries: [Fe 20Mn TWIP steel elongation tensile DOI experimental, 9Ni steel reversed austenite mechanical properties DOI]
+      inclusion_rule: Primary high-Mn or 9Ni steel experiments with tensile and deformation or phase characterization.
+
+  - task_id: ti_uts
+    trend_verdict: mixed
+    fingerprint_trends:
+      - {feature_name: Aging Time(h), direction: high, range_low: 6.0, range_high: 8.0, unit: h}
+      - {feature_name: Al(wt%), direction: high, range_low: 8.8, range_high: 10.8, unit: wt%}
+      - {feature_name: Cr(wt%), direction: high, range_low: 5.53, range_high: 5.67, unit: wt%}
+      - {feature_name: Nb(wt%), direction: low, range_low: 0.0, range_high: 0.0, unit: wt%}
+      - {feature_name: V(wt%), direction: high, range_low: 4.66, range_high: 7.71, unit: wt%}
+    mechanism_hypotheses:
+      - hypothesis: >-
+          A 6 h aging peak may arise from a favorable secondary-alpha dispersion, while longer aging
+          or lower-temperature omega precipitation can trade ductility for strength or overage.
+        mediators: [secondary-alpha volume fraction and lath spacing, omega fraction, beta stability, precipitate-free beta channels]
+        falsifiers:
+          - A controlled 6-8 h series has no reproducible UTS peak at fixed temperature and chemistry.
+          - TEM finds no phase-size or phase-fraction change capable of explaining the UTS contrast.
+      - hypothesis: >-
+          Al, V, and Cr may jointly tune alpha solid solution and beta stability, but their separate WaX
+          directions need not remain valid when the full multicomponent composition is closed.
+        mediators: [alpha-to-beta fraction, beta-transus temperature, alpha and beta solute partitioning]
+        falsifiers:
+          - Phase fractions and solute partitioning remain unchanged across executable composition substitutions.
+    applicability_boundary: >-
+      The direct 6 h result is from Ti-4Al-6Mo-2V-5Cr-2Zr; a second study is compositionally closer in
+      Cr and V but uses different Al, Mo, temperature, and duration. Nb=0 is not evidence that Nb is harmful.
+    study_ids: [wang2023_beta_ti_aging, zhou2023_beta_ti_precipitation]
+    search_provenance:
+      searched_on: 2026-08-23
+      providers: [DOI metadata, publisher full article pages, academic web search]
+      queries: [titanium alloy aging time 6 h tensile strength precipitation DOI, Ti-6Cr-5Mo-5V-4Al aging tensile DOI]
+      inclusion_rule: Primary beta-Ti experiments with explicit aging schedules, microscopy, and tensile outcomes.
+
+  - task_id: ti_el
+    trend_verdict: mixed
+    fingerprint_trends:
+      - {feature_name: Deformation(%), direction: high, range_low: 84.0, range_high: 94.2, unit: percent reduction}
+      - {feature_name: Mo(wt%), direction: low, range_low: 1.944, range_high: 8.7095, unit: wt%}
+    mechanism_hypotheses:
+      - hypothesis: >-
+          Mo-dependent beta stability may change stress-induced transformation and slip or twinning,
+          while severe rolling supplies dislocations and stored energy whose ductility benefit requires
+          a subsequent recovery or recrystallization schedule.
+        mediators: [beta stability, alpha-double-prime or omega fraction, twin density, dislocation density, recrystallized fraction]
+        falsifiers:
+          - Lower-Mo matched alloys do not increase elongation or show the predicted deformation-mode change.
+          - High-reduction material without a specified anneal retains low ductility despite the WaX trend.
+    applicability_boundary: >-
+      The Mo experiment begins above most of the WaX interval and uses binary as-cast alloys; the 90%
+      rolling experiment uses commercially pure Ti and shows ductility recovery only after annealing.
+    study_ids: [moshokoa2021_ti_mo, sabat2017_ti_reverse_rolling]
+    search_provenance:
+      searched_on: 2026-08-23
+      providers: [DOI metadata, publisher article pages, institutional publication record, academic web search]
+      queries: [Ti Mo content tensile ductility experimental DOI, titanium 90 percent rolling annealing elongation DOI]
+      inclusion_rule: Primary Ti experiments varying Mo or severe rolling and measuring tensile behavior plus microstructure.

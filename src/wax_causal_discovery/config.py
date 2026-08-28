@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -9,6 +10,38 @@ from typing import Any
 import yaml
 
 ANALYSIS_NAME = "wax_causal_discovery"
+_SAFE_NAMESPACE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]*$")
+_WINDOWS_RESERVED_NAMES = {
+    "CON",
+    "PRN",
+    "AUX",
+    "NUL",
+    *(f"COM{index}" for index in range(1, 10)),
+    *(f"LPT{index}" for index in range(1, 10)),
+}
+
+
+def _is_relative_to(path: Path, root: Path) -> bool:
+    try:
+        path.resolve().relative_to(root.resolve())
+    except ValueError:
+        return False
+    return True
+
+
+def _validate_namespace(value: str, label: str) -> None:
+    candidate = Path(value)
+    if (
+        not value
+        or value in {".", ".."}
+        or candidate.name != value
+        or "/" in value
+        or "\\" in value
+        or _SAFE_NAMESPACE.fullmatch(value) is None
+        or value.endswith((".", " "))
+        or value.split(".", 1)[0].upper() in _WINDOWS_RESERVED_NAMES
+    ):
+        raise ValueError(f"{label} must be one safe path component: {value!r}")
 
 
 @dataclass(frozen=True)
@@ -83,6 +116,7 @@ class AnalysisConfig:
     estimator: EstimatorSpec
     datasets: tuple[DatasetSpec, ...]
     output_root: Path
+    model_root: Path | None = None
     analysis_name: str = ANALYSIS_NAME
     dpi: int = 600
     random_baseline_repeats: int = 5
@@ -92,9 +126,29 @@ class AnalysisConfig:
             raise ValueError(f"analysis_name must be {ANALYSIS_NAME!r}")
         if not self.datasets:
             raise ValueError("at least one dataset is required")
+        dataset_ids = [dataset.dataset_id for dataset in self.datasets]
+        if len(dataset_ids) != len(set(dataset_ids)):
+            raise ValueError("dataset_id values must be unique")
+        for dataset_id in dataset_ids:
+            _validate_namespace(dataset_id, "dataset_id")
         task_ids = [task.task_id for dataset in self.datasets for task in dataset.tasks]
         if len(task_ids) != len(set(task_ids)):
             raise ValueError("task_id values must be unique across datasets")
+        for task_id in task_ids:
+            _validate_namespace(task_id, "task_id")
+        invalid_objectives = sorted(
+            {
+                task.objective
+                for dataset in self.datasets
+                for task in dataset.tasks
+                if task.objective not in {"maximize", "minimize"}
+            }
+        )
+        if invalid_objectives:
+            raise ValueError(
+                "task objective must be 'maximize' or 'minimize': "
+                + ", ".join(invalid_objectives)
+            )
         if self.dpi != 600:
             raise ValueError("publication output must use 600 dpi")
         if not 0 < self.discovery.minimum_hps <= 1:
@@ -107,6 +161,24 @@ class AnalysisConfig:
             raise ValueError("cross-fitting requires folds >= 2 and at least one seed")
         if self.estimator.bootstrap_replicates < 100:
             raise ValueError("bootstrap_replicates must be at least 100")
+        project = self.project_root.resolve()
+        output = self.output_root.resolve()
+        model = (
+            self.model_root or self.project_root / "models" / ANALYSIS_NAME
+        ).resolve()
+        for path, label in ((output, "output_root"), (model, "model_root")):
+            if path == project or not _is_relative_to(path, project):
+                raise ValueError(f"{label} must be a strict descendant of project_root")
+        if _is_relative_to(output, model) or _is_relative_to(model, output):
+            raise ValueError("output_root and model_root must not overlap")
+        scientific_inputs = [
+            (self.discovery.wax_output_root.resolve(), "discovery.wax_output_root"),
+            *((dataset.path.resolve(), f"dataset {dataset.dataset_id} path") for dataset in self.datasets),
+        ]
+        for input_path, label in scientific_inputs:
+            for write_root, write_label in ((output, "output_root"), (model, "model_root")):
+                if _is_relative_to(input_path, write_root) or _is_relative_to(write_root, input_path):
+                    raise ValueError(f"{write_label} must not overlap {label}")
 
 
 def _tuple(value: Any) -> tuple[str, ...]:
@@ -153,7 +225,12 @@ def load_config(path: str | Path) -> AnalysisConfig:
             raw["datasets"] = [
                 item for item in included.get("datasets", []) if str(item.get("dataset_id")) in selected
             ]
-    root = config_path.parents[2] if config_path.parent.name == "wax_causal_discovery" else config_path.parent
+    inferred_root = (
+        config_path.parents[2]
+        if config_path.parent.name == "wax_causal_discovery"
+        else config_path.parent
+    )
+    root = _path(raw.get("project_root"), config_path.parent) or inferred_root
     discovery_raw = raw.get("discovery", {}) or {}
     discovery = DiscoverySpec(
         wax_output_root=_path(
@@ -217,12 +294,14 @@ def load_config(path: str | Path) -> AnalysisConfig:
     output_root = _path(
         raw.get("output_root", "output/paper_figures/wax_causal_discovery"), root
     ) or root
+    model_root = _path(raw.get("model_root", "models/wax_causal_discovery"), root)
     return AnalysisConfig(
         project_root=root,
         discovery=discovery,
         estimator=estimator,
         datasets=tuple(datasets),
         output_root=output_root,
+        model_root=model_root,
         analysis_name=str(raw.get("analysis_name", ANALYSIS_NAME)),
         dpi=int(raw.get("dpi", 600)),
         random_baseline_repeats=int(raw.get("random_baseline_repeats", 5)),

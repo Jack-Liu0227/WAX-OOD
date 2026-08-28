@@ -30,7 +30,6 @@ from pathlib import Path
 from docx import Document
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
-from lxml import etree
 
 ROOT = Path(__file__).resolve().parents[2]
 PKG = ROOT / "manuscript" / "submission_package"

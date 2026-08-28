@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -16,6 +17,52 @@ from .config import EstimatorSpec
 from .treatments import EncodedTreatment
 
 
+RESPONSE_CURVE_COLUMNS = (
+    "task_id",
+    "target_column",
+    "feature_name",
+    "role",
+    "treatment_type",
+    "candidate_source",
+    "encoded_grid_value",
+    "grid_value",
+    "baseline_value",
+    "effect_from_baseline",
+    "effect_ci_low",
+    "effect_ci_high",
+    "local_derivative",
+    "derivative_ci_low",
+    "derivative_ci_high",
+    "direction_stability",
+    "source_direction_stability",
+    "support_n",
+    "source_n",
+    "support_bandwidth",
+    "response_status",
+    "effect_unit",
+    "source_validation",
+)
+
+RESPONSE_SUMMARY_COLUMNS = (
+    "task_id",
+    "target_column",
+    "feature_name",
+    "role",
+    "candidate_source",
+    "treatment_type",
+    "n",
+    "unique",
+    "support_low",
+    "support_high",
+    "identified_grid_points",
+    "median_direction_stability",
+    "median_source_stability",
+    "source_validation",
+    "status",
+    "adjustment_columns",
+)
+
+
 @dataclass(frozen=True)
 class ResponseResult:
     curve: pd.DataFrame
@@ -23,6 +70,7 @@ class ResponseResult:
     bootstrap: pd.DataFrame
     source_sensitivity: pd.DataFrame
     fold_assignments: pd.DataFrame
+    replay_state: dict[str, Any] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -30,6 +78,7 @@ class JointResponseResult:
     surface: pd.DataFrame
     summary: pd.DataFrame
     bootstrap: pd.DataFrame
+    replay_state: dict[str, Any] = field(default_factory=dict)
 
 
 def _split_indices(
@@ -184,27 +233,48 @@ def fit_dose_response(
     y = pd.to_numeric(data[target_column], errors="coerce").to_numpy(dtype=float)
     valid = np.isfinite(encoded) & np.isfinite(raw) & np.isfinite(y)
     data, encoded, raw, y = data.loc[valid], encoded[valid], raw[valid], y[valid]
-    empty_columns = [
-        "task_id", "feature_name", "grid_value", "effect_from_baseline", "response_status"
-    ]
     if len(y) < estimator.minimum_local_support or len(np.unique(encoded)) < 2:
+        support_low = float(np.min(raw)) if len(raw) else np.nan
+        support_high = float(np.max(raw)) if len(raw) else np.nan
         summary = pd.DataFrame(
             [{
                 "task_id": task_id,
+                "target_column": target_column,
                 "feature_name": treatment.feature,
+                "role": treatment.role,
                 "candidate_source": candidate_source,
-                "status": "insufficient_data",
+                "treatment_type": treatment.type,
                 "n": len(y),
                 "unique": len(np.unique(encoded)),
+                "support_low": support_low,
+                "support_high": support_high,
+                "identified_grid_points": 0,
+                "median_direction_stability": np.nan,
+                "median_source_stability": np.nan,
                 "source_validation": "available" if source_available else "unavailable",
+                "status": "insufficient_data",
+                "adjustment_columns": ",".join(control_columns),
             }]
-        )
+        ).loc[:, RESPONSE_SUMMARY_COLUMNS]
+        replay_state = {
+            "task_id": task_id,
+            "target_column": target_column,
+            "feature_name": treatment.feature,
+            "role": treatment.role,
+            "treatment_type": treatment.type,
+            "effect_unit": treatment.effect_unit,
+            "control_order": tuple(control_columns),
+            "n": len(y),
+            "unique": len(np.unique(encoded)),
+            "status": "insufficient_data",
+        }
         return ResponseResult(
-            pd.DataFrame(columns=empty_columns),
+            pd.DataFrame(columns=RESPONSE_CURVE_COLUMNS),
             summary,
             pd.DataFrame(),
             pd.DataFrame(),
             pd.DataFrame(),
+            replay_state,
         )
     controls = (
         data.loc[:, list(control_columns)].apply(pd.to_numeric, errors="coerce").to_numpy(dtype=float)
@@ -304,6 +374,8 @@ def fit_dose_response(
     )
     loo_rows: list[dict[str, object]] = []
     loo_derivatives: list[np.ndarray] = []
+    loo_coefficients: list[np.ndarray] = []
+    loo_sources: list[str] = []
     if groups is not None:
         counts = pd.Series(groups).value_counts()
         for source in counts[counts >= 5].index:
@@ -311,13 +383,16 @@ def fit_dose_response(
             if keep.sum() < estimator.minimum_local_support:
                 continue
             model = _ridge(residual_basis[keep], residual_y[keep], estimator.ridge_alphas)
-            current_curve = (grid_basis - baseline_basis) @ np.asarray(model.coef_, dtype=float)
+            current_coefficients = np.asarray(model.coef_, dtype=float)
+            current_curve = (grid_basis - baseline_basis) @ current_coefficients
             current_derivative = (
                 np.full(2, current_curve[1] - current_curve[0])
                 if binary
                 else np.gradient(current_curve, raw_grid)
             )
             loo_derivatives.append(current_derivative)
+            loo_coefficients.append(current_coefficients)
+            loo_sources.append(str(source))
             loo_rows.append(
                 {
                     "task_id": task_id,
@@ -387,17 +462,59 @@ def fit_dose_response(
             "status": "supported" if not supported_directions.empty else "no_stable_response",
             "adjustment_columns": ",".join(control_columns),
         }]
-    )
+    ).loc[:, RESPONSE_SUMMARY_COLUMNS]
     bootstrap_frame = pd.DataFrame(bootstrap_coefficients)
     bootstrap_frame.insert(0, "replicate", np.arange(len(bootstrap_frame)))
     bootstrap_frame.insert(0, "feature_name", treatment.feature)
     bootstrap_frame.insert(0, "task_id", task_id)
+    residual_y_by_seed = np.stack(residual_y_all)
+    residual_basis_by_seed = np.stack(residual_basis_all)
+    fold_ids_by_seed = np.stack(
+        [frame["fold_id"].to_numpy(dtype=int) for frame in fold_assignment_rows]
+    )
+    replay_state = {
+        "task_id": task_id,
+        "target_column": target_column,
+        "feature_name": treatment.feature,
+        "role": treatment.role,
+        "treatment_type": treatment.type,
+        "effect_unit": treatment.effect_unit,
+        "control_order": tuple(control_columns),
+        "sample_ids": tuple(
+            data["__sample_id__"].astype(str)
+            if "__sample_id__" in data
+            else data.index.astype(str)
+        ),
+        "source_ids": tuple(data["__source_id__"].astype(str)),
+        "encoded_values": encoded,
+        "raw_values": raw,
+        "encoded_grid": encoded_grid,
+        "raw_grid": raw_grid,
+        "baseline_encoded": baseline,
+        "baseline_raw": treatment.raw_grid(np.asarray([baseline]))[0],
+        "grid_basis_minus_baseline": grid_basis - baseline_basis,
+        "seed_ids": np.asarray(estimator.seeds, dtype=int),
+        "seed_coefficients": np.stack(seed_coefficients),
+        "bootstrap_coefficients": bootstrap_coefficients,
+        "fold_ids_by_seed": fold_ids_by_seed,
+        "residual_outcomes_by_seed": residual_y_by_seed,
+        "residual_treatment_basis_by_seed": residual_basis_by_seed,
+        "oof_outcome_predictions_by_seed": y[None, :] - residual_y_by_seed,
+        "oof_treatment_basis_predictions_by_seed": basis[None, :, :] - residual_basis_by_seed,
+        "source_omission_ids": tuple(loo_sources),
+        "source_omission_coefficients": (
+            np.stack(loo_coefficients)
+            if loo_coefficients
+            else np.empty((0, basis.shape[1]), dtype=float)
+        ),
+    }
     return ResponseResult(
         curve_frame,
         summary,
         bootstrap_frame,
         pd.DataFrame(loo_rows),
         pd.concat(fold_assignment_rows, ignore_index=True),
+        replay_state,
     )
 
 
@@ -465,26 +582,36 @@ def fit_joint_response(
     baseline_by = _transform_basis(np.asarray([baseline_y]), transformer_y)
     baseline_basis = np.einsum("ij,ik->ijk", baseline_bx, baseline_by).reshape(1, -1)[0]
     seed_surfaces: list[np.ndarray] = []
+    seed_coefficients: list[np.ndarray] = []
     residual_outcomes: list[np.ndarray] = []
     residual_bases: list[np.ndarray] = []
+    fold_ids_all: list[np.ndarray] = []
     for seed in estimator.seeds:
-        residual_outcome, residual_basis, _ = _crossfit(
+        residual_outcome, residual_basis, fold_ids = _crossfit(
             outcome, tensor_basis, controls, groups, estimator.folds, seed
         )
         model = _ridge(residual_basis, residual_outcome, estimator.ridge_alphas)
-        seed_surfaces.append((grid_basis - baseline_basis) @ np.asarray(model.coef_, dtype=float))
+        coefficients = np.asarray(model.coef_, dtype=float)
+        seed_coefficients.append(coefficients)
+        seed_surfaces.append((grid_basis - baseline_basis) @ coefficients)
         residual_outcomes.append(residual_outcome)
         residual_bases.append(residual_basis)
+        fold_ids_all.append(fold_ids)
     surfaces = np.stack(seed_surfaces)
     surface = np.median(surfaces, axis=0)
     residual_outcome = np.mean(np.stack(residual_outcomes), axis=0)
     residual_basis = np.mean(np.stack(residual_bases), axis=0)
     rng = np.random.default_rng(estimator.seeds[0] + 21001)
     bootstrap_surfaces = np.empty((estimator.bootstrap_replicates, len(points_x)), dtype=float)
+    bootstrap_coefficients = np.empty(
+        (estimator.bootstrap_replicates, tensor_basis.shape[1]), dtype=float
+    )
     for replicate in range(estimator.bootstrap_replicates):
         sample = _bootstrap_indices(len(outcome), rng, groups)
         model = _ridge(residual_basis[sample], residual_outcome[sample], estimator.ridge_alphas)
-        bootstrap_surfaces[replicate] = (grid_basis - baseline_basis) @ np.asarray(model.coef_, dtype=float)
+        coefficients = np.asarray(model.coef_, dtype=float)
+        bootstrap_coefficients[replicate] = coefficients
+        bootstrap_surfaces[replicate] = (grid_basis - baseline_basis) @ coefficients
     raw_x_grid = treatment_x.raw_grid(x_grid)
     raw_y_grid = treatment_y.raw_grid(y_grid)
     raw_mesh_x, raw_mesh_y = np.meshgrid(raw_x_grid, raw_y_grid)
@@ -569,4 +696,40 @@ def fit_joint_response(
             "derivative_y_ci_high": dy_high,
         }
     )
-    return JointResponseResult(surface_frame, summary, bootstrap_summary)
+    residual_outcomes_by_seed = np.stack(residual_outcomes)
+    residual_bases_by_seed = np.stack(residual_bases)
+    replay_state = {
+        "task_id": task_id,
+        "target_column": target_column,
+        "feature_x": treatment_x.feature,
+        "feature_y": treatment_y.feature,
+        "control_order": tuple(control_columns),
+        "sample_ids": tuple(
+            data["__sample_id__"].astype(str)
+            if "__sample_id__" in data
+            else data.index.astype(str)
+        ),
+        "source_ids": tuple(data["__source_id__"].astype(str)),
+        "encoded_x": tx,
+        "encoded_y": ty,
+        "raw_x": raw_x,
+        "raw_y": raw_y,
+        "encoded_grid_x": x_grid,
+        "encoded_grid_y": y_grid,
+        "raw_grid_x": raw_x_grid,
+        "raw_grid_y": raw_y_grid,
+        "baseline_encoded_x": baseline_x,
+        "baseline_encoded_y": baseline_y,
+        "grid_basis_minus_baseline": grid_basis - baseline_basis,
+        "seed_ids": np.asarray(estimator.seeds, dtype=int),
+        "seed_coefficients": np.stack(seed_coefficients),
+        "bootstrap_coefficients": bootstrap_coefficients,
+        "fold_ids_by_seed": np.stack(fold_ids_all),
+        "residual_outcomes_by_seed": residual_outcomes_by_seed,
+        "residual_treatment_basis_by_seed": residual_bases_by_seed,
+        "oof_outcome_predictions_by_seed": outcome[None, :] - residual_outcomes_by_seed,
+        "oof_treatment_basis_predictions_by_seed": (
+            tensor_basis[None, :, :] - residual_bases_by_seed
+        ),
+    }
+    return JointResponseResult(surface_frame, summary, bootstrap_summary, replay_state)

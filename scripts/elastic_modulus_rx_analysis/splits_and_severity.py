@@ -23,6 +23,7 @@ from scripts.data_processing.artifact_writer import (
     build_split_output_dir,
     write_split_bundle,
 )
+from scripts.elastic_modulus_rx_analysis.migration import normalize_json_paths
 from severity_map.config import STRATEGY_TO_METHOD, method_for
 from severity_map.distances import WSettings, split_distances
 from severity_map.splits import SeveritySplit, discover_splits, load_frames
@@ -411,6 +412,7 @@ def generate_composition_splits(
     tasks: Sequence[CompositionTaskSpec],
     *,
     output_root: str | Path,
+    project_root: str | Path | None = None,
     settings: CompositionSplitSettings | None = None,
 ) -> CompositionSplitResult:
     """Regenerate all requested strategies in an isolated split root.
@@ -428,6 +430,8 @@ def generate_composition_splits(
         raise ValueError("composition task_id values must be unique")
 
     root = Path(output_root).resolve(strict=False)
+    resolved_project_root = Path.cwd() if project_root is None else Path(project_root)
+    resolved_project_root = resolved_project_root.resolve(strict=False)
     cache_dir = root / "_representation_cache"
     manifest_paths: list[Path] = []
     inventory_records: list[dict[str, object]] = []
@@ -483,6 +487,7 @@ def generate_composition_splits(
                 representation_kind=REPRESENTATION_KIND,
                 task_id=task.task_id,
             )
+            normalize_json_paths(output_dir, project_root=resolved_project_root)
             manifest_path = output_dir / "split_manifest.json"
             manifest_paths.append(manifest_path)
             inventory_records.extend(
@@ -658,6 +663,7 @@ def run_composition_split_severity(
     generated = generate_composition_splits(
         tasks,
         output_root=output_root,
+        project_root=project_root,
         settings=resolved_settings,
     )
     severity = compute_composition_severity(

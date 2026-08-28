@@ -1,5 +1,6 @@
 analysis_name: wax_causal_discovery
 output_root: output/paper_figures/wax_causal_discovery
+model_root: models/wax_causal_discovery
 dpi: 600
 random_baseline_repeats: 5
 

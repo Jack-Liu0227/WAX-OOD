@@ -35,6 +35,40 @@ archive/
 /tests/
 /wax_error_relationship/
 
+# Version the WaX causal-discovery regression suite while retaining other local tests.
+!/tests/
+/tests/*
+!/tests/wax_causal_discovery/
+!/tests/wax_causal_discovery/**
+
+# Version the representation-comparison regression tests added by the elastic Rx workflow.
+!/tests/severity_map/
+/tests/severity_map/*
+!/tests/severity_map/test_representation_profiles.py
+!/tests/severity_map/test_representation_model_evaluation.py
+!/tests/severity_map/test_representation_plotting.py
+!/tests/severity_map/test_composition_characterization.py
+!/tests/elastic_modulus_rx_analysis/
+/tests/elastic_modulus_rx_analysis/*
+!/tests/elastic_modulus_rx_analysis/test_aligned_outputs.py
+!/tests/elastic_modulus_rx_analysis/test_layout_migration.py
+!/tests/elastic_modulus_rx_analysis/test_model_partitioning.py
+!/tests/elastic_modulus_rx_analysis/test_representation_statistics.py
+!/tests/elastic_modulus_rx_analysis/test_representation_outputs.py
+!/tests/elastic_modulus_rx_analysis/test_v3_figures.py
+
+# Version only the repository skill maintained by this workflow.
+!/.codex/
+/.codex/*
+!/.codex/skills/
+/.codex/skills/*
+!/.codex/skills/scientific-figure-explainer/
+!/.codex/skills/scientific-figure-explainer/**
+
+# Re-apply generated Python exclusions after the scoped negations above.
+**/__pycache__/
+**/*.py[cod]
+
 # Generated workflow and result directories
 /pure_ood_above_train_max/
 /output/
@@ -49,3 +83,34 @@ archive/
 /NUL
 /visual_qa_demo.png
 /WAX_latest_results_review.md
+.agents/
+/models/wax_causal_discovery/
+
+# Pareto Workbench frontend dependencies and generated test/build artifacts
+node_modules/
+/app/coverage/
+/app/playwright-report/
+/app/test-results/
+/app/public/data/*.tmp
+figures/
+models/*
+app/
+.codex/
+
+datasets/matbench_convert/convert_progress.json
+datasets/matbench_convert/matbench_dielectric.csv
+datasets/matbench_convert/matbench_expt_gap.csv
+datasets/matbench_convert/matbench_expt_is_metal.csv
+datasets/matbench_convert/matbench_glass.csv
+datasets/matbench_convert/matbench_jdft2d.csv
+datasets/matbench_convert/matbench_mp_e_form.csv
+datasets/matbench_convert/matbench_mp_gap.csv
+datasets/matbench_convert/matbench_mp_is_metal.csv
+datasets/matbench_convert/matbench_perovskites.csv
+datasets/matbench_convert/matbench_phonons.csv
+datasets/Ti_alloys/Titanium data (Ti BERT).xlsx
+datasets/Al_Alloys/aluminum_clean.csv
+datasets/HEA_data/hea.2023-04-06.csv
+datasets/HEA_data/hea.2023-04-06.csv.bak
+datasets/HEA_data/Pitting_potential_data_xiongjie.csv
+datasets/matbench/*

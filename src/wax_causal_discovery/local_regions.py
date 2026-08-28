@@ -19,7 +19,10 @@ def build_local_regions(
     candidate_trace: pd.DataFrame,
     *,
     minimum_source_stability: float,
+    objective: str = "maximize",
 ) -> pd.DataFrame:
+    if objective not in {"maximize", "minimize"}:
+        raise ValueError("objective must be 'maximize' or 'minimize'")
     if response_curve.empty:
         return pd.DataFrame()
     wax_map = wax_summary.set_index("feature_name") if not wax_summary.empty else pd.DataFrame()
@@ -55,9 +58,15 @@ def build_local_regions(
                 wax_overlap_high = min(high, wax_high)
                 intersection = max(0.0, wax_overlap_high - wax_overlap_low)
                 overlap_fraction = intersection / max(high - low, 1e-12)
-                aligned = (wax_direction == "high" and direction == "increasing") or (
-                    wax_direction == "low" and direction == "decreasing"
+                beneficial_direction = (
+                    "increasing" if objective == "maximize" else "decreasing"
                 )
+                harmful_direction = (
+                    "decreasing" if objective == "maximize" else "increasing"
+                )
+                aligned = (
+                    wax_direction == "high" and direction == beneficial_direction
+                ) or (wax_direction == "low" and direction == harmful_direction)
                 if wax_stable and intersection > 0:
                     if not aligned:
                         status = "direction_conflict"

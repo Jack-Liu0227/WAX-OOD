@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
+from typing import Any
+
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import HistGradientBoostingRegressor
@@ -10,6 +13,33 @@ from sklearn.inspection import permutation_importance
 from sklearn.model_selection import KFold
 
 from .config import AnalysisConfig, TaskSpec
+
+
+CANDIDATE_TRACE_COLUMNS = (
+    "task_id",
+    "feature_name",
+    "role",
+    "selection_source",
+    "selection_repeat",
+    "selection_score",
+)
+
+BENCHMARK_SUMMARY_COLUMNS = (
+    "task_id",
+    "selection_source",
+    "selections",
+    "unique_features",
+    "supported_responses",
+    "supported_regions",
+    "response_identification_rate",
+    "region_identification_rate",
+)
+
+
+@dataclass(frozen=True)
+class CandidateSelectionResult:
+    trace: pd.DataFrame
+    replay_state: dict[str, Any]
 
 
 def _folds(n: int, groups: np.ndarray | None, folds: int, seed: int):
@@ -33,9 +63,9 @@ def _ml_importance(
     groups: np.ndarray | None,
     folds: int,
     seed: int,
-) -> pd.Series:
+) -> tuple[pd.Series, np.ndarray]:
     if not features:
-        return pd.Series(dtype=float)
+        return pd.Series(dtype=float), np.empty((0, 0), dtype=float)
     x = frame[features].apply(pd.to_numeric, errors="coerce").to_numpy(dtype=float)
     y = pd.to_numeric(frame[task.target_column], errors="coerce").to_numpy(dtype=float)
     values: list[np.ndarray] = []
@@ -60,10 +90,11 @@ def _ml_importance(
             scoring="neg_mean_squared_error",
         )
         values.append(np.asarray(importance.importances_mean, dtype=float))
-    return pd.Series(np.median(np.stack(values), axis=0), index=features)
+    fold_values = np.stack(values)
+    return pd.Series(np.median(fold_values, axis=0), index=features), fold_values
 
 
-def select_benchmark_candidates(
+def select_benchmark_candidates_with_state(
     frame: pd.DataFrame,
     task: TaskSpec,
     roles: dict[str, str],
@@ -71,8 +102,8 @@ def select_benchmark_candidates(
     config: AnalysisConfig,
     source_available: bool,
     excluded_features: set[str] | None = None,
-) -> pd.DataFrame:
-    """Return WaX, matched-random, and ML-importance candidate traces."""
+) -> CandidateSelectionResult:
+    """Return candidate traces and compact fold-level benchmark state."""
     excluded = excluded_features or set()
     stable = wax_summary[
         wax_summary["stable_wax_candidate"]
@@ -96,17 +127,21 @@ def select_benchmark_candidates(
     ]
     available = [feature for feature in roles if feature in frame.columns and feature not in excluded]
     groups = frame["__source_id__"].astype(str).to_numpy() if source_available else None
-    ml_scores = _ml_importance(
+    ml_scores, ml_fold_scores = _ml_importance(
         frame,
         task,
         available,
         groups,
         config.estimator.folds,
         config.estimator.seeds[0],
-    ).sort_values(ascending=False)
+    )
+    ml_scores = ml_scores.sort_values(ascending=False)
     role_counts = pd.Series([roles[feature] for feature in wax_features]).value_counts().to_dict()
     if not role_counts:
-        role_counts = {"composition": 1, "process": 1}
+        observed_roles = tuple(dict.fromkeys(roles[feature] for feature in available))
+        role_counts = {
+            role: 1 for role in observed_roles[: config.discovery.rank_limit]
+        }
     for role, count in sorted(role_counts.items()):
         selected = [feature for feature in ml_scores.index if roles.get(feature) == role][: int(count)]
         rows.extend(
@@ -143,7 +178,38 @@ def select_benchmark_candidates(
                 }
                 for feature in selected
             )
-    return pd.DataFrame(rows)
+    return CandidateSelectionResult(
+        trace=pd.DataFrame(rows, columns=CANDIDATE_TRACE_COLUMNS),
+        replay_state={
+            "task_id": task.task_id,
+            "feature_order": tuple(available),
+            "ml_fold_importance": ml_fold_scores,
+            "ml_median_importance": ml_scores.reindex(available).to_numpy(dtype=float),
+            "random_seed": config.estimator.seeds[0] + 313,
+            "random_baseline_repeats": config.random_baseline_repeats,
+        },
+    )
+
+
+def select_benchmark_candidates(
+    frame: pd.DataFrame,
+    task: TaskSpec,
+    roles: dict[str, str],
+    wax_summary: pd.DataFrame,
+    config: AnalysisConfig,
+    source_available: bool,
+    excluded_features: set[str] | None = None,
+) -> pd.DataFrame:
+    """Return WaX, matched-random, and ML-importance candidate traces."""
+    return select_benchmark_candidates_with_state(
+        frame,
+        task,
+        roles,
+        wax_summary,
+        config,
+        source_available,
+        excluded_features,
+    ).trace
 
 
 def summarize_benchmark(
@@ -152,7 +218,7 @@ def summarize_benchmark(
     design_regions: pd.DataFrame,
 ) -> pd.DataFrame:
     if candidate_trace.empty:
-        return pd.DataFrame()
+        return pd.DataFrame(columns=BENCHMARK_SUMMARY_COLUMNS)
     response = response_summary.loc[:, ["task_id", "feature_name", "status"]].drop_duplicates()
     response = response.rename(columns={"status": "response_status"})
     merged = candidate_trace.merge(response, on=["task_id", "feature_name"], how="left")
