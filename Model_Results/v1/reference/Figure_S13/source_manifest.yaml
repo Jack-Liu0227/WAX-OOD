@@ -1,0 +1,17 @@
+﻿figure_id: Figure_S13
+source_data:
+  - path: source_data/experiment_manifest.json
+    sha256: 213a148f0b8e6ab2d072499e07eb5d33680849e2e485713a8033c26f11f66ad4
+  - path: source_data/figure4_config.yaml
+    sha256: 2fa10c586f6703af2b64463b315f1ff167201162fdfe9f917e814465384dcb64
+  - path: source_data/figure4_panel_a_source.drawio
+    sha256: 640d95724106210df081a0b4555b5e364476cfa919bea505f4a14bc14079d08d
+  - path: source_data/frozen_model_params_v1.yaml
+    sha256: 8a0bd491271d3f467a2b50f074fb126be3fb1e06b374bba168a841a4cac7aead
+  - path: source_data/manifest.json
+    sha256: a1c30476067f05bed70b11582bfdb3c95e740d057baef5d9407f627e0e5e99f4
+  - path: source_data/provenance.json
+    sha256: 17c8dbee5f9a9276afade8fcc42b33980b3bf9d1db69f5cd736d5bd3c12c8287
+  - path: source_data/README.md
+    sha256: 381a90ecf1ce8e9519af8ba25fb86a24edd4d637b357bbe0fd50098094dc12cc
+

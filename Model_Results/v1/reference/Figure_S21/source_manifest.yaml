@@ -1,0 +1,11 @@
+figure_id: Figure_S21
+schema_version: 1
+source_data:
+- path: source_data/Figure_S21a_specifications.csv
+  sha256: 8b3140e8ad44cb9e9ff752afc913cb3d9c1371a7b7c3b230f699070f8e99cb04
+- path: source_data/Figure_S21b_contrasts.csv
+  sha256: c1f9fa996f3568f3e9c8180b3d7cf2509614741065f11699fe1e1ab62cf953e6
+- path: source_data/Figure_S21c_observed_vs_model.csv
+  sha256: f91bed00f3a5987698d56004595ccdd1f8e3671bfd3e9afc123ff8082802da2c
+- path: source_data/Figure_S21d_protocol_observed.csv
+  sha256: 4ce9780c656435e0465bb9f1bf4e13179df262491e2a758c2021d0548565eb4e

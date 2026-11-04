@@ -1,0 +1,14 @@
+specification,quantity,estimate,ci95_low,ci95_high,p_value
+protocol_D4_within_LOCO,spearman_Ry_vs_error_n40,0.1677,-0.1676,0.4661,0.3009
+protocol_D4_within_Target_extrapolation,spearman_Ry_vs_error_n8,0.6667,-0.1507,1.0,0.0831
+protocol_D4_within_SparseY_single,spearman_Ry_vs_error_n8,0.5714,-0.2823,1.0,0.1511
+protocol_D4_within_SparseY_cluster,spearman_Ry_vs_error_n8,0.4286,-0.6154,0.9687,0.2992
+protocol_D4_within_SparseX_single,spearman_Ry_vs_error_n8,0.7143,-0.1111,1.0,0.0576
+protocol_D4_within_SparseX_cluster,spearman_Ry_vs_error_n8,-0.5238,-0.9231,0.3086,0.1966
+protocol_D4_pooled,spearman_Five_single-fold_protocols_pooled_(task_+_protocol_centered)_n40,0.6505,0.2446,0.8914,
+protocol_D4_pooled,spearman_Five_single-fold_protocols_pooled_(task_centered_only)_n40,0.8902,0.7372,0.9562,
+protocol_D4_pooled,spearman_All_six_protocols_pooled_(task_+_protocol_centered)_n80,0.6689,0.4347,0.8011,
+protocol_D4_pooled,spearman_All_six_protocols_pooled_(task_centered_only)_n80,0.7843,0.6253,0.8781,
+protocol_D4_pooled,spearman_LOCO_(task_centered)_n40,0.5493,0.3113,0.8112,
+protocol_D4_pooled,"spearman_All_80_environments,_unadjusted_n80",0.5197,,,
+protocol_D4_pooled,"spearman_Five_single-fold_protocols,_unadjusted_n40",0.7957,,,

@@ -1,0 +1,169 @@
+{
+  "schema_version": "1.1",
+  "manuscript_figure": "Supplementary Figure 18",
+  "figure_file": "Figures/plot/Figure_S18/reproduced/Figure_S18.png",
+  "bundle_table": {
+    "path": "source_data/Figure_S18_model_metrics.csv",
+    "sha256": "b4215faf39f01bd32ac42b4cfeed1f0f692366f2d9809e4886fc08b2a7b19efa",
+    "bytes": 13152,
+    "rows": 44,
+    "columns": 16
+  },
+  "upstream_root": "D:/XJTU/ImportantFile/auto-design-alloy/BERT_ML/output/ti_leakage_matched",
+  "upstream_files": [
+    {
+      "path": "bert/matscibert/El(%)/final_evaluation_metrics.json",
+      "sha256": "2b0ed4ebad65e9cefacf2a994797a90de73396201e119ea6b948691a30584b93",
+      "bytes": 1048
+    },
+    {
+      "path": "bert/matscibert/UTS(MPa)/final_evaluation_metrics.json",
+      "sha256": "dc3a1d423b685ea202043257cff8deca9dfd6f2b00e78e132816a2c0537df6c9",
+      "bytes": 1075
+    },
+    {
+      "path": "bert/scibert/El(%)/final_evaluation_metrics.json",
+      "sha256": "57dcfe45fb790dfb214a78bc363ff9e0539c71f52e67210d960b469e43b4fecd",
+      "bytes": 1048
+    },
+    {
+      "path": "bert/scibert/UTS(MPa)/final_evaluation_metrics.json",
+      "sha256": "0622c665f38b4ed0e6f49cfedf7b9128c32408d50c7462b7a302083baa525fb8",
+      "bytes": 1076
+    },
+    {
+      "path": "bert/steelbert/El(%)/final_evaluation_metrics.json",
+      "sha256": "f1da237c27dd3d3bc3a9dcc6b6dd03417ba0b3daea054fc806e1533a4ab6feb1",
+      "bytes": 1053
+    },
+    {
+      "path": "bert/steelbert/UTS(MPa)/final_evaluation_metrics.json",
+      "sha256": "68819f02278a443919c07b9ce02fd6e280a9ee56793eba11363dfbff7d67b4f9",
+      "bytes": 1072
+    },
+    {
+      "path": "llmprop/El(%)/final_evaluation_metrics.json",
+      "sha256": "ec776188569ed5835393975353375120a32beaab0cdb9a3fe8919c0b3957cfed",
+      "bytes": 645
+    },
+    {
+      "path": "llmprop/UTS(MPa)/final_evaluation_metrics.json",
+      "sha256": "a092c27496ee90074f5d99189397bb009169184e7b18953889786910b873ab02",
+      "bytes": 662
+    },
+    {
+      "path": "tabpfn/numeric/El(%)/metrics/metrics_summary.json",
+      "sha256": "a829807cb1de2c536aa68491944edcc442c3e3e6eabf6d8a9a20502f18f03fb5",
+      "bytes": 2937
+    },
+    {
+      "path": "tabpfn/numeric/UTS(MPa)/metrics/metrics_summary.json",
+      "sha256": "5e855ef0ccbefe44d48d44241060a656092080adb90f32eb40bf6ba401785c4a",
+      "bytes": 2950
+    },
+    {
+      "path": "tabpfn/text/El(%)/metrics/metrics_summary.json",
+      "sha256": "c15b2cc2d67560b0e00f9a6a37523eaa65bc9fc5740b1051c7d79f5ad5e6a9b6",
+      "bytes": 2921
+    },
+    {
+      "path": "tabpfn/text/UTS(MPa)/metrics/metrics_summary.json",
+      "sha256": "fb7a076e782dde77abf04be157f6ec44e323a407f1aaac08818a629e755ad91b",
+      "bytes": 2927
+    },
+    {
+      "path": "traditional/El(%)/model_comparison/catboost_results/final_evaluation_metrics.json",
+      "sha256": "cd104a87cd91a0cdc999e529cfe4b5294bbbdf3ad65fb7d723ad080320fa592c",
+      "bytes": 682
+    },
+    {
+      "path": "traditional/El(%)/model_comparison/lightgbm_results/final_evaluation_metrics.json",
+      "sha256": "8e7c169fafa35507006fd42a49f25f979ecbbb6f33392745c639b3560261e0ed",
+      "bytes": 683
+    },
+    {
+      "path": "traditional/El(%)/model_comparison/mlp_results/final_evaluation_metrics.json",
+      "sha256": "4bc56e8cdf47c38eb05963fb096c17c5193517b5c534d1888ab4ea241d253d36",
+      "bytes": 681
+    },
+    {
+      "path": "traditional/El(%)/model_comparison/sklearn_rf_results/final_evaluation_metrics.json",
+      "sha256": "89b9654e63120f6c21dc8f4f663315142c7516a674104456a9651309aacbd7a1",
+      "bytes": 683
+    },
+    {
+      "path": "traditional/El(%)/model_comparison/xgboost_results/final_evaluation_metrics.json",
+      "sha256": "21ed816b899daaf07ce77673e07d5d165a170f19903b57b73f19b045a2e6edf2",
+      "bytes": 682
+    },
+    {
+      "path": "traditional/UTS(MPa)/model_comparison/catboost_results/final_evaluation_metrics.json",
+      "sha256": "cb69b729d6603bf36d0fc52fa19318a331cda27f7cc70f93c646b1b0b4b28ea2",
+      "bytes": 697
+    },
+    {
+      "path": "traditional/UTS(MPa)/model_comparison/lightgbm_results/final_evaluation_metrics.json",
+      "sha256": "3906ef5246659bd27b06dd5b52eb949a6ea6efbf71bfd7fafe3615bdb0385eb0",
+      "bytes": 699
+    },
+    {
+      "path": "traditional/UTS(MPa)/model_comparison/mlp_results/final_evaluation_metrics.json",
+      "sha256": "76c43a88ea1e6bc4eac9f970e801a878c7347e6b0cfbbe4cbb0f3e38188627a2",
+      "bytes": 692
+    },
+    {
+      "path": "traditional/UTS(MPa)/model_comparison/sklearn_rf_results/final_evaluation_metrics.json",
+      "sha256": "7c1c24520297ece08d1795ae6595fc50013fc6d6246648a6e6ef20e892f0e200",
+      "bytes": 697
+    },
+    {
+      "path": "traditional/UTS(MPa)/model_comparison/xgboost_results/final_evaluation_metrics.json",
+      "sha256": "d73f65822405ae89ba473ba71ca35149bedb7c259b2b85e131a853a427d6d93e",
+      "bytes": 694
+    }
+  ],
+  "cohorts": {
+    "old_test": "alloys published before 2025-12 (pre-Dec-2025 cohort)",
+    "new_test": "alloys published in or after 2025-12 (post-Dec-2025 cohort)",
+    "n_per_cohort": 51,
+    "targets": [
+      "UTS(MPa)",
+      "El(%)"
+    ],
+    "conventional_models": 11,
+    "llm_headline": "GPT-5.5",
+    "llm_columns": "gpt_new_mean_mae / gpt_old_mean_mae / gpt_new_std / gpt_old_std hold GPT-5.5's own MAE on each cohort and are repeated on every row of the table; the renderer reads them once per property via drop_duplicates('target')."
+  },
+  "statistic": {
+    "row_metric": "mean absolute error (mae) on the matched test cohort",
+    "per_model_change": "100 * (mae_new - mae_old) / mae_old",
+    "noise_test": "z = (own_change - mean_conventional) / sd_conventional, sd with ddof=1",
+    "p_value": "two-sided t with 10 d.f. applied to z / sqrt(1 + 1/11) (prediction-interval form)",
+    "gaps": [
+      "own change (no baseline)",
+      "vs. field mean, computed within each cohort",
+      "vs. the best conventional model of the pre-Dec-2025 cohort",
+      "vs. the best conventional model of each cohort"
+    ]
+  },
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.1.2",
+    "pandas": "2.3.2",
+    "matplotlib": "3.10.6",
+    "scipy": "1.16.1"
+  },
+  "git_revision": "1bf6fac",
+  "superseded": {
+    "scripts": [
+      "_support/make_figure_S18.py"
+    ],
+    "renders": [
+      "_support/Supp_Fig_leakage_GPT55.png",
+      "_support/Supp_Fig_leakage_GPT55.pdf"
+    ],
+    "table_copy": "_support/data.csv",
+    "why": "The first renderer drew all ten panels inside one 16.9 kB script with DejaVu Sans and a placeholder 'Supplementary Fig. SX' title. It is kept for provenance only; plot_figure_S18.py rebuilt the same panels from Figure_S18.yaml with Times New Roman."
+  },
+  "note": "The bundle table is a byte-preserving copy of the metrics table exported from the matched Ti leakage run. Every value the figure prints is recomputed here from mae, n_samples and the four GPT-5.5 mean/s.d. columns; metrics_file is provenance for the per-model JSON records and is not read at render time."
+}

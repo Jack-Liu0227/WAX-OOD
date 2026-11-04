@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Sequence
+from collections.abc import Sequence
 
 import numpy as np
 import pandas as pd
@@ -148,14 +148,47 @@ class WaxPipeline:
         target_mask = df[group_col] == target_group
         if not source_mask.any() or not target_mask.any():
             raise ValueError("source_group and target_group must both select at least one row")
+        source_weights = df.loc[source_mask, weight_col].to_numpy(float) if weight_col else None
+        target_weights = df.loc[target_mask, weight_col].to_numpy(float) if weight_col else None
         return self.analyze(
             df.loc[source_mask],
             df.loc[target_mask],
             feature_cols=feature_cols,
-            source_weights=weight_col,
-            target_weights=weight_col,
+            source_weights=source_weights,
+            target_weights=target_weights,
             coupling=coupling,
         )
+
+    def analyze_group_pairs(
+        self,
+        groups,
+        *,
+        feature_cols: Sequence[str],
+        source_weights=None,
+        target_weights=None,
+    ):
+        """Analyze named ``(source_subset, target_subset)`` pairs.
+
+        The returned mapping keeps group identity outside the mathematical
+        result, allowing callers to merge groups without changing the set-level
+        WaX calculation.
+        """
+
+        if not groups:
+            raise ValueError("at least one group pair is required")
+        results = {}
+        for name, pair in groups.items():
+            if not isinstance(pair, (tuple, list)) or len(pair) != 2:
+                raise ValueError(f"group {name!r} must be a (source_subset, target_subset) pair")
+            source, target = pair
+            results[str(name)] = self.analyze(
+                source,
+                target,
+                feature_cols=feature_cols,
+                source_weights=source_weights,
+                target_weights=target_weights,
+            )
+        return results
 
     def _build_result(self, prepared: PreparedInputs, transport, attribution) -> WaxResult:
         source_mean = np.average(prepared.raw_source, axis=0, weights=prepared.source_weights)

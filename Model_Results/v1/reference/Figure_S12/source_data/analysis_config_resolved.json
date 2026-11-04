@@ -1,0 +1,56 @@
+{
+  "config_path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\BERT_ML\\configs\\analysis\\top_tail_loco_proximity_outliers.yaml",
+  "outlier_policy": {
+    "description": "baseline analysis without filtering or flagging",
+    "use_sets": [],
+    "output_suffix": "xspace",
+    "name": "none",
+    "sets": [],
+    "has_drop": false,
+    "has_flag": false,
+    "has_dynamic": false,
+    "auto_detect_jump_drivers": false
+  },
+  "thresholds": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95
+  ],
+  "include_matbench": true,
+  "sliced_projections": 128,
+  "space_shift_metrics": [
+    "Wy",
+    "Wx",
+    "Wz"
+  ],
+  "normalization_mode": "fixed_full_task_zspace",
+  "x_distance_method": "wax_exact_wasserstein1_euclidean",
+  "x_preprocessing": "joint_full_task_median_imputation_standard_scaler_ddof0",
+  "x_transport": {
+    "p": 1.0,
+    "q": 2.0,
+    "solver": "exact",
+    "weights": "uniform"
+  },
+  "z_distance_method": "exact_2d_wasserstein_euclidean",
+  "z_standardization_ddof": 1,
+  "embedding_data_dir": "D:\\XJTU\\已完成论文数据汇总\\Fewshot\\预处理汇总数据\\OOD\\embedding_data",
+  "supplemental_embedding_data_dir": "output\\top_tail_loco_proximity\\wx_wz_tail_bin_distribution\\zspace_embedding_data",
+  "output_root": "output\\top_tail_loco_proximity\\xspace"
+}

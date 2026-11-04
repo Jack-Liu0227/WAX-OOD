@@ -1,0 +1,7 @@
+protocol,n_envs,n_records,median,range_low,range_high
+Target extrapolation,8,96,3.4921,2.4624,7.0523
+SparseY (single),8,96,2.3524,1.6333,4.8799
+SparseY (cluster),8,96,1.6414,1.3738,3.0332
+LOCO,40,480,1.5249,0.8771,5.0071
+SparseX (single),8,96,1.445,0.9978,1.6729
+SparseX (cluster),8,96,1.3452,0.9259,1.672

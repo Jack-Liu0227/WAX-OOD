@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
-from typing import Any, Mapping, Sequence
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -134,3 +135,10 @@ class WaxResult:
         from .decomposition import matched_feature_values
 
         return matched_feature_values(self, side=side)
+
+    def decompose(self, *, feature_groups=None, sample_groups=None):
+        """Return set/group/feature/sample decomposition tables."""
+
+        from .decomposition import decompose
+
+        return decompose(self, feature_groups=feature_groups, sample_groups=sample_groups)

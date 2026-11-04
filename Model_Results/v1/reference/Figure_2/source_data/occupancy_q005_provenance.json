@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "figure_id": "Figure_2",
+  "panel": "b",
+  "source_table": "Figure_2b.csv",
+  "source_sha256": "b674b18bd749729a0e81f6fe9708009d2dca708c8d081ff1f6b859cc97ccddbd",
+  "source_rows_retained_as_archive": 46,
+  "active_table": "Figure_2b_q005.csv",
+  "active_sha256": "293650f90911b4dc3349ab70ff63c2f391d3631b61d2dcf682afaf94fd1d2b8c",
+  "active_rows": 10,
+  "quantile_start": 0.5,
+  "quantile_stop": 0.95,
+  "quantile_step": 0.05,
+  "quantiles": [
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95
+  ],
+  "derivation": "Select exact rows from the retained full sweep; all cell strings preserved.",
+  "new_statistics": false,
+  "input_samples_or_weights_changed": false,
+  "over_expected_quantiles": [
+    0.55
+  ],
+  "script": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\WAX\\.codex-tasks\\20261029-paper3-reaudit-q005\\prepare_q005.py"
+}

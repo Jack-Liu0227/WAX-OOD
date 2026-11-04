@@ -1,0 +1,129 @@
+{
+  "schema_version": "3.0",
+  "status": "formal independent task-wise Figure S3 R2 decomposition",
+  "figure_file": "manuscript/paper/supplementary_figures/Figure_S3.png",
+  "manuscript_figure": "Supplementary Figure S3",
+  "relation_to_main_figure": "Separate estimand: Figure 2d is pooled over 960 records, whereas Figure S3 fits each task independently; S3 shares are not expected to sum to Figure 2d.",
+  "panel_order": [
+    "a",
+    "a_pattern_detail",
+    "b"
+  ],
+  "workbook": "Figure_3_source_data.xlsx",
+  "workbook_sha256": "c36763dcc1b7c857187db9c03cc61d90a5ebb7d984174b7206342c8bf56c0132",
+  "worksheet_names": [
+    "a",
+    "a_pattern_detail",
+    "b"
+  ],
+  "main_figure_reference": "manuscript/paper/source_data/Figure_2/Figure_2d.csv",
+  "input_file": "output/paper_figures/wx_wy_wax_framework_v6/source_data/model_runs_raw_nrmse.csv",
+  "input_sha256": "7d88096d9cd8b4b97f0d96ae0de36af4a9711bc3adfa7da5ec193ef474ce501c",
+  "input_rows": 960,
+  "task_count": 8,
+  "environment_count": 80,
+  "model_count": 12,
+  "records_per_task": 120,
+  "analysis_unit": "independent task fit: 10 environments x 12 model rows per task",
+  "outcome": "raw-scale NRMSE",
+  "standardization_scope": "within each task using unique environment rows; population SD; held fixed across bootstrap replicates",
+  "task_order": [
+    "al_uts",
+    "hea_el",
+    "hea_uts",
+    "matbench_steel_ys",
+    "steel_el",
+    "steel_uts",
+    "ti_el",
+    "ti_uts"
+  ],
+  "model_order": [
+    "catboost",
+    "fewshot_gpt54",
+    "lightgbm",
+    "llmprop",
+    "matscibert",
+    "mlp",
+    "scibert",
+    "sklearn_rf",
+    "steelbert",
+    "tabpfn25p_numeric",
+    "tabpfn25p_text",
+    "xgboost"
+  ],
+  "outer_shapley_permutations": 24,
+  "inner_pattern_shapley_permutations": 24,
+  "baseline": "Model fixed effects within each task",
+  "blocks": {
+    "Covariate shift": [
+      "task_z_Rx"
+    ],
+    "Target shift": [
+      "task_z_Ry"
+    ],
+    "WaX pattern": [
+      "task_z_pattern_distance",
+      "task_z_hhi",
+      "task_z_top1_share",
+      "task_z_composition_share"
+    ],
+    "Interaction": [
+      "task_interaction"
+    ]
+  },
+  "bootstrap_replicates": 2000,
+  "bootstrap_unit": "within-task complete environment clusters resampled; all 12 model rows retained",
+  "bootstrap_seed": 42,
+  "bootstrap_attempts": 2000,
+  "bootstrap_rejected_attempts": 0,
+  "max_task_top_level_sum_error_pct": 2.22044604925031e-14,
+  "max_wax_pattern_recovery_error_pct": 8.04911692853238e-14,
+  "minimum_top_level_share_pct": 2.32995904968473,
+  "minimum_pattern_descriptor_share_pct": 0.215861825171744,
+  "weighted_independent_task_r2_shares_pct": [
+    6.887685,
+    6.107836,
+    27.7255,
+    13.609748,
+    11.329397,
+    34.339835
+  ],
+  "figure2d_reconciliation": "not applicable; Figure 2d remains the pooled reference and is intentionally unchanged",
+  "outputs": {
+    "top_level_csv": {
+      "path": "Figure_3a.csv",
+      "sha256": "f0fb82f2a914295d8759d8a8b40dd5130566313f28d707bbd7d758e76f7b34b1",
+      "rows": 48,
+      "columns": 10
+    },
+    "pattern_detail_csv": {
+      "path": "Figure_3a_pattern_detail.csv",
+      "sha256": "14120037b88341570baaa9d3931493a98618a67e7827574c1d249540ee6f5708",
+      "rows": 32,
+      "columns": 10
+    },
+    "plotting_script": {
+      "path": "manuscript/paper/plot/plot_figure_S3.R",
+      "sha256": "39424c5fd170a9a462d2c0170f65dc1d29ef9da811171e54f47c5cf78a958615"
+    },
+    "bootstrap_csv": {
+      "path": "Figure_3b.csv",
+      "sha256": "99568d467d4d9c2132a943813b2f02bf99f98eeb60a9c21ac1be607e1dec24a6",
+      "rows": 160000,
+      "columns": 6
+    },
+    "figure_png": {
+      "path": "Figure_3.png",
+      "sha256": "6dfd7d6ee792120df3aef9fa0125a72dd7016ea4baf925072167c48c4c1ce73e",
+      "bytes": 141557
+    },
+    "supplementary_png": {
+      "path": "../supplementary_figures/Figure_3.png",
+      "sha256": "6dfd7d6ee792120df3aef9fa0125a72dd7016ea4baf925072167c48c4c1ce73e",
+      "bytes": 141557
+    }
+  },
+  "formal_files_modified": true,
+  "r_version": "R version 4.6.1 (2026-06-24 ucrt)",
+  "platform": "x86_64-w64-mingw32"
+}

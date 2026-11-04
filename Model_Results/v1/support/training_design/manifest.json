@@ -1,0 +1,57 @@
+{
+  "bootstrap_iterations": 10000,
+  "config": {
+    "exists": true,
+    "mtime": "2026-07-17T15:17:10.738929+00:00",
+    "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\BERT_ML\\configs\\figures\\ood_figures_3_4.config.yaml",
+    "size_bytes": 2421
+  },
+  "display_task_count": 8,
+  "excluded_display_tasks": [
+    "HEA__hea__YS_MPa",
+    "Steel__steel__YS_MPa"
+  ],
+  "family_summary_rows": 40,
+  "figure_output_contract": {
+    "absolute_mae_directory": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\BERT_ML\\output\\training_size_ood\\figures\\figure4_absolute_mae_tasks",
+    "display_methods": [
+      "Traditional-best",
+      "BERT-best",
+      "TabPFN Numeric",
+      "TabPFN Text",
+      "LLM-Prop"
+    ],
+    "panel_a_drawio": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\BERT_ML\\output\\training_size_ood\\figures\\sources\\figure4_panel_a_source.drawio",
+    "random_cv_directory": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\BERT_ML\\output\\training_size_ood\\figures\\random_cv_mae",
+    "ratio_directory": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\BERT_ML\\output\\training_size_ood\\figures\\figure4_ratio_tasks",
+    "task_count": 8
+  },
+  "generated_at": "2026-07-18T06:49:16.410088+00:00",
+  "model_summary_rows": 1100,
+  "output_root": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\BERT_ML\\output\\training_size_ood",
+  "random_seed": 20260707,
+  "raw_mae_sensitivity_rows": 80,
+  "raw_mae_summary_rows": 400,
+  "representative_selection_rows": 100,
+  "row_count": 9020,
+  "selected_display_methods": [
+    "Traditional-best",
+    "BERT-best",
+    "TabPFN Numeric",
+    "TabPFN Text",
+    "LLM-Prop"
+  ],
+  "selected_sensitivity_rows": 10,
+  "selected_summary_rows": 50,
+  "selection_rule": "lowest mean Random-CV MAE per task and training fraction; tie-break by SD then model name",
+  "sensitivity_rows": 8,
+  "source_files": [
+    {
+      "exists": true,
+      "mtime": "2026-07-18T06:47:20.540121+00:00",
+      "path": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\BERT_ML\\output\\training_size_ood\\csv\\degradation_ratio_by_repeat.csv",
+      "size_bytes": 9168110
+    }
+  ],
+  "stage": "figure4"
+}

@@ -1,0 +1,11 @@
+specification,quantity,estimate,ci95_low,ci95_high,p_value
+protocol_D1_R2,R2_base,0.1256,,,
+protocol_D1_R2,R2_base_prot,0.3924,,,
+protocol_D1_R2,R2_main,0.5171,,,
+protocol_D1_R2,R2_main_prot,0.5264,,,
+protocol_D1_R2,delta_R2_baseline_protocol,0.2668,0.095,0.4523,
+protocol_D1_R2,delta_R2_full_protocol,0.0093,0.0027,0.0525,
+protocol_D2,R2_of_Ry_on_protocol,0.5633,0.4067,0.7325,
+protocol_D2,R2_of_Rx_on_protocol,0.1384,0.0889,0.2223,
+protocol_D2,R2_of_log_Ry_on_protocol,0.4675,,,
+protocol_D2,R2_of_log_Rx_on_protocol,0.2754,,,

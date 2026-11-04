@@ -1,0 +1,49 @@
+regime,task,method,mean_rank,display_mean_rank,comparison_count
+Hybrid Set B,Al-UTS,Traditional-best,2.0,2.0,6
+Hybrid Set B,Al-UTS,BERT-best,3.8333333333333335,3.8,6
+Hybrid Set B,Al-UTS,TabPFN Numeric,1.8333333333333333,1.8,6
+Hybrid Set B,Al-UTS,TabPFN Text,3.3333333333333335,3.3,6
+Hybrid Set B,Al-UTS,LLM-Prop,5.666666666666667,5.7,6
+Hybrid Set B,Al-UTS,GPT-5.4,4.333333333333333,4.3,6
+Hybrid Set B,HEA-El,Traditional-best,2.6666666666666665,2.7,6
+Hybrid Set B,HEA-El,BERT-best,4.0,4.0,6
+Hybrid Set B,HEA-El,TabPFN Numeric,2.6666666666666665,2.7,6
+Hybrid Set B,HEA-El,TabPFN Text,2.8333333333333335,2.8,6
+Hybrid Set B,HEA-El,LLM-Prop,4.666666666666667,4.7,6
+Hybrid Set B,HEA-El,GPT-5.4,4.166666666666667,4.2,6
+Hybrid Set B,HEA-UTS,Traditional-best,3.5,3.5,6
+Hybrid Set B,HEA-UTS,BERT-best,5.0,5.0,6
+Hybrid Set B,HEA-UTS,TabPFN Numeric,2.0,2.0,6
+Hybrid Set B,HEA-UTS,TabPFN Text,2.8333333333333335,2.8,6
+Hybrid Set B,HEA-UTS,LLM-Prop,6.0,6.0,6
+Hybrid Set B,HEA-UTS,GPT-5.4,1.6666666666666667,1.7,6
+Hybrid Set B,Matbench Steel-YS,Traditional-best,2.3333333333333335,2.3,6
+Hybrid Set B,Matbench Steel-YS,BERT-best,4.5,4.5,6
+Hybrid Set B,Matbench Steel-YS,TabPFN Numeric,2.1666666666666665,2.2,6
+Hybrid Set B,Matbench Steel-YS,TabPFN Text,2.6666666666666665,2.7,6
+Hybrid Set B,Matbench Steel-YS,LLM-Prop,5.333333333333333,5.3,6
+Hybrid Set B,Matbench Steel-YS,GPT-5.4,4.0,4.0,6
+Hybrid Set B,Steel-El,Traditional-best,3.0,3.0,6
+Hybrid Set B,Steel-El,BERT-best,3.3333333333333335,3.3,6
+Hybrid Set B,Steel-El,TabPFN Numeric,4.833333333333333,4.8,6
+Hybrid Set B,Steel-El,TabPFN Text,3.1666666666666665,3.2,6
+Hybrid Set B,Steel-El,LLM-Prop,5.666666666666667,5.7,6
+Hybrid Set B,Steel-El,GPT-5.4,1.0,1.0,6
+Hybrid Set B,Steel-UTS,Traditional-best,3.5,3.5,6
+Hybrid Set B,Steel-UTS,BERT-best,3.3333333333333335,3.3,6
+Hybrid Set B,Steel-UTS,TabPFN Numeric,4.666666666666667,4.7,6
+Hybrid Set B,Steel-UTS,TabPFN Text,2.6666666666666665,2.7,6
+Hybrid Set B,Steel-UTS,LLM-Prop,4.833333333333333,4.8,6
+Hybrid Set B,Steel-UTS,GPT-5.4,2.0,2.0,6
+Hybrid Set B,Ti-El,Traditional-best,1.8333333333333333,1.8,6
+Hybrid Set B,Ti-El,BERT-best,4.0,4.0,6
+Hybrid Set B,Ti-El,TabPFN Numeric,3.0,3.0,6
+Hybrid Set B,Ti-El,TabPFN Text,4.0,4.0,6
+Hybrid Set B,Ti-El,LLM-Prop,5.0,5.0,6
+Hybrid Set B,Ti-El,GPT-5.4,3.1666666666666665,3.2,6
+Hybrid Set B,Ti-UTS,Traditional-best,3.0,3.0,6
+Hybrid Set B,Ti-UTS,BERT-best,2.5,2.5,6
+Hybrid Set B,Ti-UTS,TabPFN Numeric,2.0,2.0,6
+Hybrid Set B,Ti-UTS,TabPFN Text,4.166666666666667,4.2,6
+Hybrid Set B,Ti-UTS,LLM-Prop,5.333333333333333,5.3,6
+Hybrid Set B,Ti-UTS,GPT-5.4,4.0,4.0,6

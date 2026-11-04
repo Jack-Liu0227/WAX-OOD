@@ -1,0 +1,51 @@
+schema_version: 1
+wax:
+  p: 1.0
+  q: 2.0
+  alpha: null
+  beta: null
+  solver: exact
+  reg: null
+  device: auto
+  scaler: standard
+  missing: median
+  fit_scope: train
+  variance_floor_abs: 0.0
+  variance_floor_rel: 1.0e-08
+  attribution_mode: coupling_conditioned
+  max_dense_bytes: 1073741824
+  max_iter: 1000000
+severity:
+  p: 1.0
+  q: 2.0
+  solver: exact
+  reg: null
+  scaler: standard
+  device: cpu
+  fit_scope: joint
+  y_fit_scope: train
+  variance_floor_abs: 0.0
+  variance_floor_rel: 0.0
+  attribution_mode: gradient
+  max_dense_bytes: 1073741824
+  max_iter: 1000000
+
+decomposition:
+  feature_groups: {}
+  sample_groups: {}
+  require_conservation: true
+
+density_confidence:
+  method: kde
+  scaler: standard
+  bandwidth: null
+  lower_quantile: 0.3333333333333333
+  upper_quantile: 0.6666666666666666
+
+training_size_ood:
+  random_state: 20260707
+  random_cv_folds: 5
+  random_cv_fold_index: 2
+  training_fractions: [0.2, 0.4, 0.6, 0.8, 1.0]
+  repeats: 10
+  full_fraction_repeats: 1

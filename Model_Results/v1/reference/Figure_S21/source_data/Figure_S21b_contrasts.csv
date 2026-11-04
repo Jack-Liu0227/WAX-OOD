@@ -1,0 +1,16 @@
+specification_id,specification_label,contrast_id,contrast_label,contrast_short,estimate,ci95_low,ci95_high
+main,Main model,ratio_to_random_split_tgt80,Target 80th contrast (Ry = 11.83),Target 80th,2.6158,1.7871,3.8964
+main,Main model,ratio_to_random_split_cov80,Covariate 80th contrast (Rx = 5.45),Covariate 80th,1.2609,0.7587,2.0102
+main,Main model,ratio_to_random_split_tgt_hi,Target high severity (Ry = 22.9),Target extreme,4.2673,2.5915,6.8568
+drop_Rx15,Excl. Rx > 15,ratio_to_random_split_tgt80,Target 80th contrast (Ry = 11.83),Target 80th,2.3964,1.5516,3.6001
+drop_Rx15,Excl. Rx > 15,ratio_to_random_split_cov80,Covariate 80th contrast (Rx = 5.45),Covariate 80th,1.1526,0.7608,1.813
+drop_Rx15,Excl. Rx > 15,ratio_to_random_split_tgt_hi,Target high severity (Ry = 22.9),Target extreme,3.8236,2.1154,6.2576
+drop_Rx15_Ry25,Excl. outliers,ratio_to_random_split_tgt80,Target 80th contrast (Ry = 11.83),Target 80th,2.0762,1.4894,2.8846
+drop_Rx15_Ry25,Excl. outliers,ratio_to_random_split_cov80,Covariate 80th contrast (Rx = 5.45),Covariate 80th,1.0421,0.7274,1.5203
+drop_Rx15_Ry25,Excl. outliers,ratio_to_random_split_tgt_hi,Target high severity (Ry = 22.9),Target extreme,3.1761,1.9895,4.8108
+anch,Random-CV added,ratio_to_random_split_tgt80,Target 80th contrast (Ry = 11.83),Target 80th,2.4529,2.0062,2.9532
+anch,Random-CV added,ratio_to_random_split_cov80,Covariate 80th contrast (Rx = 5.45),Covariate 80th,1.2228,0.95,1.6008
+anch,Random-CV added,ratio_to_random_split_tgt_hi,Target high severity (Ry = 22.9),Target extreme,3.938,3.0347,4.9494
+ratio,Relative error,ratio_to_random_split_tgt80,Target 80th contrast (Ry = 11.83),Target 80th,2.4714,1.7692,3.4093
+ratio,Relative error,ratio_to_random_split_cov80,Covariate 80th contrast (Rx = 5.45),Covariate 80th,1.112,0.7591,1.5489
+ratio,Relative error,ratio_to_random_split_tgt_hi,Target high severity (Ry = 22.9),Target extreme,3.9752,2.5555,5.8717

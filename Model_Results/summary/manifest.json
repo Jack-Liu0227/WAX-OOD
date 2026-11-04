@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "kind": "imported_model_evaluations",
+  "input_manifest_sha256": "8d675123f703046b8f59499904f4541ae700e93d5332d38d04259ba7972da1e9",
+  "files": [
+    {
+      "path": "pure_ood.csv",
+      "rows": 1440,
+      "sha256": "345174e153440084f75c855b432786daec9a3471ed35ef2227fef5cb24317ee0",
+      "source_tables": [
+        "pure_ood/bert/metrics.csv",
+        "pure_ood/gpt54/metrics.csv",
+        "pure_ood/llmprop/metrics.csv",
+        "pure_ood/tabpfn/metrics.csv",
+        "pure_ood/traditional_ml/metrics.csv"
+      ]
+    },
+    {
+      "path": "hybrid_ood_k5.csv",
+      "rows": 2688,
+      "sha256": "afe9e7ec0c2a86c1a7ef8d3137df8ad810c88fd07854472d7f716017414b0a57",
+      "source_tables": [
+        "hybrid_ood/k5/bert/metrics.csv",
+        "hybrid_ood/k5/gpt54/metrics.csv",
+        "hybrid_ood/k5/llmprop/metrics.csv",
+        "hybrid_ood/k5/tabpfn/metrics.csv",
+        "hybrid_ood/k5/traditional_ml/metrics.csv"
+      ]
+    },
+    {
+      "path": "training_size_ood.csv",
+      "rows": 9676,
+      "sha256": "967c41257898e22121d77b3b7aa455b9582bad43a8e6492bcc8c2802609735c0",
+      "source_tables": [
+        "training_size_ood/bert/metrics.csv",
+        "training_size_ood/gpt54/metrics.csv",
+        "training_size_ood/llmprop/metrics.csv",
+        "training_size_ood/tabpfn/metrics.csv",
+        "training_size_ood/traditional_ml/metrics.csv"
+      ]
+    },
+    {
+      "path": "ti_leakage_matched.csv",
+      "rows": 56,
+      "sha256": "17272ca8da12df39cf174cd42a0b12e6a0157571dbf558330d7447f8fe2b7459",
+      "source_tables": [
+        "ti_leakage_matched/bert/metrics.csv",
+        "ti_leakage_matched/gpt55/metrics.csv",
+        "ti_leakage_matched/llmprop/metrics.csv",
+        "ti_leakage_matched/tabpfn/metrics.csv",
+        "ti_leakage_matched/traditional_ml/metrics.csv"
+      ]
+    }
+  ],
+  "prediction_inputs": "v1/predictions",
+  "scope": "Four model-result categories; this does not replace the source data for all paper panels."
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "stage": "preflight",
+  "generated_at": "2026-07-16T17:12:59.457609+00:00",
+  "output_root": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\BERT_ML\\output\\training_size_ood",
+  "snapshot_id": "db4c0b787affb624e7c3afcc02422ad3684b15d18e23a192bc4cc19095d749e8",
+  "frozen_parameter_file": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\BERT_ML\\output\\calibration\\parameter_freeze\\frozen_model_params_v1.yaml",
+  "locked_frozen_parameter_file": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\BERT_ML\\output\\training_size_ood\\locked_inputs\\frozen_model_params_v1.yaml",
+  "locked_source_config": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\BERT_ML\\output\\training_size_ood\\locked_inputs\\figure4_config.yaml",
+  "runtime_environment_file": "D:\\XJTU\\ImportantFile\\auto-design-alloy\\BERT_ML\\output\\training_size_ood\\locked_inputs\\runtime_environment.json",
+  "runtime_environment_hash": "7d1f8242c716c0b53ad07a16ed1d8efbdf8063eb401de3992eab675898a3fae2",
+  "prediction_schema_version": 1,
+  "model_weights_saved": false,
+  "task_count": 10,
+  "parameter_entry_count": 110,
+  "runs_per_model": 41,
+  "expected_run_count": 4510,
+  "expected_ratio_row_count": 9020,
+  "training_fractions": [
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    1.0
+  ],
+  "repeats": 10,
+  "full_fraction_repeats": 1,
+  "split_seed": 20260707,
+  "random_cv_fold_index": 2
+}

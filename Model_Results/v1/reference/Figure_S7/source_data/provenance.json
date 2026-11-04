@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.1",
+  "manuscript_figure": "Supplementary Figure 7",
+  "figure_file": "manuscript/paper/supplementary_figures/Figure_7.png",
+  "figure_sha256": "c98975f6e2ccda1714c72780e07e907bb06555dd34d680bb7d3bf4453d2469fa",
+  "source_files": [
+    {
+      "path": "output/paper_figures/wx_wy_wax_framework_v6/source_data/task_attribution_matbench_steel_ys_matrix.csv",
+      "bundle_file": "Figure_7a.csv",
+      "sha256": "127a24f8bc94c51483fbe376a32b9ab6fc1b9bfbe24073ecf8207d9762adda43",
+      "rows": 16,
+      "columns": 16
+    },
+    {
+      "path": "output/paper_figures/wx_wy_wax_framework_v6/source_data/task_attribution_matbench_steel_ys_sample_target_beeswarm.csv",
+      "bundle_file": "Figure_7b.csv",
+      "sha256": "1c7fc088adf9ef04272c8ce9d965a7a1220fb8221c9576a55cddcd2f590cb3d5",
+      "rows": 868,
+      "columns": 23
+    },
+    {
+      "path": "output/paper_figures/wx_wy_wax_framework_v6/source_data/task_attribution_matbench_steel_ys_feature_correlations.csv",
+      "bundle_file": "Figure_7c.csv",
+      "sha256": "af132bb48b465f4e204c0b25b2511066f72639bd8659afdb338dfdf3a70fde6f",
+      "rows": 14,
+      "columns": 6
+    },
+    {
+      "path": "output/paper_figures/wx_wy_wax_framework_v6/source_data/task_attribution_matbench_steel_ys_error_model_coefficients.csv",
+      "bundle_file": "Figure_7d.csv",
+      "sha256": "d473391f585645c2db534e2159718137ba77a54cba022832de14cb7fa534dfb5",
+      "rows": 4,
+      "columns": 5
+    },
+    {
+      "path": "output/paper_figures/wx_wy_wax_framework_v6/source_data/task_attribution_matbench_steel_ys_error_model_bootstrap.csv",
+      "bundle_file": "Figure_7e.csv",
+      "sha256": "5dc63441984fcf9b987c35dd824404735492562960e8ae16ee8178ed418aea0a",
+      "rows": 2000,
+      "columns": 16
+    }
+  ],
+  "plotting_scripts": [
+    {
+      "source": "manuscript/draft-v6/scripts/build_shift_and_wax_figures.py",
+      "snapshot": "plot/plot_figure_S7.py",
+      "sha256": "17a11c219c59694f43f847398ae32b266720df75a11cf8ac377cd1eebbebc14c"
+    }
+  ],
+  "note": "Task-resolved published WaX application for matbench_steel_ys. The five canonical CSVs retain the feature-share matrix, sample-level display data, feature-association results, coefficient table and complete environment-cluster bootstrap coefficients used by the task figure.",
+  "support_scripts": [
+    {
+      "source": "manuscript/draft-v6/scripts/build_shift_and_wax_figures.py",
+      "snapshot": "plot/_support/build_shift_and_wax_figures.py",
+      "sha256": "17a11c219c59694f43f847398ae32b266720df75a11cf8ac377cd1eebbebc14c"
+    }
+  ]
+}

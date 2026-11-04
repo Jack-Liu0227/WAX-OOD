@@ -1,0 +1,10 @@
+comparison,n,obs,obs_lo,obs_hi,model,model_lo,model_hi
+Random-CV NRMSE (task-balanced),40,0.62,0.58,0.66,0.57,0.4,0.81
+Top fifth target severity ratio,16,2.82,2.46,3.87,2.62,1.79,3.9
+Top fifth covariate severity ratio,16,1.48,1.24,1.89,1.26,0.76,2.01
+Target extrapolation,8,3.49,2.46,7.05,,,
+SparseY single,8,2.35,1.63,4.88,,,
+SparseY cluster,8,1.64,1.37,3.03,,,
+LOCO,40,1.52,0.88,5.01,,,
+SparseX single,8,1.45,1.0,1.67,,,
+SparseX cluster,8,1.35,0.93,1.67,,,

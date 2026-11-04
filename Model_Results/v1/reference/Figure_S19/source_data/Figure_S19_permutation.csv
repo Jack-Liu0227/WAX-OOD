@@ -1,0 +1,3 @@
+design,response,observed_protocol_pct,null_mean_pct,null_p95_pct,p_value,resamples
+log_env,rx,64.2952,4.9735,10.3186,0.0005,2000
+log_env,ry,70.8435,4.9666,9.917,0.0005,2000

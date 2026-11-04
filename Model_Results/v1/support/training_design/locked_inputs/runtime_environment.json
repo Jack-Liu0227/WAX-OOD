@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "python_version": "3.12.3",
+  "python_executable": "C:\\Users\\HK\\miniconda3\\python.exe",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "git_revision": "fea02894d46e6337f788316c173639730cc850f0",
+  "git_dirty": true,
+  "packages": {
+    "numpy": "2.4.5",
+    "pandas": "2.2.2",
+    "scikit-learn": "1.5.0",
+    "torch": "2.5.1+cu121",
+    "transformers": "4.53.0"
+  },
+  "cuda": {
+    "available": true,
+    "torch_cuda_version": "12.1",
+    "device_name": "NVIDIA GeForce RTX 4090 D"
+  },
+  "environment_hash": "390f3ef6a1d0bae4439723a60c3c69634405ca498088eedf5634da84d64120e7"
+}

@@ -1,153 +1,213 @@
-# alloy-wax
+# WaX / U-WaX
 
-`alloy-wax` 将 Naumann、Kauffmann 与 Montavon 提出的 WaX（Wasserstein distances made explainable）方法封装为面向合金数据分析的 Python 库。它比较两个经验分布，并把 Wasserstein 距离归因到任意指定的数值特征、源/目标样本及样本对。U-WaX 进一步把距离分解到用户定义或自动学习的正交子空间。
+[中文说明](README.zh-CN.md)
 
-库不假设特征一定是合金成分、工艺参数、组织或性能；调用者只需指定数值特征列。
+WaX is a Python toolkit for explainable Wasserstein analysis of dataset shifts.
+It compares two sample sets, computes an optimal transport distance, and
+decomposes that distance into groups, features, samples, and transport pairs.
+The repository also contains regression, density-confidence, training-size OOD,
+data-processing, and publication-reproduction workflows.
 
-## 安装
+## Repository map
+
+| Path | Purpose |
+| --- | --- |
+| `src/wax/` | Reusable WaX and U-WaX transport, attribution, and decomposition APIs |
+| `src/regression.py` | Regression, cluster bootstrap, and block/Shapley decomposition |
+| `src/density_confidence.py` | Density confidence fitted from retrieved reference samples |
+| `src/training_size_ood/` | Deterministic training-size OOD split and aggregation primitives |
+| `scripts/data_processing/` | Dataset loading, split generation, representations, predictions, and summaries |
+| `scripts/analysis/` | Dataset-specific analysis and paper source-table adapters |
+| `scripts/plotting/` | YAML-driven PNG renderers |
+| `scripts/reproduce/` | Release verification and publication reproduction |
+| `configs/` | Active dataset, WaX, paper, and figure configuration |
+| `Model_Results/summary/` | Active compact result summaries |
+| `Model_Results/v1/` | Immutable released inputs and reference tables |
+| Retired asset area | Retired implementations and historical research assets |
+
+The active library does not load retired code. Retired Wz/Z-space material is
+kept in the retired asset area for audit and recovery.
+
+## Install
+
+Run the commands from the repository root.
 
 ```powershell
 python -m pip install -e ".[dev]"
 ```
 
-运行测试：
+Install material-representation dependencies when you need OFM or text-based
+representations:
 
 ```powershell
-python -m pytest -q
+python -m pip install -e ".[dev,materials-representations]"
 ```
 
-## 双数据表分析
+The project supports Python 3.10 and newer. The verified LLM environment in
+this workspace is `C:\Users\HK\miniconda3\envs\llm\python.exe`. It provides
+`matminer`, `pymatgen`, `sentence-transformers`, and `transformers`.
+
+## Start with the library
+
+The public interface receives two data frames. Keep the source and target rows
+separate, then name the numeric feature columns explicitly.
 
 ```python
 import pandas as pd
 
 from wax import OTConfig, PreprocessConfig, WaxPipeline
 
-experimental = pd.DataFrame(
-    {
-        "Ni": [8.0, 10.0, 12.0],
-        "Cr": [17.0, 18.0, 19.0],
-        "solution_temp": [1050.0, 1080.0, 1100.0],
-        "yield_strength": [780.0, 810.0, 835.0],
-    },
-    index=["exp-1", "exp-2", "exp-3"],
+source = pd.DataFrame(
+    {"geometry": [0.0, 1.0, 2.0], "process_rate": [1.0, 1.5, 2.0]},
+    index=["source-0", "source-1", "source-2"],
 )
-
-generated = pd.DataFrame(
-    {
-        "Ni": [11.0, 13.0, 15.0],
-        "Cr": [16.0, 17.0, 18.0],
-        "solution_temp": [1090.0, 1120.0, 1140.0],
-        "yield_strength": [825.0, 850.0, 880.0],
-    },
-    index=["gen-1", "gen-2", "gen-3"],
+target = pd.DataFrame(
+    {"geometry": [1.0, 2.0, 3.0], "process_rate": [1.5, 2.0, 2.5]},
+    index=["target-0", "target-1", "target-2"],
 )
-
-features = ["Ni", "Cr", "solution_temp", "yield_strength"]
 
 pipeline = WaxPipeline(
-    preprocess=PreprocessConfig(scaler="standard", missing="raise"),
-    ot=OTConfig(solver="exact", p=2, q=2),
+    preprocess=PreprocessConfig(scaler="standard", missing="raise", fit_scope="joint"),
+    ot=OTConfig(solver="exact", p=1.0, q=2.0),
 )
-
-result = pipeline.analyze(experimental, generated, feature_cols=features)
-
+result = pipeline.analyze(source, target, feature_cols=["geometry", "process_rate"])
 print(result.distance)
-print(result.to_frame("features"))
-print(result.to_frame("source"))
-
-figure, axes = result.plot_feature_relevance()
-figure.savefig("feature_relevance.png", dpi=200)
 ```
 
-默认 scaler 在源数据和目标数据的合并样本上拟合，避免分别缩放破坏两组数据的相对位置。`direction` 表同时提供原始量纲和缩放空间中的均值差；它是方向诊断，不会被混入论文定义的非负 WaX relevance。
-
-## 单表分组分析
+Create all decomposition levels from the result:
 
 ```python
-alloys = pd.concat(
-    [
-        experimental.assign(dataset="experimental"),
-        generated.assign(dataset="generated"),
-    ]
+tables = result.decompose(
+    feature_groups={"geometry": ["geometry"], "process": ["process_rate"]}
 )
-
-result = pipeline.analyze_groups(
-    alloys,
-    group_col="dataset",
-    source_group="experimental",
-    target_group="generated",
-    feature_cols=features,
-)
+print(tables.set_level)
+print(tables.group_level)
+print(tables.feature_level)
+print(tables.sample_level)
+print(tables.checks)
 ```
 
-`source_weights`、`target_weights` 或 `weight_col` 可用于实验置信度、样本频率或代表性不同的场景。权重必须有限、非负，并会被归一化为总质量 1。
+Use `pipeline.analyze_group_pairs(...)` for named source and target subset
+pairs. Use `merge_group_results(...)` to create a merged group/set table.
+See [`docs/library_usage.md`](docs/library_usage.md) for the full API guide.
 
-## Sinkhorn 与外部 coupling
+## Core modules
 
-精确 OT 是默认设置。Sinkhorn 的正则强度会影响结论，因此必须显式指定：
+`src/wax/` provides `WaxPipeline`, `WaxResult`, `DecompositionTables`,
+`UWaXResult`, and configuration objects for preprocessing, transport,
+attribution, and subspace learning.
 
-```python
-sinkhorn_pipeline = WaxPipeline(
-    ot=OTConfig(solver="sinkhorn", p=2, q=2, reg=0.1),
-)
+The top-level modules provide independent calculations:
+
+- `regression.py` exposes `design`, `fit`, `standardize`, `cluster_bootstrap`, and `shapley`;
+- `density_confidence.py` exposes `DensityConfidenceEstimator`, which fits only on retrieved samples;
+- `training_size_ood/` preserves deterministic training-fraction schedules, sample identities, artifacts, and degradation ratios migrated from BERT_ML.
+
+## Active datasets
+
+`configs/datasets.yaml` contains Ti, Al, Al2, HEA, and Steel tasks, plus the
+three active Matbench inputs:
+
+- `datasets/matbench_convert/matbench_steels.csv`;
+- `datasets/matbench_convert/matbench_log_gvrh.csv`;
+- `datasets/matbench_convert/matbench_log_kvrh.csv`.
+
+The Matbench catalog intentionally contains only the files used by the current
+workflow. Do not add an input or target unless it belongs to the analysis.
+
+## Run workflows
+
+Inspect commands before starting a long job:
+
+```powershell
+python -B -m scripts.data_processing.prepare --help
+python -B -m scripts.data_processing.prepare splits --help
+python -B -m scripts.analysis.run --help
+python -B -m scripts.reproduce.paper --help
 ```
 
-也可以给 `analyze(..., coupling=gamma)` 传入外部 coupling。若未指定样本权重，库会从 coupling 的行列边际推导权重；若已指定，则严格验证边际一致性。
+Generate deterministic split bundles:
 
-## U-WaX
-
-U-WaX 仅适用于 `p=q=2`。
-
-按互不重叠的特征组解释：
-
-```python
-grouped = result.uwax(
-    {
-        "composition": ["Ni", "Cr"],
-        "process": ["solution_temp"],
-        "property": ["yield_strength"],
-    }
-)
-print(grouped.subspace_relevance)
+```powershell
+python -B -m scripts.data_processing.prepare splits `
+  --dataset MatbenchLogGvrh `
+  --target "log10(G_VRH)" `
+  --strategy random_cv_baseline
 ```
 
-自动发现混合特征方向：
+Use a separate `--output-root` for new artifacts. Active workflows must not
+overwrite datasets, models, `Model_Results/v1/`, or manuscript inputs.
 
-```python
-learned = result.learn_subspaces(
-    n_subspaces=2,
-    subspace_dim=1,
-    r=3,
-)
+Run an explicit WaX analysis with a YAML specification:
 
-print(learned.subspace_relevance)
-print(learned.components["S1"])
-figure, axes = learned.plot_projection("S1")
+```yaml
+task_id: toy-shift
+dataset: toy-dataset
+target: response
+train: train.csv
+test: test.csv
+features:
+  geometry: composition
+  process_rate: process
 ```
 
-当 `r=2` 且只学习一个子空间时，库使用论文补充材料中的闭式特征分解；其他情况使用 Adam 更新和 QR 正交投影，并返回重启目标值与收敛历史。
+```powershell
+python -B -m scripts.analysis.run `
+  --spec path/to/spec.yaml `
+  --settings configs/wax.yaml `
+  --output Model_Results/analysis/toy-shift
+```
 
-## 缺失值与缩放
+## Reproduce publication figures
 
-- `scaler`: `none`、`standard`、`robust`、`minmax`、`custom`。
-- `missing`: `raise`、`drop`、`median`、`custom`。
-- 默认对缺失值报错，避免静默修改科学数据。
-- 类别特征必须由调用者预先数值化。
-- 常量列会保留并发出警告，其缩放后贡献为零。
+Verify the immutable release input before reading it:
 
-## 内存与数值行为
+```powershell
+python -B -m scripts.reproduce.data --root Model_Results --verify
+```
 
-coupling、cost 和样本对 relevance 默认以完整 `float64` 稠密矩阵保存。流水线会在计算 OT 前估算峰值内存，默认预算为 1 GiB；超限时直接报错，不会静默采样、截断或切换算法。Exact OT 始终在 CPU 求解，Sinkhorn、WaX 反向传播和 U-WaX 可使用 CUDA。
+Render all registered figures or select a subset:
 
-## 方法来源
+```powershell
+python -B -m scripts.reproduce.paper --config configs/paper.yaml
+python -B -m scripts.reproduce.paper --figures Figure_2 Figure_3
+```
 
-本项目是依据论文公式独立实现的 clean-room 软件，不复制论文中未提供独立软件许可证的参考代码。
+Publication renderers write 600 dpi PNG files. They do not write PDF, SVG,
+TIFF, or EPS figure exports.
 
-- Philip Naumann, Jacob Kauffmann, Grégoire Montavon. “Wasserstein Distances Made Explainable: Insights Into Dataset Shifts and Transport Phenomena.” IEEE TPAMI, 2026. DOI: [10.1109/TPAMI.2026.3656947](https://doi.org/10.1109/TPAMI.2026.3656947)
-- arXiv: [2505.06123](https://arxiv.org/abs/2505.06123)
+## Results and retired assets
 
-## 许可证
+```text
+Model_Results/
+├─ summary/       # compact CSV summaries
+├─ v1/            # immutable release inputs
+└─ releases/      # local ZIP inputs, ignored by Git
+```
 
-MIT License。参见 `LICENSE`。
+Historical preparation, validation, and coordinate outputs are kept in the
+retired model-results area. Retired Wz/Z-space code, models, caches, and tests
+are kept in the retired Wz/Z-space area, which includes a checksum manifest.
 
+## Verify the checkout
+
+```powershell
+python -m pytest -q
+python -m ruff check src scripts tests
+```
+
+The LLM environment currently reports 204 passed tests. Tests that require
+unavailable historical validation fixtures remain skipped. The matminer
+representation tests pass in the LLM environment.
+
+## More documentation
+
+- [Library usage](docs/library_usage.md)
+- [Workflow commands](docs/workflows.md)
+- [Repository layout](docs/repository_layout.md)
+- [Scripts reference](scripts/README.md)
+- [Configuration reference](configs/README.md)
+
+## License
+
+This project is distributed under the MIT License. See `LICENSE`.

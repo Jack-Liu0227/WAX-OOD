@@ -1,0 +1,13 @@
+{
+  "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "numpy": "2.1.2",
+    "pandas": "2.3.2",
+    "scipy": "1.16.1",
+    "matplotlib": "3.10.6",
+    "scikit-learn": "1.7.2",
+    "POT": "0.9.7.post1",
+    "PyYAML": "6.0.3"
+  }
+}

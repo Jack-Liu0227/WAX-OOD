@@ -1,0 +1,80 @@
+figure_id: Figure_S2
+canvas:
+  width_mm: 210
+  height_mm: 155
+  dpi: 600
+  facecolor: white
+font:
+  family:
+  - Times New Roman
+  mathtext_family: stix
+  base_size: 14
+  axis_label_size: 16
+  colorbar_label_size: 16
+  tick_size: 14
+  title_size: 14
+  legend_size: 14
+  legend_title_size: 14
+  annotation_size: 14
+  panel_label_size: 18
+  panel_label_weight: bold
+layout:
+  rows: 2
+  columns: 2
+  left: 0.12
+  right: 0.98
+  bottom: 0.13
+  top: 0.92
+  wspace: 0.28
+  hspace: 0.46
+data:
+  profile_composition: source_data/Figure_S2a_composition.csv
+  occupancy_composition: source_data/Figure_S2b.csv
+  profile_mixed: source_data/Figure_S2c_mixed_native_ofm.csv
+  occupancy_mixed: source_data/Figure_S2d.csv
+panels:
+  a:
+    label:
+      text: a
+      x: -0.14
+      y: 1.04
+      fontsize: 18
+      fontweight: bold
+    title: Composition profile (10 tasks)
+  b:
+    label:
+      text: b
+      x: -0.14
+      y: 1.04
+      fontsize: 18
+      fontweight: bold
+    title: Composition occupancy
+  c:
+    label:
+      text: c
+      x: -0.14
+      y: 1.04
+      fontsize: 18
+      fontweight: bold
+    title: Mixed native/OFM profile (10 tasks)
+  d:
+    label:
+      text: d
+      x: -0.14
+      y: 1.04
+      fontsize: 18
+      fontweight: bold
+    title: Mixed native/OFM occupancy
+plot:
+  occupancy:
+    point_step: 0.05
+texts:
+  profile_xlabel: Covariate severity, $R_x$
+  profile_ylabel: Target severity, $R_y$
+  occupancy_xlabel: Quantile, $q$
+  occupancy_ylabel: Joint-high count
+annotations:
+  threshold:
+    text: 80th percentile
+    color: '#55595C'
+    fontsize: 14

@@ -1,0 +1,47 @@
+figure: Figure_S20
+derived_by: D:/XJTU/已完成论文数据汇总/NatureComm/temp/S7_source_data_with_PanelD.csv
+upstream: temp/S7_source_data_with_PanelD.csv
+files:
+  Figure_S20a_coefficients_and_contrasts.csv:
+    description: Standardized coefficients and predicted contrast ratios comparing
+      Fig. 2c and protocol FE
+    sha256: 855deccc7d174da2f645afaa85771ec0bf733ed6bf309db59ce6ec9b8b737a42
+    bytes: 682
+  Figure_S20b_variance_decomposition.csv:
+    description: Variance explained (R2) comparison between Fig. 2d and protocol models
+    sha256: b3ba159febfe945a30a344d6b2eacb785bf9fab778b48ad45063890c1f07519c
+    bytes: 539
+  Figure_S20c_leave_one_out.csv:
+    description: Leave-one-protocol-out sensitivity analysis on beta_y and beta_x
+    sha256: 1b62dd05462a5f77131007f22ee312cb81fcbc8eda5ec4d5fea7c43a6866e7ee
+    bytes: 1525
+  Figure_S20d_within_protocol_correlations.csv:
+    description: Spearman rank correlations within individual protocols and pooled
+      residuals
+    sha256: 9ecdfba6498f82f7b7b28b66d7f8d0f5e4a304fddfde4305683668c8882964fd
+    bytes: 1250
+  Figure_S20_complete_panelA.csv:
+    sha256: 2b3a7086d3e89085b53f7a7283889da7c512c89c34e295a25dabbb698069405b
+    bytes: 643
+  Figure_S20_complete_panelB.csv:
+    sha256: 7a73344a9d390ff68514e1d3933ead8fe95c557050bd22aa1d0c1d0b9d15faf6
+    bytes: 817
+  Figure_S20_complete_panelC.csv:
+    sha256: 34f10601431e69544698724b42955b6375fc449e7e8b20de82e8ef9cb49dac04
+    bytes: 469
+  Figure_S20_contrasts.csv:
+    sha256: efbca971a75a843e72e282c5708bbdfc2b42f3353ccb804886aedcd3f887a283
+    bytes: 1889
+  Figure_S20_observed_validation.csv:
+    sha256: 87029bd62a11df14450ed307b1f18080b34a073c691bcca1a23f9a4b848d7516
+    bytes: 672
+  Figure_S20_specifications.csv:
+    sha256: c66418944763c43812baf5204bfc00ac35c2215e6fb8c223b1998150ccb031c5
+    bytes: 899
+  Figure_S20a_curves.csv:
+    sha256: d20b27c8904ba9dd92528b927c325621405186c4bb6ccee8cc76c0d7295e4506
+    bytes: 31509
+  Supplementary_Table_S7_with_PanelD.docx:
+    sha256: 65870ff5e1b38a579d101c04cd28b420b2bd798c647af24e3e72d4a7637f6063
+    bytes: 43911
+schema_version: 2

@@ -1,0 +1,144 @@
+{
+  "schema_version": "1.0",
+  "figure_file": "manuscript/paper/Figure_5.png",
+  "figure_sha256": "9e7e9560f2fc0545f5ab6f1296c195188e27959acb7669dd16f419b909be6fc2",
+  "bundle_figure_file": "Figure_5.png",
+  "bundle_figure_sha256": "9e7e9560f2fc0545f5ab6f1296c195188e27959acb7669dd16f419b909be6fc2",
+  "manuscript_figure": "Figure 5",
+  "panel_order": [
+    "a",
+    "b",
+    "c",
+    "d"
+  ],
+  "workbook": "Figure_5_source_data.xlsx",
+  "workbook_sha256": "9d832aeccf633d61fba12a336ec133ff19adc3b434ce9b032aea5613c85b4fb3",
+  "worksheet_names": [
+    "a",
+    "b",
+    "c",
+    "d"
+  ],
+  "source_files": [
+    {
+      "path": "output/paper_figures/wx_wy_wax_framework_v6/figure4_wax_attribution_corrected.png",
+      "sha256": "9e7e9560f2fc0545f5ab6f1296c195188e27959acb7669dd16f419b909be6fc2"
+    },
+    {
+      "path": "output/paper_figures/wx_wy_wax_framework_v6/source_data/ti_uts_attribution_matrix.csv",
+      "sha256": "2bd39f528cdb298e606bbb9b29fe2f0bf778f93a1b3a4659c9b6d21389a39074"
+    },
+    {
+      "path": "output/paper_figures/wx_wy_wax_framework_v6/source_data/ti_uts_sample_target_beeswarm.csv",
+      "sha256": "8de4ea78c41a4e82943d69987bdf3ef0b8b555cd230aa40c8c4437b746cdcbcf"
+    },
+    {
+      "path": "output/paper_figures/wx_wy_wax_framework_v6/source_data/ti_uts_error_model_coefficients_raw.csv",
+      "sha256": "95c6162be6dc1b17db6cfa352cdce51b45c009b130ce493b605ea5961287fe24"
+    }
+  ],
+  "panels": {
+    "a": {
+      "input_table": "generated panel table; see source_files and note",
+      "input_sha256": "50f0da2c962222c51c987ed3850676e064b77d3a071ae75ad670fd942b5d20fd",
+      "output_csv": "Figure_5a.csv",
+      "output_sha256": "50f0da2c962222c51c987ed3850676e064b77d3a071ae75ad670fd942b5d20fd",
+      "rows": 15,
+      "columns": 4,
+      "header": [
+        "feature_name",
+        "contribution_fraction",
+        "contribution_pct",
+        "display_rank"
+      ]
+    },
+    "b": {
+      "input_table": "output/paper_figures/wx_wy_wax_framework_v6/source_data/ti_uts_sample_target_beeswarm.csv",
+      "input_sha256": "8de4ea78c41a4e82943d69987bdf3ef0b8b555cd230aa40c8c4437b746cdcbcf",
+      "output_csv": "Figure_5b.csv",
+      "output_sha256": "8de4ea78c41a4e82943d69987bdf3ef0b8b555cd230aa40c8c4437b746cdcbcf",
+      "rows": 705,
+      "columns": 23,
+      "header": [
+        "task_id",
+        "split_id",
+        "sample_id",
+        "feature_name",
+        "role",
+        "feature_order",
+        "target",
+        "y_true",
+        "raw_value",
+        "scaled_value",
+        "matched_scaled_value",
+        "signed_deviation",
+        "feature_wax_relevance",
+        "wax_distance",
+        "absolute_contribution_pct",
+        "signed_contribution_pct",
+        "display_rank",
+        "display_feature_share_pct",
+        "contribution_clip_limit_pct",
+        "clipped",
+        "plot_contribution_pct",
+        "jitter_offset",
+        "plot_y"
+      ]
+    },
+    "c": {
+      "input_table": "generated panel table; see source_files and note",
+      "input_sha256": "337d136fec11b79b88a5b4e66c66adbc2164a04af872eb2081963dfa72cdd8b3",
+      "output_csv": "Figure_5c.csv",
+      "output_sha256": "337d136fec11b79b88a5b4e66c66adbc2164a04af872eb2081963dfa72cdd8b3",
+      "rows": 15,
+      "columns": 16,
+      "header": [
+        "feature_name",
+        "random_cv__fold_0_pct",
+        "random_cv__fold_1_pct",
+        "random_cv__fold_2_pct",
+        "random_cv__fold_3_pct",
+        "random_cv__fold_4_pct",
+        "target_extrapolation__single_pct",
+        "loco__fold_0_pct",
+        "loco__fold_1_pct",
+        "loco__fold_2_pct",
+        "loco__fold_3_pct",
+        "loco__fold_4_pct",
+        "sparse_x_single__single_pct",
+        "sparse_x_cluster__single_pct",
+        "sparse_y_single__single_pct",
+        "sparse_y_cluster__single_pct"
+      ]
+    },
+    "d": {
+      "input_table": "output/paper_figures/wx_wy_wax_framework_v6/source_data/ti_uts_error_model_coefficients_raw.csv",
+      "input_sha256": "95c6162be6dc1b17db6cfa352cdce51b45c009b130ce493b605ea5961287fe24",
+      "output_csv": "Figure_5d.csv",
+      "output_sha256": "95c6162be6dc1b17db6cfa352cdce51b45c009b130ce493b605ea5961287fe24",
+      "rows": 4,
+      "columns": 5,
+      "header": [
+        "predictor",
+        "estimate",
+        "ci_low",
+        "ci_high",
+        "bootstrap_p"
+      ]
+    }
+  },
+  "note": "Ti-UTS feature shares, sample contributions, environment matrix, and effects. Renumbered from Figure 4 to Figure 5; source_files, exporter_stdout, and plotting_scripts preserve historical source names.",
+  "exporter_stdout": "figure: Figure_4.png sha256=9e7e9560f2fc0545f5ab6f1296c195188e27959acb7669dd16f419b909be6fc2\npanel a: Figure_4a.csv rows=15 columns=4 sha256=50f0da2c962222c51c987ed3850676e064b77d3a071ae75ad670fd942b5d20fd\npanel b: Figure_4b.csv rows=705 columns=23 sha256=8de4ea78c41a4e82943d69987bdf3ef0b8b555cd230aa40c8c4437b746cdcbcf\npanel c: Figure_4c.csv rows=15 columns=16 sha256=337d136fec11b79b88a5b4e66c66adbc2164a04af872eb2081963dfa72cdd8b3\npanel d: Figure_4d.csv rows=4 columns=5 sha256=95c6162be6dc1b17db6cfa352cdce51b45c009b130ce493b605ea5961287fe24\nworkbook: Figure_4_source_data.xlsx",
+  "plotting_scripts": [
+    {
+      "source": "manuscript/paper/plot/plot_figure_4.py",
+      "snapshot": "plot/plot_figure_4.py",
+      "sha256": "6e3c2248bf8246b2a6d531274c721f9593980694d47003971048b5057458da86"
+    },
+    {
+      "source": "manuscript/draft-v6/scripts/build_shift_and_wax_figures.py",
+      "snapshot": "plot/_support/build_shift_and_wax_figures.py",
+      "sha256": "17a11c219c59694f43f847398ae32b266720df75a11cf8ac377cd1eebbebc14c"
+    }
+  ]
+}

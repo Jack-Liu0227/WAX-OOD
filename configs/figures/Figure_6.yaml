@@ -1,0 +1,115 @@
+data:
+  figure_6a: source_data/Figure_6a.csv
+  figure_6b: source_data/Figure_6b.csv
+  figure_6c: source_data/Figure_6c.csv
+  provenance: source_data/provenance.json
+figure_id: Figure_6
+
+canvas:
+  width_mm: 183
+  height_mm: 152
+  dpi: 600
+  facecolor: white
+
+font:
+  family:
+    - Times New Roman
+  mathtext_family: stix
+  base_size: 10
+  axis_label_size: 11.5
+  colorbar_label_size: 10.5
+  tick_size: 9.5
+  title_size: 11.5
+  legend_size: 8.5
+  legend_title_size: 8.5
+  annotation_size: 9.2
+  panel_label_size: 15
+  panel_label_weight: bold
+
+layout:
+  rows: 2
+  columns: 2
+  left: 0.09
+  right: 0.96
+  bottom: 0.085
+  top: 0.94
+  wspace: 0.62
+  hspace: 0.44
+  width_ratios:
+    - 0.78
+    - 1.22
+  height_ratios:
+    - 1.0
+    - 1.0
+
+style:
+  method_colors:
+    "Traditional-best": "#437F97"
+    "BERT-best": "#C25946"
+    "LLM-Prop": "#2A9D8F"
+    "TabPFN Numeric": "#E76F51"
+    "TabPFN Text": "#2B8CBE"
+    "GPT-5.4": "#1E3D59"
+  method_markers:
+    "Traditional-best": "o"
+    "BERT-best": "s"
+    "LLM-Prop": "^"
+    "TabPFN Numeric": "D"
+    "TabPFN Text": "v"
+    "GPT-5.4": "P"
+  panel_facecolor: "#F8F9FA"
+  tier_curve:
+    linewidth: 1.6
+    markersize: 4.2
+    ci_alpha: 0.07
+    ref_line_color: "#888888"
+    grid_color: "#E5E7EB"
+    ylim: [0.45, 1.82]
+    legend_loc: "upper left"
+    legend_bbox: [0.03, 0.98]
+    legend_ncol: 1
+  heatmap:
+    colors_b:
+      - "#C25946"
+      - "#E4AB76"
+      - "#F5F2EB"
+      - "#8BB8CB"
+      - "#437F97"
+      - "#1E3D59"
+    colors_c:
+      - "#E4AB76"
+      - "#F5F2EB"
+      - "#8BB8CB"
+      - "#437F97"
+      - "#1E3D59"
+    cell_border_color: "white"
+    cell_border_width: 1.0
+    colorbar_fraction: 0.038
+    colorbar_pad: 0.016
+
+panels:
+  a:
+    grid_position: [0, 0]
+    label:
+      text: a
+      x: -0.26
+      y: 1.10
+      fontsize: 16
+  b:
+    grid_position: [0, 1]
+    label:
+      text: b
+      x: -0.32
+      y: 1.08
+      fontsize: 16
+  c:
+    grid_position: [1, 0]
+    grid_span: [1, 2]
+    label:
+      text: c
+      x: -0.10
+      y: 1.08
+      fontsize: 16
+
+texts: {}
+annotations: {}

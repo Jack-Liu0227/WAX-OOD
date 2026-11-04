@@ -1,0 +1,10 @@
+task_id,iqr,source
+Al__aluminum__UTS_MPa,170.8,Figure_6 nmae_provenance.json
+HEA__hea__El,30.8,Figure_6 nmae_provenance.json
+HEA__hea__UTS_MPa,401.5,Figure_6 nmae_provenance.json
+MatbenchSteels__matbench_steels_ood__yield_strength,356.6,Figure_6 nmae_provenance.json
+Steel__steel__El,18.91,Figure_6 nmae_provenance.json
+Steel__steel__UTS_MPa,414.0,Figure_6 nmae_provenance.json
+Ti__titanium__El,13.2,Figure_6 nmae_provenance.json
+Ti__titanium__UTS_MPa,507.3,Figure_6 nmae_provenance.json
+

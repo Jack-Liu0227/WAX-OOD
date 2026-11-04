@@ -1,0 +1,250 @@
+data:
+  figure_7a: source_data/Figure_7a.csv
+  figure_7b: source_data/Figure_7b.csv
+  figure_7c: source_data/Figure_7c.csv
+  figure_7d: source_data/Figure_7d.csv
+  nmae_provenance: source_data/nmae_provenance.json
+  provenance: source_data/provenance.json
+
+figure_id: Figure_7
+
+canvas:
+  width_mm: 183
+  height_mm: 138
+  dpi: 600
+  facecolor: white
+
+font:
+  family:
+    - Times New Roman
+  mathtext_family: stix
+  base_size: 10
+  axis_label_size: 11.5
+  colorbar_label_size: 10.5
+  tick_size: 9.5
+  title_size: 11.5
+  legend_size: 9.5
+  legend_title_size: 9.5
+  annotation_size: 9.5
+  panel_label_size: 15
+  panel_label_weight: bold
+
+layout:
+  rows: 2
+  columns: 2
+  left: 0.125
+  right: 0.96
+  bottom: 0.14
+  top: 0.93
+  wspace: 0.26
+  hspace: 0.40
+  width_ratios:
+    - 1.0
+    - 1.0
+  height_ratios:
+    - 1.0
+    - 1.0
+
+method_colors:
+  "Traditional-best": "#2E5B88"
+  "BERT-best": "#D95F02"
+  "LLM-Prop": "#1B9E77"
+  "TabPFN Numeric": "#7570B3"
+  "TabPFN Text": "#2B8CBE"
+  "GPT-5.4": "#262626"
+
+curve_style:
+  linewidth: 1.4
+  markersize: 3.8
+  errorbar_alpha: 0.35
+  errorbar_linewidth: 0.55
+  capsize: 1.2
+  capthick: 0.55
+
+panels:
+  a:
+    grid_position: [0, 0]
+    label:
+      text: "a"
+      x: -0.24
+      y: 1.05
+      fontsize: 15
+      fontweight: bold
+      ha: left
+      va: bottom
+    title:
+      text: "Farthest LOCO cluster"
+      fontsize: 11.5
+      pad: 5
+    axes:
+      xlabel: ""
+      ylabel: "OOD MAE / CV MAE"
+      xlabel_fontsize: 11.5
+      ylabel_fontsize: 11.5
+      xtick_fontsize: 9.5
+      ytick_fontsize: 9.5
+      xtick_pad: 2
+      ytick_pad: 2
+      tick_direction: out
+      tick_length: 2.5
+      tick_width: 0.6
+      spine_width: 0.6
+      xlim: [0.15, 1.05]
+      ylim: [0.8, 9.0]
+      inset:
+        enabled: true
+        bounds: [0.12, 0.48, 0.46, 0.42]
+        ylim: [0.8, 4.8]
+        yticks: [1, 3, 4.5]
+        xticks: [0.2, 1.0]
+        xtick_labels: ["20%", "100%"]
+        tick_fontsize: 8.5
+        linewidth: 1.1
+        markersize: 2.2
+        facecolor: "#FAFAFA"
+        spine_color: "#888888"
+        spine_width: 0.5
+      xticks: [0.2, 0.4, 0.6, 0.8, 1.0]
+      xtick_labels: ["20%", "40%", "60%", "80%", "100%"]
+
+  b:
+    grid_position: [0, 1]
+    label:
+      text: "b"
+      x: -0.15
+      y: 1.05
+      fontsize: 15
+      fontweight: bold
+      ha: left
+      va: bottom
+    title:
+      text: "Top-20 property extreme"
+      fontsize: 11.5
+      pad: 5
+    axes:
+      xlabel: ""
+      ylabel: ""
+      xlabel_fontsize: 11.5
+      ylabel_fontsize: 11.5
+      xtick_fontsize: 9.5
+      ytick_fontsize: 9.5
+      xtick_pad: 2
+      ytick_pad: 2
+      tick_direction: out
+      tick_length: 2.5
+      tick_width: 0.6
+      spine_width: 0.6
+      xlim: [0.15, 1.05]
+      ylim: [0.8, 9.0]
+      xticks: [0.2, 0.4, 0.6, 0.8, 1.0]
+      xtick_labels: ["20%", "40%", "60%", "80%", "100%"]
+
+  c:
+    grid_position: [1, 0]
+    label:
+      text: "c"
+      x: -0.24
+      y: 1.05
+      fontsize: 15
+      fontweight: bold
+      ha: left
+      va: bottom
+    title:
+      text: "Farthest LOCO cluster"
+      fontsize: 11.5
+      pad: 5
+    axes:
+      xlabel: ""
+      ylabel: "OOD MAE / target IQR"
+      xlabel_fontsize: 11.5
+      ylabel_fontsize: 11.5
+      xtick_fontsize: 9.5
+      ytick_fontsize: 9.5
+      xtick_pad: 2
+      ytick_pad: 2
+      tick_direction: out
+      tick_length: 2.5
+      tick_width: 0.6
+      spine_width: 0.6
+      xlim: [0.15, 1.05]
+      ylim: [0.2, 2.1]
+      inset:
+        enabled: true
+        bounds: [0.12, 0.48, 0.46, 0.42]
+        ylim: [0.25, 1.1]
+        yticks: [0.3, 0.7, 1.0]
+        xticks: [0.2, 1.0]
+        xtick_labels: ["20%", "100%"]
+        tick_fontsize: 8.5
+        linewidth: 1.1
+        markersize: 2.2
+        facecolor: "#FAFAFA"
+        spine_color: "#888888"
+        spine_width: 0.5
+      xticks: [0.2, 0.4, 0.6, 0.8, 1.0]
+      xtick_labels: ["20%", "40%", "60%", "80%", "100%"]
+
+  d:
+    grid_position: [1, 1]
+    label:
+      text: "d"
+      x: -0.15
+      y: 1.05
+      fontsize: 15
+      fontweight: bold
+      ha: left
+      va: bottom
+    title:
+      text: "Top-20 property extreme"
+      fontsize: 11.5
+      pad: 5
+    axes:
+      xlabel: ""
+      ylabel: ""
+      xlabel_fontsize: 11.5
+      ylabel_fontsize: 11.5
+      xtick_fontsize: 9.5
+      ytick_fontsize: 9.5
+      xtick_pad: 2
+      ytick_pad: 2
+      tick_direction: out
+      tick_length: 2.5
+      tick_width: 0.6
+      spine_width: 0.6
+      xlim: [0.15, 1.05]
+      ylim: [0.2, 2.1]
+      xticks: [0.2, 0.4, 0.6, 0.8, 1.0]
+      xtick_labels: ["20%", "40%", "60%", "80%", "100%"]
+
+texts: {}
+annotations: {}
+
+legend:
+  enabled: true
+  location: lower center
+  bbox_to_anchor: [0.5, 0.02]
+  ncol: 3
+  frameon: false
+  fancybox: false
+  framealpha: 1.0
+  edgecolor: "none"
+  fontsize: 9.5
+  handlelength: 1.5
+  columnspacing: 1.2
+  handletextpad: 0.5
+  borderpad: 0.2
+  labelspacing: 0.25
+  entries:
+    - "Traditional"
+    - "BERT"
+    - "LLM-Prop"
+    - "TabPFN numeric"
+    - "TabPFN text"
+    - "GPT-5.4"
+
+save:
+  format: [png]
+  dpi: 600
+  transparent: false
+  bbox_inches: null
+  pad_inches: 0.02

@@ -1,0 +1,247 @@
+figure_id: Figure_S18
+
+canvas: {width_mm: 279.4, height_mm: 472.4, dpi: 600, facecolor: white}
+
+font:
+  family: [Times New Roman]
+  mathtext_family: stix
+  base_size: 14.5
+  axis_label_size: 16.5
+  tick_size: 14.5
+  tick_size_wide: 13.5
+  title_size: 17.5
+  legend_size: 14.5
+  # Used only if a figure-level footnote / per-panel caveat is re-enabled.
+  note_size: 13.0
+  small_size: 12.0
+
+# --------------------------------------------------------------------------- #
+# Five-row GridSpec. Row heights follow the original art direction: the two
+# per-model bars are one unit each, the summary row slightly taller, the noise
+# row taller still and the anchor row tallest.
+# --------------------------------------------------------------------------- #
+layout:
+  height_ratios: [1.0, 1.0, 1.05, 1.15, 1.45]
+  left: 0.085
+  right: 0.985
+  bottom: 0.032
+  top: 0.985
+  hspace: 0.40
+  wspace: 0.55
+  legend: {enabled: false}
+
+# One row per (model, property, cohort) with n = 51 alloys per cohort.
+# metrics_file is the upstream per-model JSON this row was read from; it is kept
+# as provenance and is not needed to redraw the figure.
+data:
+  metrics: source_data/Figure_S18_model_metrics.csv
+  mae_column: mae
+  n_column: n_samples
+
+cohorts:
+  new: {column: new_test, label: 'post-Dec-2025 cohort ("new_test")'}
+  old: {column: old_test, label: 'pre-Dec-2025 cohort ("old_test")'}
+
+llm:
+  label: GPT-5.5
+  bar_label: GPT-5.5
+  columns:
+    new_mean: gpt_new_mean_mae
+    old_mean: gpt_old_mean_mae
+    new_sd: gpt_new_std
+    old_sd: gpt_old_std
+
+# Drawing order of the eleven conventional (non-LLM) baselines. `label` is the
+# tick label, `short` the label used in the anchor rows of panels i-j, and the
+# optional `accent` / `marker` keys highlight the two anchor models that the
+# main text discusses.
+models:
+  - {id: catboost, label: CatBoost, short: CatBoost}
+  - {id: lightgbm, label: LightGBM, short: LightGBM, accent: purple, marker: D}
+  - {id: llmprop-t5, label: "LLM-Prop\n(T5)", short: LLM-Prop (T5)}
+  - {id: matscibert, label: MatSciBERT, short: MatSciBERT}
+  - {id: mlp, label: MLP, short: MLP}
+  - {id: scibert, label: SciBERT, short: SciBERT}
+  - {id: sklearn_rf, label: "RF\n(sklearn)", short: Random forest}
+  - {id: steelbert, label: SteelBERT, short: SteelBERT}
+  - {id: TabPFN-2.5-Plus-Numeric, label: "TabPFN\n(numeric)", short: TabPFN (numeric), accent: teal, marker: s}
+  - {id: TabPFN-2.5-Plus-Text, label: "TabPFN\n(text)", short: TabPFN (text)}
+  - {id: xgboost, label: XGBoost, short: XGBoost}
+
+# `fixed_best` is the one baseline panel e measures the gap against, held fixed
+# across both cohorts: the reference baseline each property's error is quoted
+# against in the main text (MatSciBERT for UTS, TabPFN numeric for El). It is
+# deliberately *not* the best model of either cohort -- that post-hoc choice is
+# panel f, which is hatched for exactly this reason.
+targets:
+  UTS(MPa):
+    tick_label: UTS
+    fixed_best: matscibert
+    mae_ylabel: MAE (MPa)
+  El(%):
+    tick_label: El
+    fixed_best: TabPFN-2.5-Plus-Numeric
+    mae_ylabel: MAE (%)
+
+colors:
+  new: '#2a78d6'
+  old: '#eb6834'
+  neutral: '#52514e'
+  grey: '#9a988f'
+  grey_edge: '#6f6e67'
+  line: '#d8d6cc'
+  text: '#0b0b0b'
+  purple: '#7b3fa0'
+  teal: '#1a8a6e'
+  grid: '#EEEEEE'
+
+spines: {visible_bottom: true, visible_left: true}
+
+rows:
+  # ---- row A/B: per-model MAE, both cohorts side by side ------------------- #
+  mae:
+    title_size: 17.5
+    tick_size: 12.0
+    ylabel_size: 16.5
+    bar_width: 0.40
+    ylim_headroom: 1.30
+    separator: {color: '#d8d6cc', linestyle: [3, 3], linewidth: 1.2}
+    legend_loc: upper right
+    legend_size: 14.5
+    legend_handlelength: 1.4
+    legend_handleheight: 0.8
+    legend_handletextpad: 0.6
+    legend_labelspacing: 0.5
+    panels:
+      - {letter: a, target: 'UTS(MPa)', show_legend: true}
+      - {letter: b, target: 'El(%)', show_legend: false}
+
+  # ---- row C: four definitions of the GPT-versus-field comparison ---------- #
+  summary:
+    title_size: 16.0
+    label_size: 15.0
+    tick_size: 14.5
+    value_size: 13.0
+    value_scale: 1.45
+    xlim_pad: 0.70
+    xticks: [0, 1]
+    panels:
+      - letter: c
+        metric: own_change
+        title: "c  GPT-5.5's own change"
+        ylabel: "% change"
+        bar_width: 0.5
+        ylim_headroom: 1.35
+        ylim_bottom: -0.3
+        value_offset: 2.2
+      - letter: d
+        metric: gap_field_mean
+        title: "d  vs. field mean"
+        ylabel: "GPT − field (%)"
+        bar_width: 0.32
+        ylim_headroom: 1.45
+      - letter: e
+        metric: gap_fixed_best
+        title: "e  vs. fixed baseline"
+        ylabel: "GPT − baseline (%)"
+        bar_width: 0.32
+        ylim_headroom: 1.45
+      - letter: f
+        metric: gap_best_of_cohort
+        title: "f  vs. best-of-cohort"
+        ylabel: "GPT − best (%)"
+        bar_width: 0.32
+        ylim_headroom: 1.45
+        alpha: 0.55
+        hatch: '///'
+        hatch_color: '#8a8a82'
+
+  # ---- row D: is GPT-5.5 inside the conventional models' own noise? ------- #
+  noise:
+    title_size: 17.0
+    title_pad: 12.0
+    label_size: 15.0
+    ylabel_size: 15.0
+    dot_size: 38
+    dot_edgewidth: 0.5
+    llm_marker_size: 150
+    llm_marker_edgewidth: 1.0
+    llm_label_size: 14.5
+    band_alpha: 0.16
+    mean_note_size: 13.0
+    rng_seed: 0
+    jitter: 0.09
+    llm_x: 0.42
+    llm_label_x: 0.60
+    xlim: [-0.55, 1.15]
+    band_headroom: 0.6
+    llm_note: "GPT-5.5\n$z$ = {z:+.2f}"
+    panels:
+      - {letter: g, target: 'UTS(MPa)', llm_y_offset: -3.0, llm_va: top}
+      - {letter: h, target: 'El(%)'}
+
+  # ---- row E: each conventional model taken alone as the anchor ----------- #
+  anchors:
+    title_size: 17.0
+    title_pad: 12.0
+    label_size: 14.0
+    xlabel_size: 15.0
+    dot_size: 44
+    accent_dot_size: 85
+    dot_edgewidth: 0.7
+    label_x: -0.015
+    mean_note_size: 13.5
+    xlim_headroom: 0.22
+    left: 0.205
+    wspace: 0.55
+    xlabel: "ΔMAE vs. anchor (percentage points)"
+    dot_size: 34
+    accent_dot_size: 62
+    dot_edgewidth: 0.6
+    label_x: -0.015
+    mean_note_size: 11.4
+    xlim_headroom: 0.22
+    left: 0.185
+    wspace: 0.55
+    xlabel: "ΔMAE vs. anchor (percentage points)"
+    panels:
+      - {letter: i, target: 'UTS(MPa)'}
+      - {letter: j, target: 'El(%)'}
+
+# No figure-level title and no footnote block: the caption carries both, and the
+# panels keep their own one-line headers so that every font can stay large.
+texts:
+  panel_titles:
+    a: "a  UTS: MAE per model"
+    b: "b  El: MAE per model"
+    g: "g  UTS: field noise"
+    h: "h  El: field noise"
+    i: "i  UTS: per-anchor gap"
+    j: "j  El: per-anchor gap"
+
+# Guard rails: the renderer refuses to draw if any headline number drifts, so a
+# silent change in the metrics table cannot slip into the figure.
+assertions:
+  own_change_uts: [-4.0, -2.9]
+  own_change_el: [36.5, 39.0]
+  noise_z_uts: [-0.6, 0.2]
+  noise_z_el: [1.6, 2.5]
+  noise_p_uts: [0.70, 0.95]
+  noise_p_el: [0.03, 0.13]
+  noise_sd_uts: [19.0, 21.0]
+  noise_sd_el: [18.0, 20.0]
+  gap_field_mean_uts_old: [-7.6, -6.4]
+  gap_field_mean_uts_new: [-11.5, -10.2]
+  gap_field_mean_el_old: [-32.5, -30.2]
+  gap_field_mean_el_new: [-3.3, -1.9]
+  gap_fixed_best_uts_old: [11.0, 13.0]
+  gap_fixed_best_uts_new: [9.9, 11.7]
+  gap_fixed_best_el_old: [-29.0, -26.5]
+  gap_fixed_best_el_new: [26.5, 29.0]
+  gap_best_of_cohort_uts_old: [19.5, 21.3]
+  gap_best_of_cohort_uts_new: [28.7, 30.5]
+  gap_best_of_cohort_el_old: [-16.2, -14.3]
+  gap_best_of_cohort_el_new: [26.9, 28.7]
+  anchor_el_lightgbm: [3.2, 4.6]
+  anchor_el_tabpfn: [58.5, 61.2]
+  cohort_n: [51, 51]

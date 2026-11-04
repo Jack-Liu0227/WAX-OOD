@@ -1,0 +1,43 @@
+﻿method,display_method,protocol,discrimination_mean,discrimination_valid_count,discrimination_total_count
+Traditional-best,Traditional-best,RandomCV,1.0331992750650945,8,8
+Traditional-best,Traditional-best,LOCO,0.0011039572636273,4,8
+Traditional-best,Traditional-best,Extrapolation,0.4025736291595331,8,8
+Traditional-best,Traditional-best,SparseXsingle,0.999754222729862,4,8
+Traditional-best,Traditional-best,SparseXcluster,0.4264365199853032,6,8
+Traditional-best,Traditional-best,SparseYsingle,-0.5890084813735211,2,8
+Traditional-best,Traditional-best,SparseYcluster,0.3097979022238534,8,8
+BERT-best,BERT-best,RandomCV,1.079436811335598,8,8
+BERT-best,BERT-best,LOCO,0.7249090457717094,4,8
+BERT-best,BERT-best,Extrapolation,0.2804560848630041,8,8
+BERT-best,BERT-best,SparseXsingle,0.4061917355052201,4,8
+BERT-best,BERT-best,SparseXcluster,0.5340055947761351,6,8
+BERT-best,BERT-best,SparseYsingle,-0.7317942775512934,2,8
+BERT-best,BERT-best,SparseYcluster,0.0988976435477531,8,8
+LLM-Prop,LLM-Prop,RandomCV,0.4444325068682626,8,8
+LLM-Prop,LLM-Prop,LOCO,-0.2205251597047112,4,8
+LLM-Prop,LLM-Prop,Extrapolation,0.3215164576768053,8,8
+LLM-Prop,LLM-Prop,SparseXsingle,0.6557390179954973,4,8
+LLM-Prop,LLM-Prop,SparseXcluster,-0.0073985522559308,6,8
+LLM-Prop,LLM-Prop,SparseYsingle,0.0844617902459374,2,8
+LLM-Prop,LLM-Prop,SparseYcluster,0.5148157519209762,8,8
+TabPFN-2.5-Plus-Numeric,TabPFN Numeric,RandomCV,1.2323921649522007,8,8
+TabPFN-2.5-Plus-Numeric,TabPFN Numeric,LOCO,-0.0437016666382919,4,8
+TabPFN-2.5-Plus-Numeric,TabPFN Numeric,Extrapolation,0.492855721570012,8,8
+TabPFN-2.5-Plus-Numeric,TabPFN Numeric,SparseXsingle,-0.0324550115418357,4,8
+TabPFN-2.5-Plus-Numeric,TabPFN Numeric,SparseXcluster,0.2239080905916933,6,8
+TabPFN-2.5-Plus-Numeric,TabPFN Numeric,SparseYsingle,-0.2484185355885277,2,8
+TabPFN-2.5-Plus-Numeric,TabPFN Numeric,SparseYcluster,0.4899680863823298,8,8
+TabPFN-2.5-Plus-Text,TabPFN Text,RandomCV,0.9414417826801912,8,8
+TabPFN-2.5-Plus-Text,TabPFN Text,LOCO,-0.0915860277666905,4,8
+TabPFN-2.5-Plus-Text,TabPFN Text,Extrapolation,0.3981546259888219,8,8
+TabPFN-2.5-Plus-Text,TabPFN Text,SparseXsingle,0.2323314791852189,4,8
+TabPFN-2.5-Plus-Text,TabPFN Text,SparseXcluster,0.2245783333777109,6,8
+TabPFN-2.5-Plus-Text,TabPFN Text,SparseYsingle,0.0839178642478391,2,8
+TabPFN-2.5-Plus-Text,TabPFN Text,SparseYcluster,0.1601818485221398,8,8
+GPT-5.4,GPT-5.4,RandomCV,1.3680831815592591,8,8
+GPT-5.4,GPT-5.4,LOCO,0.5489415430615591,4,8
+GPT-5.4,GPT-5.4,Extrapolation,0.4709658482619443,8,8
+GPT-5.4,GPT-5.4,SparseXsingle,1.5888945433300767,4,8
+GPT-5.4,GPT-5.4,SparseXcluster,1.1192885663830878,6,8
+GPT-5.4,GPT-5.4,SparseYsingle,0.7528285491668243,2,8
+GPT-5.4,GPT-5.4,SparseYcluster,0.6194961140913355,8,8

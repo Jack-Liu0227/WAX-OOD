@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.1",
+  "manuscript_figure": "Supplementary Figure S2",
+  "figure_file": "manuscript/paper/supplementary_figures/Figure_S2.png",
+  "figure_sha256": "a0b691386c66c8010654baabac23ee77226fa00c729f6daa26f7a99ee48be153",
+  "source_figure": "output/elastic_modulus_rx_analysis/ofm/figures/rx_ry_all_protocols_raw.png",
+  "source_figure_sha256": "9d232504fe486b97877f38dc576af78771dff3f3ef89800978cf0ee158d04e81",
+  "source_table": "output/elastic_modulus_rx_analysis/ofm/csv/plot_source_data.csv",
+  "source_table_sha256": "9cc20d04dc102b5a72f7565b5df510f28489fad8933cd51344bb5f4aa1ce8ea0",
+  "source_rows": 240,
+  "plotted_rows": 190,
+  "excluded_rows": 50,
+  "excluded_protocol": "RandCV",
+  "source_files": [
+    {
+      "path": "output/elastic_modulus_rx_analysis/ofm/csv/plot_source_data.csv",
+      "bundle_file": "Figure_S2a.csv",
+      "sha256": "9cc20d04dc102b5a72f7565b5df510f28489fad8933cd51344bb5f4aa1ce8ea0",
+      "rows": 240,
+      "columns": 21
+    }
+  ],
+  "plotting_scripts": [
+    {
+      "source": "scripts/manuscript/build_nonrandom_profile_figures.py",
+      "snapshot": "plot/plot_figure_S2.py",
+      "sha256": "e399cf403ef95814da28b00caab6b0c4db020ef25c6836ff92a0d72c3e945ca9"
+    }
+  ],
+  "note": "Aluminum (Al-UTS) severity rows refreshed from datasets/Al_Alloys/aluminum.csv (785 samples, seed-42 pure-OOD splits, train-only exact-OT normalization). Mixed native/OFM non-RandCV severity profile: the eight alloy tasks retain native representations and only the two Matbench VRH tasks use OFM features. The 240-row profile table is retained as the complete normalization input; the paper figure plots its 190 non-RandCV rows.",
+  "bundle_source_data": "Figure_S2/Figure_S2a.csv",
+  "bundle_source_data_sha256": "9cc20d04dc102b5a72f7565b5df510f28489fad8933cd51344bb5f4aa1ce8ea0",
+  "support_scripts": [
+    {
+      "source": "scripts/manuscript/build_nonrandom_profile_figures.py",
+      "snapshot": "plot/_support/build_nonrandom_profile_figures.py",
+      "sha256": "e399cf403ef95814da28b00caab6b0c4db020ef25c6836ff92a0d72c3e945ca9"
+    }
+  ],
+  "aluminum_refresh": {
+    "source_dataset": "datasets/Al_Alloys/aluminum.csv",
+    "source_rows": 785,
+    "source_sha256": "1ce005429bce244e9ef57350ae4f659d6753e3eaf01db79c041dfdc237edc146",
+    "changed_files": [
+      "Figure_S2a.csv",
+      "Figure_S2a_composition.csv",
+      "Figure_S2b.csv",
+      "Figure_S2b_composition_q80_members.csv",
+      "Figure_S2c_mixed_native_ofm.csv",
+      "Figure_S2d.csv",
+      "Figure_S2d_ofm_q80_members.csv"
+    ]
+  }
+}

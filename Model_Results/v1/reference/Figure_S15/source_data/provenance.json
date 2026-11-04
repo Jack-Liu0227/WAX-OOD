@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.1",
+  "manuscript_figure": "Supplementary Figure 15",
+  "figure_file": "manuscript/paper/supplementary_figures/Figure_15.png",
+  "figure_sha256": "fcbf991414ce2d1e7c0b47dd71c61ef4b344afeb5a3dee278e77e04e0ed57200",
+  "source_files": [
+    {
+      "path": "output/training_size_ood/csv/degradation_ratio_by_repeat.csv",
+      "bundle_file": "Figure_15a.csv",
+      "sha256": "f5965a3b3df1d5c8fa21d53ddd2356382516de6a2d8cfa84ba055e9a8ba2c916",
+      "rows": 9020,
+      "columns": 23
+    },
+    {
+      "path": "output/training_size_ood/figures/random_cv_mae/random_cv_mae_all_tasks.csv",
+      "bundle_file": "Figure_15b.csv",
+      "sha256": "61183e4b800035312aa2fdeb8b8337a15917f72346de8a5c8d65dd2f0b1fc3a5",
+      "rows": 240,
+      "columns": 7
+    },
+    {
+      "path": "output/training_size_ood/figures/data/gpt54_degradation_ratio_by_repeat.csv",
+      "bundle_file": "Figure_15c.csv",
+      "sha256": "d5cf650a48ee8d859b237db1bc33cd940cf9dd514a881bf3ae6874515e866094",
+      "rows": 656,
+      "columns": 18
+    },
+    {
+      "path": "output/training_size_ood/csv/run_inventory.csv",
+      "bundle_file": "run_inventory.csv",
+      "sha256": "0a3a64aed06f07f8cf62879d2d02ac381595dec75f3cba486d62bec093303df1",
+      "rows": 4510,
+      "columns": 18
+    },
+    {
+      "path": "D:/XJTU/Research/PHD/ood/Figures/figure4-data/combined/Al__aluminum__UTS_MPa.xlsx",
+      "bundle_file": "task_workbooks/Al__aluminum__UTS_MPa.xlsx",
+      "sha256": "fe1471ed1b2e7c04e6416b8c2df28567d7c646a8bf865d309cfdbe790a3b32af"
+    },
+    {
+      "path": "D:/XJTU/Research/PHD/ood/Figures/figure4-data/combined/HEA__hea__El.xlsx",
+      "bundle_file": "task_workbooks/HEA__hea__El.xlsx",
+      "sha256": "4e9ed79801ca1acecc0eeef3e866387fd25afff8b583a9d1fa27598c7cef44f3"
+    },
+    {
+      "path": "D:/XJTU/Research/PHD/ood/Figures/figure4-data/combined/HEA__hea__UTS_MPa.xlsx",
+      "bundle_file": "task_workbooks/HEA__hea__UTS_MPa.xlsx",
+      "sha256": "45f5c82b0c86a06e3a4791235718fc59a9361c546a15ebe3891effcfd421a315"
+    },
+    {
+      "path": "D:/XJTU/Research/PHD/ood/Figures/figure4-data/combined/MatbenchSteels__matbench_steels_ood__yield_strength.xlsx",
+      "bundle_file": "task_workbooks/MatbenchSteels__matbench_steels_ood__yield_strength.xlsx",
+      "sha256": "5ec490ebe221121360778849e98b2a3dcef79d15a7c9eb884ccf9a9a8fe2e20d"
+    },
+    {
+      "path": "D:/XJTU/Research/PHD/ood/Figures/figure4-data/combined/Steel__steel__El.xlsx",
+      "bundle_file": "task_workbooks/Steel__steel__El.xlsx",
+      "sha256": "8727e1e1b0185633331a775fd469c30e914acbc6b2c1a16fe9e53259d5b0b4f9"
+    },
+    {
+      "path": "D:/XJTU/Research/PHD/ood/Figures/figure4-data/combined/Steel__steel__UTS_MPa.xlsx",
+      "bundle_file": "task_workbooks/Steel__steel__UTS_MPa.xlsx",
+      "sha256": "580f277a316facd0e7e899ec6cab58d80ff0899a6b91988179a8eca64f4a5f65"
+    },
+    {
+      "path": "D:/XJTU/Research/PHD/ood/Figures/figure4-data/combined/Ti__titanium__El.xlsx",
+      "bundle_file": "task_workbooks/Ti__titanium__El.xlsx",
+      "sha256": "4904493785a9f2939f5c8f0624ae17d7661f0143c3487b2a6ce0cde5940ae799"
+    },
+    {
+      "path": "D:/XJTU/Research/PHD/ood/Figures/figure4-data/combined/Ti__titanium__UTS_MPa.xlsx",
+      "bundle_file": "task_workbooks/Ti__titanium__UTS_MPa.xlsx",
+      "sha256": "db79befee667dcf989b2bc7436bb8b92a7aaae0b0bd501c0f779f111d0a65dd3"
+    }
+  ],
+  "plotting_scripts": [
+    {
+      "source": "D:/XJTU/ImportantFile/auto-design-alloy/BERT_ML/Scripts/figures/ood_figures_3_4/compose_supplementary_figure4.py",
+      "snapshot": "plot/plot_figure_S15.py",
+      "sha256": "7cc0768bae3d962541b0380be75e2548c9f1eb9a03424be6a9e6cdfd50fd5f2e"
+    }
+  ],
+  "note": "Eight-task composite of training-size OOD curves. The composite PNG is assembled from eight per-task PNGs; the source-data bundle retains the full training-size CSV inputs, GPT-5.4 auxiliary rows, run inventory, and the eight per-task workbook payloads used by the published viewer/export path.",
+  "support_scripts": [
+    {
+      "source": "D:/XJTU/ImportantFile/auto-design-alloy/BERT_ML/Scripts/figures/ood_figures_3_4/export_figure4_data_viewer.py",
+      "snapshot": "plot/_support/export_figure4_data_viewer.py",
+      "sha256": "a6ed4fddf56e1f37d0b58b12da6dea92482da6252d4a82b313da1a6f27878373"
+    },
+    {
+      "source": "D:/XJTU/ImportantFile/auto-design-alloy/BERT_ML/Scripts/figures/ood_figures_3_4/compose_supplementary_figure4.py",
+      "snapshot": "plot/_support/compose_supplementary_figure4.py",
+      "sha256": "7cc0768bae3d962541b0380be75e2548c9f1eb9a03424be6a9e6cdfd50fd5f2e"
+    },
+    {
+      "source": "D:/XJTU/ImportantFile/auto-design-alloy/BERT_ML/Scripts/figures/ood_figures_3_4/build_training_size_task_figures.py",
+      "snapshot": "plot/_support/build_training_size_task_figures.py",
+      "sha256": "f7e7bc2f7dc66dd3346c1497c101ad69ded02c2c74dfbe052a05b7959e104b95"
+    },
+    {
+      "source": "D:/XJTU/ImportantFile/auto-design-alloy/BERT_ML/Scripts/figures/ood_figures_3_4/training_size_task_figures.py",
+      "snapshot": "plot/_support/training_size_task_figures.py",
+      "sha256": "71fabc52b9695b094d1ddbee21d145a4dd0910ad5437f8810620be0eebfc9c98"
+    },
+    {
+      "source": "D:/XJTU/ImportantFile/auto-design-alloy/BERT_ML/Scripts/figures/ood_figures_3_4/training_size_gpt54_adapter.py",
+      "snapshot": "plot/_support/training_size_gpt54_adapter.py",
+      "sha256": "7e66d2897edf038ddd3c56ac50d52fa29ffd8137e80c213da6c7dfd098582911"
+    }
+  ]
+}

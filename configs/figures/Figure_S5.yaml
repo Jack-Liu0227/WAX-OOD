@@ -1,0 +1,5 @@
+figure_id: Figure_S5
+canvas: {width_mm: 220, height_mm: 175, dpi: 600, facecolor: white}
+font: {family: [Times New Roman], mathtext_family: stix, base_size: 8.5, axis_label_size: 9.5, colorbar_label_size: 8.5, tick_size: 8.0, title_size: 10.0, panel_label_size: 13, panel_label_weight: bold}
+layout: {rows: 2, columns: 2, left: 0.14, right: 0.98, bottom: 0.08, top: 0.95, wspace: 0.62, hspace: 0.34}
+data: {panel_a: source_data/Figure_S5a.csv, panel_b: source_data/Figure_S5b.csv, panel_c: source_data/Figure_S5c.csv, panel_d: source_data/Figure_S5d.csv}

@@ -1,0 +1,913 @@
+task_key,task,protocol,protocol_label,split_type,subset,method,selected_model,mae,mean_absolute_relative_error_pct,n_samples,n_splits,complete_case,rank,rank1_win
+Al__aluminum__UTS_MPa,Al-UTS,LOCO,LOCO,Hybrid,Set A,BERT-best,SteelBERT,98.54515003614459,13.314254241821159,830,5,True,2.0,False
+Al__aluminum__UTS_MPa,Al-UTS,LOCO,LOCO,Hybrid,Set A,GPT-5.4,GPT-5.4,89.79259036144579,12.027374551665085,830,5,True,1.0,True
+Al__aluminum__UTS_MPa,Al-UTS,LOCO,LOCO,Hybrid,Set A,LLM-Prop,LLM-Prop,107.16187052899096,14.403344224321524,830,5,True,6.0,False
+Al__aluminum__UTS_MPa,Al-UTS,LOCO,LOCO,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,106.01902193735881,14.254143073510358,830,5,True,5.0,False
+Al__aluminum__UTS_MPa,Al-UTS,LOCO,LOCO,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,102.09169201218938,13.71479100031852,830,5,True,4.0,False
+Al__aluminum__UTS_MPa,Al-UTS,LOCO,LOCO,Hybrid,Set A,Traditional-best,LightGBM,99.45231476534289,13.341268931300995,830,5,True,3.0,False
+Al__aluminum__UTS_MPa,Al-UTS,RandCV,Random-CV,Hybrid,Set A,BERT-best,SteelBERT,95.95584072289157,12.962619529544353,830,5,True,3.0,False
+Al__aluminum__UTS_MPa,Al-UTS,RandCV,Random-CV,Hybrid,Set A,GPT-5.4,GPT-5.4,88.84813253012048,11.900643405536721,830,5,True,1.0,True
+Al__aluminum__UTS_MPa,Al-UTS,RandCV,Random-CV,Hybrid,Set A,LLM-Prop,LLM-Prop,103.9056285812194,13.956414253448543,830,5,True,6.0,False
+Al__aluminum__UTS_MPa,Al-UTS,RandCV,Random-CV,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,101.69774839102504,13.651862944078523,830,5,True,5.0,False
+Al__aluminum__UTS_MPa,Al-UTS,RandCV,Random-CV,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,98.7518942223974,13.255276243022667,830,5,True,4.0,False
+Al__aluminum__UTS_MPa,Al-UTS,RandCV,Random-CV,Hybrid,Set A,Traditional-best,LightGBM,94.92503924431713,12.724956810636957,830,5,True,2.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SX-cls,SparseX-cluster,Hybrid,Set A,BERT-best,SciBERT,96.52045192771084,13.05502392928722,166,1,True,3.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SX-cls,SparseX-cluster,Hybrid,Set A,GPT-5.4,GPT-5.4,87.69608433734939,11.732519580643961,166,1,True,1.0,True
+Al__aluminum__UTS_MPa,Al-UTS,SX-cls,SparseX-cluster,Hybrid,Set A,LLM-Prop,LLM-Prop,98.16437760318618,13.127793362167388,166,1,True,5.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SX-cls,SparseX-cluster,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,99.50291181817111,13.343660581561537,166,1,True,6.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SX-cls,SparseX-cluster,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,97.43525765660297,13.063922294945156,166,1,True,4.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SX-cls,SparseX-cluster,Hybrid,Set A,Traditional-best,MLP,88.0395634939759,11.894544462971988,166,1,True,2.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SX-sgl,SparseX-single,Hybrid,Set A,BERT-best,SciBERT,102.99049632530121,13.964082100905644,166,1,True,5.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SX-sgl,SparseX-single,Hybrid,Set A,GPT-5.4,GPT-5.4,87.22560240963855,11.67041426899014,166,1,True,1.0,True
+Al__aluminum__UTS_MPa,Al-UTS,SX-sgl,SparseX-single,Hybrid,Set A,LLM-Prop,LLM-Prop,103.37041813494211,13.765669284546513,166,1,True,6.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SX-sgl,SparseX-single,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,101.30404052734374,13.592286730191113,166,1,True,4.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SX-sgl,SparseX-single,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,98.30453285309206,13.180154512495449,166,1,True,3.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SX-sgl,SparseX-single,Hybrid,Set A,Traditional-best,LightGBM,95.53902429122294,12.794423769906663,166,1,True,2.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SY-cls,SparseY-cluster,Hybrid,Set A,BERT-best,SciBERT,87.42293716867471,11.771596770918134,166,1,True,1.0,True
+Al__aluminum__UTS_MPa,Al-UTS,SY-cls,SparseY-cluster,Hybrid,Set A,GPT-5.4,GPT-5.4,87.5460843373494,11.71584013515007,166,1,True,2.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SY-cls,SparseY-cluster,Hybrid,Set A,LLM-Prop,LLM-Prop,95.08740454983999,12.736994796618612,166,1,True,3.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SY-cls,SparseY-cluster,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,99.83940709125564,13.387450735796929,166,1,True,6.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SY-cls,SparseY-cluster,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,99.77660926910767,13.382739359347937,166,1,True,5.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SY-cls,SparseY-cluster,Hybrid,Set A,Traditional-best,LightGBM,95.38325132327408,12.76475252558826,166,1,True,4.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SY-sgl,SparseY-single,Hybrid,Set A,BERT-best,MatSciBERT,98.9044169879518,13.35800445682035,166,1,True,4.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SY-sgl,SparseY-single,Hybrid,Set A,GPT-5.4,GPT-5.4,86.74186746987952,11.603975306365168,166,1,True,1.0,True
+Al__aluminum__UTS_MPa,Al-UTS,SY-sgl,SparseY-single,Hybrid,Set A,LLM-Prop,LLM-Prop,121.95948258365493,16.41267770050364,166,1,True,6.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SY-sgl,SparseY-single,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,101.0411352686135,13.553927430756469,166,1,True,5.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SY-sgl,SparseY-single,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,98.47550519460655,13.203835333411128,166,1,True,3.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SY-sgl,SparseY-single,Hybrid,Set A,Traditional-best,LightGBM,93.81706954201934,12.556475036425708,166,1,True,2.0,False
+HEA__hea__El,HEA-El,LOCO,LOCO,Hybrid,Set A,BERT-best,SteelBERT,32.86299941163266,47.605593952992045,490,5,True,6.0,False
+HEA__hea__El,HEA-El,LOCO,LOCO,Hybrid,Set A,GPT-5.4,GPT-5.4,28.08469387755102,40.4034556597958,490,5,True,1.0,True
+HEA__hea__El,HEA-El,LOCO,LOCO,Hybrid,Set A,LLM-Prop,LLM-Prop,31.295796620115944,45.48155257445202,490,5,True,4.0,False
+HEA__hea__El,HEA-El,LOCO,LOCO,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,28.432439915014772,41.041981455932245,490,5,True,2.0,False
+HEA__hea__El,HEA-El,LOCO,LOCO,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,31.453676772604183,45.45533983706433,490,5,True,5.0,False
+HEA__hea__El,HEA-El,LOCO,LOCO,Hybrid,Set A,Traditional-best,CatBoost,28.492870269323127,41.07469517662074,490,5,True,3.0,False
+HEA__hea__El,HEA-El,RandCV,Random-CV,Hybrid,Set A,BERT-best,SteelBERT,27.966335957142856,40.34869814940664,490,5,True,4.0,False
+HEA__hea__El,HEA-El,RandCV,Random-CV,Hybrid,Set A,GPT-5.4,GPT-5.4,27.79204081632653,39.928398351579055,490,5,True,3.0,False
+HEA__hea__El,HEA-El,RandCV,Random-CV,Hybrid,Set A,LLM-Prop,LLM-Prop,28.80485212170348,41.7959541785406,490,5,True,5.0,False
+HEA__hea__El,HEA-El,RandCV,Random-CV,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,27.22856101016609,39.23706624563618,490,5,True,2.0,False
+HEA__hea__El,HEA-El,RandCV,Random-CV,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,30.7715561808372,44.441626322678616,490,5,True,6.0,False
+HEA__hea__El,HEA-El,RandCV,Random-CV,Hybrid,Set A,Traditional-best,CatBoost,25.995023151203466,37.33453123495918,490,5,True,1.0,True
+HEA__hea__El,HEA-El,SX-cls,SparseX-cluster,Hybrid,Set A,BERT-best,SciBERT,27.284703081632653,39.41943069451832,98,1,True,5.0,False
+HEA__hea__El,HEA-El,SX-cls,SparseX-cluster,Hybrid,Set A,GPT-5.4,GPT-5.4,25.556122448979593,36.754143686874116,98,1,True,1.0,True
+HEA__hea__El,HEA-El,SX-cls,SparseX-cluster,Hybrid,Set A,LLM-Prop,LLM-Prop,26.8535004440619,38.809295988829554,98,1,True,3.0,False
+HEA__hea__El,HEA-El,SX-cls,SparseX-cluster,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,26.304932913488273,37.87913769509288,98,1,True,2.0,False
+HEA__hea__El,HEA-El,SX-cls,SparseX-cluster,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,29.96694912034638,43.228338800274464,98,1,True,6.0,False
+HEA__hea__El,HEA-El,SX-cls,SparseX-cluster,Hybrid,Set A,Traditional-best,CatBoost,26.911436727565412,38.68950453675256,98,1,True,4.0,False
+HEA__hea__El,HEA-El,SX-sgl,SparseX-single,Hybrid,Set A,BERT-best,SciBERT,26.04879998979592,37.578322595388144,98,1,True,3.0,False
+HEA__hea__El,HEA-El,SX-sgl,SparseX-single,Hybrid,Set A,GPT-5.4,GPT-5.4,25.909183673469386,37.18726996101604,98,1,True,2.0,False
+HEA__hea__El,HEA-El,SX-sgl,SparseX-single,Hybrid,Set A,LLM-Prop,LLM-Prop,38.51543119002362,56.161687135391126,98,1,True,6.0,False
+HEA__hea__El,HEA-El,SX-sgl,SparseX-single,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,26.467312567574638,38.09224924399146,98,1,True,4.0,False
+HEA__hea__El,HEA-El,SX-sgl,SparseX-single,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,29.53483422727001,42.57256770951993,98,1,True,5.0,False
+HEA__hea__El,HEA-El,SX-sgl,SparseX-single,Hybrid,Set A,Traditional-best,CatBoost,25.726814255061495,36.923045400904364,98,1,True,1.0,True
+HEA__hea__El,HEA-El,SY-cls,SparseY-cluster,Hybrid,Set A,BERT-best,SteelBERT,26.131345530612244,37.579452247124195,98,1,True,1.0,True
+HEA__hea__El,HEA-El,SY-cls,SparseY-cluster,Hybrid,Set A,GPT-5.4,GPT-5.4,26.383673469387755,37.97449059146996,98,1,True,2.0,False
+HEA__hea__El,HEA-El,SY-cls,SparseY-cluster,Hybrid,Set A,LLM-Prop,LLM-Prop,34.19439545456244,49.71773099091798,98,1,True,6.0,False
+HEA__hea__El,HEA-El,SY-cls,SparseY-cluster,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,27.485877511939226,39.63356865779107,98,1,True,4.0,False
+HEA__hea__El,HEA-El,SY-cls,SparseY-cluster,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,30.72075439764529,44.371253522230674,98,1,True,5.0,False
+HEA__hea__El,HEA-El,SY-cls,SparseY-cluster,Hybrid,Set A,Traditional-best,XGB,26.9669477244898,38.75949294246027,98,1,True,3.0,False
+HEA__hea__El,HEA-El,SY-sgl,SparseY-single,Hybrid,Set A,BERT-best,SteelBERT,27.57895644387755,39.852399347128156,98,1,True,4.0,False
+HEA__hea__El,HEA-El,SY-sgl,SparseY-single,Hybrid,Set A,GPT-5.4,GPT-5.4,26.637755102040817,38.29285492209166,98,1,True,2.0,False
+HEA__hea__El,HEA-El,SY-sgl,SparseY-single,Hybrid,Set A,LLM-Prop,LLM-Prop,30.63697962858239,44.31308643213492,98,1,True,6.0,False
+HEA__hea__El,HEA-El,SY-sgl,SparseY-single,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,26.742506862173276,38.493388936982136,98,1,True,3.0,False
+HEA__hea__El,HEA-El,SY-sgl,SparseY-single,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,30.30878196249203,43.68072682614538,98,1,True,5.0,False
+HEA__hea__El,HEA-El,SY-sgl,SparseY-single,Hybrid,Set A,Traditional-best,XGB,26.170810755102043,37.54560348371793,98,1,True,1.0,True
+HEA__hea__UTS_MPa,HEA-UTS,LOCO,LOCO,Hybrid,Set A,BERT-best,SciBERT,449.6418405204082,30.524211733663005,490,5,True,6.0,False
+HEA__hea__UTS_MPa,HEA-UTS,LOCO,LOCO,Hybrid,Set A,GPT-5.4,GPT-5.4,357.7591836734694,24.259918898063244,490,5,True,1.0,True
+HEA__hea__UTS_MPa,HEA-UTS,LOCO,LOCO,Hybrid,Set A,LLM-Prop,LLM-Prop,448.6829315185547,30.451802492802617,490,5,True,5.0,False
+HEA__hea__UTS_MPa,HEA-UTS,LOCO,LOCO,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,406.42350575972574,27.48636764277811,490,5,True,2.0,False
+HEA__hea__UTS_MPa,HEA-UTS,LOCO,LOCO,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,448.069067258251,30.382214258660397,490,5,True,4.0,False
+HEA__hea__UTS_MPa,HEA-UTS,LOCO,LOCO,Hybrid,Set A,Traditional-best,LightGBM,406.72488181911524,27.559949226586838,490,5,True,3.0,False
+HEA__hea__UTS_MPa,HEA-UTS,RandCV,Random-CV,Hybrid,Set A,BERT-best,SteelBERT,426.9572255306122,29.003322066590975,490,5,True,4.0,False
+HEA__hea__UTS_MPa,HEA-UTS,RandCV,Random-CV,Hybrid,Set A,GPT-5.4,GPT-5.4,376.48979591836735,25.499705494227435,490,5,True,2.0,False
+HEA__hea__UTS_MPa,HEA-UTS,RandCV,Random-CV,Hybrid,Set A,LLM-Prop,LLM-Prop,486.18886264100365,33.056508340426845,490,5,True,6.0,False
+HEA__hea__UTS_MPa,HEA-UTS,RandCV,Random-CV,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,392.75917669802294,26.53471468817405,490,5,True,3.0,False
+HEA__hea__UTS_MPa,HEA-UTS,RandCV,Random-CV,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,447.7599791234853,30.31827160452489,490,5,True,5.0,False
+HEA__hea__UTS_MPa,HEA-UTS,RandCV,Random-CV,Hybrid,Set A,Traditional-best,MLP,314.3114523061225,21.35816921949608,490,5,True,1.0,True
+HEA__hea__UTS_MPa,HEA-UTS,SX-cls,SparseX-cluster,Hybrid,Set A,BERT-best,SciBERT,487.25002071428577,33.145069139323695,98,1,True,6.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SX-cls,SparseX-cluster,Hybrid,Set A,GPT-5.4,GPT-5.4,336.2551020408163,22.818730618699345,98,1,True,1.0,True
+HEA__hea__UTS_MPa,HEA-UTS,SX-cls,SparseX-cluster,Hybrid,Set A,LLM-Prop,LLM-Prop,454.97822539660393,30.9165769211784,98,1,True,5.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SX-cls,SparseX-cluster,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,396.7977369658801,26.849916203825423,98,1,True,3.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SX-cls,SparseX-cluster,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,428.72613400829084,29.02068711062698,98,1,True,4.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SX-cls,SparseX-cluster,Hybrid,Set A,Traditional-best,MLP,342.0964654081632,23.324955238040292,98,1,True,2.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SX-sgl,SparseX-single,Hybrid,Set A,BERT-best,SciBERT,385.01327602040817,26.102995435210687,98,1,True,3.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SX-sgl,SparseX-single,Hybrid,Set A,GPT-5.4,GPT-5.4,345.94897959183675,23.43382126025329,98,1,True,1.0,True
+HEA__hea__UTS_MPa,HEA-UTS,SX-sgl,SparseX-single,Hybrid,Set A,LLM-Prop,LLM-Prop,550.8944590043048,37.57199127734883,98,1,True,6.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SX-sgl,SparseX-single,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,390.54185703822543,26.360432801885345,98,1,True,4.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SX-sgl,SparseX-single,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,436.30806249501757,29.546718060278987,98,1,True,5.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SX-sgl,SparseX-single,Hybrid,Set A,Traditional-best,LightGBM,366.15759182854254,24.782660431728537,98,1,True,2.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SY-cls,SparseY-cluster,Hybrid,Set A,BERT-best,SteelBERT,398.87020234693875,26.94528238565589,98,1,True,5.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SY-cls,SparseY-cluster,Hybrid,Set A,GPT-5.4,GPT-5.4,350.92857142857144,23.82515013367305,98,1,True,2.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SY-cls,SparseY-cluster,Hybrid,Set A,LLM-Prop,LLM-Prop,389.93688528878346,26.234313091359297,98,1,True,4.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SY-cls,SparseY-cluster,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,379.4802713199538,25.64969106326321,98,1,True,3.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SY-cls,SparseY-cluster,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,430.50120326450894,29.133623189721856,98,1,True,6.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SY-cls,SparseY-cluster,Hybrid,Set A,Traditional-best,MLP,318.2889748979592,21.608295793849003,98,1,True,1.0,True
+HEA__hea__UTS_MPa,HEA-UTS,SY-sgl,SparseY-single,Hybrid,Set A,BERT-best,SteelBERT,403.0367259183673,27.333122944948222,98,1,True,4.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SY-sgl,SparseY-single,Hybrid,Set A,GPT-5.4,GPT-5.4,341.35714285714283,23.15483335346668,98,1,True,1.0,True
+HEA__hea__UTS_MPa,HEA-UTS,SY-sgl,SparseY-single,Hybrid,Set A,LLM-Prop,LLM-Prop,440.3692222128109,29.840951312206027,98,1,True,5.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SY-sgl,SparseY-single,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,388.3170932069117,26.232022163899384,98,1,True,3.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SY-sgl,SparseY-single,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,440.9102085658482,29.85606241588752,98,1,True,6.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SY-sgl,SparseY-single,Hybrid,Set A,Traditional-best,MLP,349.6022232653061,23.56823722724434,98,1,True,2.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,LOCO,LOCO,Hybrid,Set A,BERT-best,SciBERT,442.2357272258064,22.208638970971183,310,5,True,3.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,LOCO,LOCO,Hybrid,Set A,GPT-5.4,GPT-5.4,419.6548387096774,20.8798000986744,310,5,True,1.0,True
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,LOCO,LOCO,Hybrid,Set A,LLM-Prop,LLM-Prop,583.2808609501008,29.44116386172679,310,5,True,6.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,LOCO,LOCO,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,426.8973235099546,21.29026961772756,310,5,True,2.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,LOCO,LOCO,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,443.70012876449096,22.115366288550884,310,5,True,4.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,LOCO,LOCO,Hybrid,Set A,Traditional-best,MLP,443.96693906451617,22.362444428446555,310,5,True,5.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,RandCV,Random-CV,Hybrid,Set A,BERT-best,SciBERT,461.8685480645161,22.91501518037449,310,5,True,5.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,RandCV,Random-CV,Hybrid,Set A,GPT-5.4,GPT-5.4,420.35483870967744,20.83968799355607,310,5,True,1.0,True
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,RandCV,Random-CV,Hybrid,Set A,LLM-Prop,LLM-Prop,609.3995825982863,30.874002266530002,310,5,True,6.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,RandCV,Random-CV,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,420.5194087859123,20.729322943775603,310,5,True,2.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,RandCV,Random-CV,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,428.3069060294859,21.152863853472816,310,5,True,3.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,RandCV,Random-CV,Hybrid,Set A,Traditional-best,XGB,442.0641983870968,21.927740370685427,310,5,True,4.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SX-cls,SparseX-cluster,Hybrid,Set A,BERT-best,SciBERT,460.477764516129,22.502421499648488,62,1,True,5.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SX-cls,SparseX-cluster,Hybrid,Set A,GPT-5.4,GPT-5.4,404.8225806451613,20.02559340378157,62,1,True,2.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SX-cls,SparseX-cluster,Hybrid,Set A,LLM-Prop,LLM-Prop,630.3333011750252,32.05160637124176,62,1,True,6.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SX-cls,SparseX-cluster,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,418.23427064957156,20.642878857440483,62,1,True,3.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SX-cls,SparseX-cluster,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,437.25343371975805,21.596441127616096,62,1,True,4.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SX-cls,SparseX-cluster,Hybrid,Set A,Traditional-best,MLP,387.7482129032258,18.8638600936661,62,1,True,1.0,True
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SX-sgl,SparseX-single,Hybrid,Set A,BERT-best,MatSciBERT,455.2695403225806,23.064733639092395,62,1,True,5.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SX-sgl,SparseX-single,Hybrid,Set A,GPT-5.4,GPT-5.4,405.2903225806452,20.06416746407419,62,1,True,1.0,True
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SX-sgl,SparseX-single,Hybrid,Set A,LLM-Prop,LLM-Prop,599.1904533140121,30.37357114832556,62,1,True,6.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SX-sgl,SparseX-single,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,410.85523445375503,20.252718566740864,62,1,True,2.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SX-sgl,SparseX-single,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,427.27476058467744,21.118754598756784,62,1,True,4.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SX-sgl,SparseX-single,Hybrid,Set A,Traditional-best,XGB,425.11770161290326,21.03536358613922,62,1,True,3.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SY-cls,SparseY-cluster,Hybrid,Set A,BERT-best,SciBERT,520.461535483871,26.37828282149533,62,1,True,5.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SY-cls,SparseY-cluster,Hybrid,Set A,GPT-5.4,GPT-5.4,467.1290322580645,23.44868688780863,62,1,True,1.0,True
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SY-cls,SparseY-cluster,Hybrid,Set A,LLM-Prop,LLM-Prop,613.3108146421371,31.14247659135795,62,1,True,6.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SY-cls,SparseY-cluster,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,490.37054640246976,24.776311776388432,62,1,True,2.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SY-cls,SparseY-cluster,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,502.8487174741683,25.36115092951251,62,1,True,3.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SY-cls,SparseY-cluster,Hybrid,Set A,Traditional-best,XGB,511.2453693548387,26.16266126470486,62,1,True,4.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SY-sgl,SparseY-single,Hybrid,Set A,BERT-best,MatSciBERT,471.47411612903227,23.622952099580846,62,1,True,5.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SY-sgl,SparseY-single,Hybrid,Set A,GPT-5.4,GPT-5.4,434.9516129032258,21.63146877296513,62,1,True,3.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SY-sgl,SparseY-single,Hybrid,Set A,LLM-Prop,LLM-Prop,607.0538113501764,30.82198881791647,62,1,True,6.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SY-sgl,SparseY-single,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,433.3120904737903,21.48017358974014,62,1,True,2.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SY-sgl,SparseY-single,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,452.0084504158266,22.395241846365526,62,1,True,4.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SY-sgl,SparseY-single,Hybrid,Set A,Traditional-best,MLP,399.89752419354835,19.635705143390823,62,1,True,1.0,True
+Steel__steel__El,Steel-El,LOCO,LOCO,Hybrid,Set A,BERT-best,MatSciBERT,34.523158268592596,57.98008460181179,675,5,True,2.0,False
+Steel__steel__El,Steel-El,LOCO,LOCO,Hybrid,Set A,GPT-5.4,GPT-5.4,29.139777777777777,48.92054445811906,675,5,True,1.0,True
+Steel__steel__El,Steel-El,LOCO,LOCO,Hybrid,Set A,LLM-Prop,LLM-Prop,35.669970711602105,60.014034304179305,675,5,True,6.0,False
+Steel__steel__El,Steel-El,LOCO,LOCO,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,34.743666633323386,58.50171455161478,675,5,True,4.0,False
+Steel__steel__El,Steel-El,LOCO,LOCO,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,34.565259762516725,58.15434022901404,675,5,True,3.0,False
+Steel__steel__El,Steel-El,LOCO,LOCO,Hybrid,Set A,Traditional-best,LightGBM,35.014600871426985,58.97360684353897,675,5,True,5.0,False
+Steel__steel__El,Steel-El,RandCV,Random-CV,Hybrid,Set A,BERT-best,MatSciBERT,33.35282066222222,55.75337574787107,675,5,True,2.0,False
+Steel__steel__El,Steel-El,RandCV,Random-CV,Hybrid,Set A,GPT-5.4,GPT-5.4,30.974888888888888,52.081620642120626,675,5,True,1.0,True
+Steel__steel__El,Steel-El,RandCV,Random-CV,Hybrid,Set A,LLM-Prop,LLM-Prop,36.29176734500461,61.09689523404705,675,5,True,6.0,False
+Steel__steel__El,Steel-El,RandCV,Random-CV,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,34.40465240195945,57.783993410055956,675,5,True,4.0,False
+Steel__steel__El,Steel-El,RandCV,Random-CV,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,34.1030140516493,57.22806946341572,675,5,True,3.0,False
+Steel__steel__El,Steel-El,RandCV,Random-CV,Hybrid,Set A,Traditional-best,LightGBM,34.43478829924301,57.76244812983431,675,5,True,5.0,False
+Steel__steel__El,Steel-El,SX-cls,SparseX-cluster,Hybrid,Set A,BERT-best,SteelBERT,33.356828362962965,55.74682040207,135,1,True,2.0,False
+Steel__steel__El,Steel-El,SX-cls,SparseX-cluster,Hybrid,Set A,GPT-5.4,GPT-5.4,29.786296296296296,50.11450542468673,135,1,True,1.0,True
+Steel__steel__El,Steel-El,SX-cls,SparseX-cluster,Hybrid,Set A,LLM-Prop,LLM-Prop,34.59306399733932,58.03158989582437,135,1,True,6.0,False
+Steel__steel__El,Steel-El,SX-cls,SparseX-cluster,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,34.27247141520182,57.50725846291004,135,1,True,5.0,False
+Steel__steel__El,Steel-El,SX-cls,SparseX-cluster,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,33.686918606228296,56.431519786862545,135,1,True,3.0,False
+Steel__steel__El,Steel-El,SX-cls,SparseX-cluster,Hybrid,Set A,Traditional-best,LightGBM,34.09818631445815,57.16013888781068,135,1,True,4.0,False
+Steel__steel__El,Steel-El,SX-sgl,SparseX-single,Hybrid,Set A,BERT-best,SteelBERT,34.256839703703704,57.25874573973816,135,1,True,5.0,False
+Steel__steel__El,Steel-El,SX-sgl,SparseX-single,Hybrid,Set A,GPT-5.4,GPT-5.4,29.37888888888889,49.23467296958087,135,1,True,1.0,True
+Steel__steel__El,Steel-El,SX-sgl,SparseX-single,Hybrid,Set A,LLM-Prop,LLM-Prop,36.19570594363742,60.792665142783044,135,1,True,6.0,False
+Steel__steel__El,Steel-El,SX-sgl,SparseX-single,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,34.05955208107277,57.140982109516074,135,1,True,4.0,False
+Steel__steel__El,Steel-El,SX-sgl,SparseX-single,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,33.83182895942971,56.62586601211852,135,1,True,2.0,False
+Steel__steel__El,Steel-El,SX-sgl,SparseX-single,Hybrid,Set A,Traditional-best,LightGBM,33.907522735578716,56.76661594139184,135,1,True,3.0,False
+Steel__steel__El,Steel-El,SY-cls,SparseY-cluster,Hybrid,Set A,BERT-best,MatSciBERT,34.76721097777778,58.39410823759852,135,1,True,2.0,False
+Steel__steel__El,Steel-El,SY-cls,SparseY-cluster,Hybrid,Set A,GPT-5.4,GPT-5.4,31.785555555555558,53.56518911417488,135,1,True,1.0,True
+Steel__steel__El,Steel-El,SY-cls,SparseY-cluster,Hybrid,Set A,LLM-Prop,LLM-Prop,36.674810889915186,60.99557251219013,135,1,True,5.0,False
+Steel__steel__El,Steel-El,SY-cls,SparseY-cluster,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,36.573949349014846,61.542747104305874,135,1,True,4.0,False
+Steel__steel__El,Steel-El,SY-cls,SparseY-cluster,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,35.92675487518311,60.34613478468015,135,1,True,3.0,False
+Steel__steel__El,Steel-El,SY-cls,SparseY-cluster,Hybrid,Set A,Traditional-best,RF,36.77544995114857,62.20640835979533,135,1,True,6.0,False
+Steel__steel__El,Steel-El,SY-sgl,SparseY-single,Hybrid,Set A,BERT-best,MatSciBERT,34.06671997777778,57.02038740567792,135,1,True,3.0,False
+Steel__steel__El,Steel-El,SY-sgl,SparseY-single,Hybrid,Set A,GPT-5.4,GPT-5.4,30.461111111111112,51.19699865117099,135,1,True,1.0,True
+Steel__steel__El,Steel-El,SY-sgl,SparseY-single,Hybrid,Set A,LLM-Prop,LLM-Prop,33.14929016254566,56.02360330756016,135,1,True,2.0,False
+Steel__steel__El,Steel-El,SY-sgl,SparseY-single,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,34.74821902522334,58.4141030559904,135,1,True,5.0,False
+Steel__steel__El,Steel-El,SY-sgl,SparseY-single,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,34.63599652325665,58.170210413108045,135,1,True,4.0,False
+Steel__steel__El,Steel-El,SY-sgl,SparseY-single,Hybrid,Set A,Traditional-best,LightGBM,34.87165184495531,58.47556131201894,135,1,True,6.0,False
+Steel__steel__UTS_MPa,Steel-UTS,LOCO,LOCO,Hybrid,Set A,BERT-best,SciBERT,604.8091131703704,37.861386168174256,675,5,True,3.0,False
+Steel__steel__UTS_MPa,Steel-UTS,LOCO,LOCO,Hybrid,Set A,GPT-5.4,GPT-5.4,390.58962962962966,24.401771927088262,675,5,True,1.0,True
+Steel__steel__UTS_MPa,Steel-UTS,LOCO,LOCO,Hybrid,Set A,LLM-Prop,LLM-Prop,660.3316554542824,41.37217250760268,675,5,True,6.0,False
+Steel__steel__UTS_MPa,Steel-UTS,LOCO,LOCO,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,637.9000782154225,39.92588084735781,675,5,True,4.0,False
+Steel__steel__UTS_MPa,Steel-UTS,LOCO,LOCO,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,637.9314898907696,39.843895125027856,675,5,True,5.0,False
+Steel__steel__UTS_MPa,Steel-UTS,LOCO,LOCO,Hybrid,Set A,Traditional-best,MLP,581.6943404444444,36.394446676367444,675,5,True,2.0,False
+Steel__steel__UTS_MPa,Steel-UTS,RandCV,Random-CV,Hybrid,Set A,BERT-best,SciBERT,607.3721180888889,37.91337324247039,675,5,True,2.0,False
+Steel__steel__UTS_MPa,Steel-UTS,RandCV,Random-CV,Hybrid,Set A,GPT-5.4,GPT-5.4,436.84,27.51896291154544,675,5,True,1.0,True
+Steel__steel__UTS_MPa,Steel-UTS,RandCV,Random-CV,Hybrid,Set A,LLM-Prop,LLM-Prop,628.6813770435474,39.240595935084464,675,5,True,4.0,False
+Steel__steel__UTS_MPa,Steel-UTS,RandCV,Random-CV,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,634.2567780671296,39.69466456445135,675,5,True,6.0,False
+Steel__steel__UTS_MPa,Steel-UTS,RandCV,Random-CV,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,630.6429535138166,39.390452645799705,675,5,True,5.0,False
+Steel__steel__UTS_MPa,Steel-UTS,RandCV,Random-CV,Hybrid,Set A,Traditional-best,XGB,618.9350571407407,38.6950445623769,675,5,True,3.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SX-cls,SparseX-cluster,Hybrid,Set A,BERT-best,MatSciBERT,593.4631145185185,37.01233450542319,135,1,True,2.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SX-cls,SparseX-cluster,Hybrid,Set A,GPT-5.4,GPT-5.4,397.1348148148148,24.735022542682,135,1,True,1.0,True
+Steel__steel__UTS_MPa,Steel-UTS,SX-cls,SparseX-cluster,Hybrid,Set A,LLM-Prop,LLM-Prop,606.9944290726273,37.80492197541545,135,1,True,4.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SX-cls,SparseX-cluster,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,627.9997765661169,39.20813359251166,135,1,True,6.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SX-cls,SparseX-cluster,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,613.3130288809317,38.22141433293568,135,1,True,5.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SX-cls,SparseX-cluster,Hybrid,Set A,Traditional-best,MLP,601.4870534814814,37.419238261890875,135,1,True,3.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SX-sgl,SparseX-single,Hybrid,Set A,BERT-best,SteelBERT,596.3706219259259,37.65783948847634,135,1,True,2.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SX-sgl,SparseX-single,Hybrid,Set A,GPT-5.4,GPT-5.4,397.0459259259259,24.840742641026335,135,1,True,1.0,True
+Steel__steel__UTS_MPa,Steel-UTS,SX-sgl,SparseX-single,Hybrid,Set A,LLM-Prop,LLM-Prop,619.3580724645544,38.770241210184544,135,1,True,4.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SX-sgl,SparseX-single,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,628.415666051794,39.31722012343911,135,1,True,6.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SX-sgl,SparseX-single,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,623.160552662037,38.87671422373787,135,1,True,5.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SX-sgl,SparseX-single,Hybrid,Set A,Traditional-best,XGB,609.2241982222222,38.1392601595197,135,1,True,3.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SY-cls,SparseY-cluster,Hybrid,Set A,BERT-best,MatSciBERT,605.3565127407408,37.94589276319355,135,1,True,3.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SY-cls,SparseY-cluster,Hybrid,Set A,GPT-5.4,GPT-5.4,391.0533333333333,24.436470802980857,135,1,True,1.0,True
+Steel__steel__UTS_MPa,Steel-UTS,SY-cls,SparseY-cluster,Hybrid,Set A,LLM-Prop,LLM-Prop,703.2471568919995,44.20682487106957,135,1,True,6.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SY-cls,SparseY-cluster,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,635.4481127929687,39.71888373883515,135,1,True,5.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SY-cls,SparseY-cluster,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,631.2488180881077,39.36020818713125,135,1,True,4.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SY-cls,SparseY-cluster,Hybrid,Set A,Traditional-best,MLP,588.5182170370371,36.82155358878243,135,1,True,2.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SY-sgl,SparseY-single,Hybrid,Set A,BERT-best,SteelBERT,591.2797743703703,37.28537072430163,135,1,True,2.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SY-sgl,SparseY-single,Hybrid,Set A,GPT-5.4,GPT-5.4,399.8459259259259,24.966756311272288,135,1,True,1.0,True
+Steel__steel__UTS_MPa,Steel-UTS,SY-sgl,SparseY-single,Hybrid,Set A,LLM-Prop,LLM-Prop,675.2665321632668,42.30162391665375,135,1,True,6.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SY-sgl,SparseY-single,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,631.9778228985822,39.526971976002976,135,1,True,5.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SY-sgl,SparseY-single,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,629.8839205367476,39.27003631245713,135,1,True,4.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SY-sgl,SparseY-single,Hybrid,Set A,Traditional-best,MLP,605.0471271111112,37.88351150476496,135,1,True,3.0,False
+Ti__titanium__El,Ti-El,LOCO,LOCO,Hybrid,Set A,BERT-best,SteelBERT,13.82481442,48.67296165800111,235,5,True,1.0,True
+Ti__titanium__El,Ti-El,LOCO,LOCO,Hybrid,Set A,GPT-5.4,GPT-5.4,13.866702127659575,48.85270823089493,235,5,True,2.0,False
+Ti__titanium__El,Ti-El,LOCO,LOCO,Hybrid,Set A,LLM-Prop,LLM-Prop,16.738432484484733,59.318206608369174,235,5,True,6.0,False
+Ti__titanium__El,Ti-El,LOCO,LOCO,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,14.24451540250981,50.175190360984125,235,5,True,4.0,False
+Ti__titanium__El,Ti-El,LOCO,LOCO,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,14.342465140200675,50.599914192305235,235,5,True,5.0,False
+Ti__titanium__El,Ti-El,LOCO,LOCO,Hybrid,Set A,Traditional-best,CatBoost,14.10770848700332,49.69462986284963,235,5,True,3.0,False
+Ti__titanium__El,Ti-El,RandCV,Random-CV,Hybrid,Set A,BERT-best,SteelBERT,13.278296474893617,46.40638717015197,235,5,True,3.0,False
+Ti__titanium__El,Ti-El,RandCV,Random-CV,Hybrid,Set A,GPT-5.4,GPT-5.4,13.056829787234042,45.5734863205551,235,5,True,2.0,False
+Ti__titanium__El,Ti-El,RandCV,Random-CV,Hybrid,Set A,LLM-Prop,LLM-Prop,14.956504606693349,52.72417167711836,235,5,True,6.0,False
+Ti__titanium__El,Ti-El,RandCV,Random-CV,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,14.066527311588855,49.51822472560098,235,5,True,4.0,False
+Ti__titanium__El,Ti-El,RandCV,Random-CV,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,14.15196675466984,49.95317456302516,235,5,True,5.0,False
+Ti__titanium__El,Ti-El,RandCV,Random-CV,Hybrid,Set A,Traditional-best,MLP,12.650554145765957,44.51340458117359,235,5,True,1.0,True
+Ti__titanium__El,Ti-El,SX-cls,SparseX-cluster,Hybrid,Set A,BERT-best,SciBERT,13.666941417021276,48.29067510852755,47,1,True,5.0,False
+Ti__titanium__El,Ti-El,SX-cls,SparseX-cluster,Hybrid,Set A,GPT-5.4,GPT-5.4,12.84291489361702,45.34655947504902,47,1,True,1.0,True
+Ti__titanium__El,Ti-El,SX-cls,SparseX-cluster,Hybrid,Set A,LLM-Prop,LLM-Prop,14.230748937485066,49.427307255256764,47,1,True,6.0,False
+Ti__titanium__El,Ti-El,SX-cls,SparseX-cluster,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,13.59442282660464,48.01481914179894,47,1,True,4.0,False
+Ti__titanium__El,Ti-El,SX-cls,SparseX-cluster,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,13.421943019542288,47.33985550896585,47,1,True,3.0,False
+Ti__titanium__El,Ti-El,SX-cls,SparseX-cluster,Hybrid,Set A,Traditional-best,XGB,13.161710961702129,46.10401456163109,47,1,True,2.0,False
+Ti__titanium__El,Ti-El,SX-sgl,SparseX-single,Hybrid,Set A,BERT-best,MatSciBERT,14.261654655319148,50.06659238745939,47,1,True,5.0,False
+Ti__titanium__El,Ti-El,SX-sgl,SparseX-single,Hybrid,Set A,GPT-5.4,GPT-5.4,12.768446808510637,44.97349502173849,47,1,True,1.0,True
+Ti__titanium__El,Ti-El,SX-sgl,SparseX-single,Hybrid,Set A,LLM-Prop,LLM-Prop,14.484704616221975,51.010854426596886,47,1,True,6.0,False
+Ti__titanium__El,Ti-El,SX-sgl,SparseX-single,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,13.683356958998012,48.29281261797641,47,1,True,3.0,False
+Ti__titanium__El,Ti-El,SX-sgl,SparseX-single,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,13.761482060452725,48.5454467485979,47,1,True,4.0,False
+Ti__titanium__El,Ti-El,SX-sgl,SparseX-single,Hybrid,Set A,Traditional-best,CatBoost,13.450387978724592,47.53424570428972,47,1,True,2.0,False
+Ti__titanium__El,Ti-El,SY-cls,SparseY-cluster,Hybrid,Set A,BERT-best,SciBERT,15.61790444893617,55.47652740009241,47,1,True,6.0,False
+Ti__titanium__El,Ti-El,SY-cls,SparseY-cluster,Hybrid,Set A,GPT-5.4,GPT-5.4,13.528021276595744,47.88533777636381,47,1,True,1.0,True
+Ti__titanium__El,Ti-El,SY-cls,SparseY-cluster,Hybrid,Set A,LLM-Prop,LLM-Prop,15.466960785236765,54.52407416715403,47,1,True,5.0,False
+Ti__titanium__El,Ti-El,SY-cls,SparseY-cluster,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,15.39064189143891,54.68574868849426,47,1,True,4.0,False
+Ti__titanium__El,Ti-El,SY-cls,SparseY-cluster,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,15.158461869260098,53.984867474991,47,1,True,3.0,False
+Ti__titanium__El,Ti-El,SY-cls,SparseY-cluster,Hybrid,Set A,Traditional-best,LightGBM,15.154015377362297,53.80350093916401,47,1,True,2.0,False
+Ti__titanium__El,Ti-El,SY-sgl,SparseY-single,Hybrid,Set A,BERT-best,SteelBERT,13.745823521276595,48.054452150414576,47,1,True,4.0,False
+Ti__titanium__El,Ti-El,SY-sgl,SparseY-single,Hybrid,Set A,GPT-5.4,GPT-5.4,12.621638297872341,44.4039322890868,47,1,True,1.0,True
+Ti__titanium__El,Ti-El,SY-sgl,SparseY-single,Hybrid,Set A,LLM-Prop,LLM-Prop,16.19552650857479,57.67887019767132,47,1,True,6.0,False
+Ti__titanium__El,Ti-El,SY-sgl,SparseY-single,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,13.565040770226338,47.801274416625084,47,1,True,2.0,False
+Ti__titanium__El,Ti-El,SY-sgl,SparseY-single,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,13.845315125891503,48.73505533190891,47,1,True,5.0,False
+Ti__titanium__El,Ti-El,SY-sgl,SparseY-single,Hybrid,Set A,Traditional-best,CatBoost,13.60481585919791,47.62304246735632,47,1,True,3.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,LOCO,LOCO,Hybrid,Set A,BERT-best,MatSciBERT,271.04675872340425,18.82261815934933,235,5,True,5.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,LOCO,LOCO,Hybrid,Set A,GPT-5.4,GPT-5.4,220.01,15.23240817993828,235,5,True,1.0,True
+Ti__titanium__UTS_MPa,Ti-UTS,LOCO,LOCO,Hybrid,Set A,LLM-Prop,LLM-Prop,259.00553004488035,17.98255362473456,235,5,True,4.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,LOCO,LOCO,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,255.3752877223238,17.723562103050497,235,5,True,2.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,LOCO,LOCO,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,276.501636988863,19.219884134708987,235,5,True,6.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,LOCO,LOCO,Hybrid,Set A,Traditional-best,MLP,256.73495851063825,17.80421383455597,235,5,True,3.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,RandCV,Random-CV,Hybrid,Set A,BERT-best,MatSciBERT,206.09019140425528,14.244009937259278,235,5,True,3.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,RandCV,Random-CV,Hybrid,Set A,GPT-5.4,GPT-5.4,189.15723404255317,13.025440039588577,235,5,True,1.0,True
+Ti__titanium__UTS_MPa,Ti-UTS,RandCV,Random-CV,Hybrid,Set A,LLM-Prop,LLM-Prop,225.33657070728057,15.60144250104137,235,5,True,4.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,RandCV,Random-CV,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,229.33105437583112,15.888898094908532,235,5,True,5.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,RandCV,Random-CV,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,239.87825714760638,16.62745071315031,235,5,True,6.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,RandCV,Random-CV,Hybrid,Set A,Traditional-best,CatBoost,192.9946834736548,13.310381900520992,235,5,True,2.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SX-cls,SparseX-cluster,Hybrid,Set A,BERT-best,SciBERT,200.06422255319148,13.903363070953054,47,1,True,3.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SX-cls,SparseX-cluster,Hybrid,Set A,GPT-5.4,GPT-5.4,175.03382978723405,12.069759404495402,47,1,True,2.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SX-cls,SparseX-cluster,Hybrid,Set A,LLM-Prop,LLM-Prop,244.47509635762967,16.79785685389909,47,1,True,6.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SX-cls,SparseX-cluster,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,218.49119867852394,15.109489119580523,47,1,True,4.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SX-cls,SparseX-cluster,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,232.63042896027258,16.09838024396671,47,1,True,5.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SX-cls,SparseX-cluster,Hybrid,Set A,Traditional-best,MLP,174.3024723404255,12.05138128190709,47,1,True,1.0,True
+Ti__titanium__UTS_MPa,Ti-UTS,SX-sgl,SparseX-single,Hybrid,Set A,BERT-best,SciBERT,231.36450212765956,16.101216691791457,47,1,True,4.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SX-sgl,SparseX-single,Hybrid,Set A,GPT-5.4,GPT-5.4,182.14446808510635,12.5170570406898,47,1,True,1.0,True
+Ti__titanium__UTS_MPa,Ti-UTS,SX-sgl,SparseX-single,Hybrid,Set A,LLM-Prop,LLM-Prop,390.30101240442156,27.21845553442469,47,1,True,6.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SX-sgl,SparseX-single,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,220.9363059965093,15.272572395643245,47,1,True,3.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SX-sgl,SparseX-single,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,240.2080526928191,16.631204034611965,47,1,True,5.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SX-sgl,SparseX-single,Hybrid,Set A,Traditional-best,LightGBM,193.779923040209,13.45746161486929,47,1,True,2.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SY-cls,SparseY-cluster,Hybrid,Set A,BERT-best,MatSciBERT,216.47726808510635,14.976742272780964,47,1,True,3.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SY-cls,SparseY-cluster,Hybrid,Set A,GPT-5.4,GPT-5.4,212.94872340425533,14.820258748014004,47,1,True,2.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SY-cls,SparseY-cluster,Hybrid,Set A,LLM-Prop,LLM-Prop,228.52186357214094,15.839335790942673,47,1,True,4.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SY-cls,SparseY-cluster,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,232.25988322805853,16.10008025067934,47,1,True,5.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SY-cls,SparseY-cluster,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,254.4784747963763,17.710500608224937,47,1,True,6.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SY-cls,SparseY-cluster,Hybrid,Set A,Traditional-best,CatBoost,210.31498176033648,14.629224076543412,47,1,True,1.0,True
+Ti__titanium__UTS_MPa,Ti-UTS,SY-sgl,SparseY-single,Hybrid,Set A,BERT-best,SteelBERT,240.30203404255317,16.616856893919714,47,1,True,5.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SY-sgl,SparseY-single,Hybrid,Set A,GPT-5.4,GPT-5.4,192.1168085106383,13.208838518436943,47,1,True,1.0,True
+Ti__titanium__UTS_MPa,Ti-UTS,SY-sgl,SparseY-single,Hybrid,Set A,LLM-Prop,LLM-Prop,226.27032730427194,15.713811331125337,47,1,True,4.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SY-sgl,SparseY-single,Hybrid,Set A,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,220.69119140625,15.272617658064126,47,1,True,3.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SY-sgl,SparseY-single,Hybrid,Set A,TabPFN Text,TabPFN-2.5-Plus-Text,249.19751698595414,17.313232673011253,47,1,True,6.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SY-sgl,SparseY-single,Hybrid,Set A,Traditional-best,LightGBM,203.75838758267113,14.199758486658533,47,1,True,2.0,False
+Al__aluminum__UTS_MPa,Al-UTS,LOCO,LOCO,Hybrid,Set B,BERT-best,MatSciBERT,65.77605848631579,26.83923546192248,665,5,True,5.0,False
+Al__aluminum__UTS_MPa,Al-UTS,LOCO,LOCO,Hybrid,Set B,GPT-5.4,GPT-5.4,53.047109774436095,25.723419996259633,665,5,True,1.0,True
+Al__aluminum__UTS_MPa,Al-UTS,LOCO,LOCO,Hybrid,Set B,LLM-Prop,LLM-Prop,70.69112312488986,28.162483343714733,665,5,True,6.0,False
+Al__aluminum__UTS_MPa,Al-UTS,LOCO,LOCO,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,59.97992202552279,26.246525562762542,665,5,True,3.0,False
+Al__aluminum__UTS_MPa,Al-UTS,LOCO,LOCO,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,62.05804392787388,25.798289799128522,665,5,True,4.0,False
+Al__aluminum__UTS_MPa,Al-UTS,LOCO,LOCO,Hybrid,Set B,Traditional-best,XGB,56.68921686225564,26.250671577242773,665,5,True,2.0,False
+Al__aluminum__UTS_MPa,Al-UTS,RandCV,Random-CV,Hybrid,Set B,BERT-best,SteelBERT,37.253044119849626,21.179621677095763,665,5,True,5.0,False
+Al__aluminum__UTS_MPa,Al-UTS,RandCV,Random-CV,Hybrid,Set B,GPT-5.4,GPT-5.4,30.755515789473687,19.71139552087043,665,5,True,4.0,False
+Al__aluminum__UTS_MPa,Al-UTS,RandCV,Random-CV,Hybrid,Set B,LLM-Prop,LLM-Prop,42.44013307040795,23.129312685127182,665,5,True,6.0,False
+Al__aluminum__UTS_MPa,Al-UTS,RandCV,Random-CV,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,28.90379835884266,19.334156313410794,665,5,True,1.0,True
+Al__aluminum__UTS_MPa,Al-UTS,RandCV,Random-CV,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,29.991744360168,19.717728517592484,665,5,True,3.0,False
+Al__aluminum__UTS_MPa,Al-UTS,RandCV,Random-CV,Hybrid,Set B,Traditional-best,CatBoost,29.21421167183712,19.26480175193783,665,5,True,2.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SX-cls,SparseX-cluster,Hybrid,Set B,BERT-best,MatSciBERT,43.34048099999999,9.030000415563022,30,1,True,5.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SX-cls,SparseX-cluster,Hybrid,Set B,GPT-5.4,GPT-5.4,48.18696666666666,9.415183170165973,30,1,True,6.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SX-cls,SparseX-cluster,Hybrid,Set B,LLM-Prop,LLM-Prop,40.9232421875,8.883514823929891,30,1,True,4.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SX-cls,SparseX-cluster,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,33.14584870605469,6.985959241765246,30,1,True,1.0,True
+Al__aluminum__UTS_MPa,Al-UTS,SX-cls,SparseX-cluster,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,34.3740978108724,7.479401566969065,30,1,True,2.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SX-cls,SparseX-cluster,Hybrid,Set B,Traditional-best,CatBoost,37.931256801084274,8.253081131245658,30,1,True,3.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SX-sgl,SparseX-single,Hybrid,Set B,BERT-best,SciBERT,44.228342,7.086249876990752,5,1,True,2.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SX-sgl,SparseX-single,Hybrid,Set B,GPT-5.4,GPT-5.4,57.701800000000006,9.79827499613376,5,1,True,5.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SX-sgl,SparseX-single,Hybrid,Set B,LLM-Prop,LLM-Prop,66.27990112304687,11.244167002032798,5,1,True,6.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SX-sgl,SparseX-single,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,49.42046455078124,8.492254050827139,5,1,True,3.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SX-sgl,SparseX-single,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,49.92078193359375,8.452090579780645,5,1,True,4.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SX-sgl,SparseX-single,Hybrid,Set B,Traditional-best,XGB,41.87221600000002,7.304461615669,5,1,True,1.0,True
+Al__aluminum__UTS_MPa,Al-UTS,SY-cls,SparseY-cluster,Hybrid,Set B,BERT-best,SciBERT,64.10979413333332,281.63508631630737,30,1,True,2.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SY-cls,SparseY-cluster,Hybrid,Set B,GPT-5.4,GPT-5.4,67.44,322.07561976189646,30,1,True,5.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SY-cls,SparseY-cluster,Hybrid,Set B,LLM-Prop,LLM-Prop,100.76936492919921,353.75954187793565,30,1,True,6.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SY-cls,SparseY-cluster,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,61.88059295654297,319.505714548788,30,1,True,1.0,True
+Al__aluminum__UTS_MPa,Al-UTS,SY-cls,SparseY-cluster,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,66.80676737467448,319.2570786564482,30,1,True,4.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SY-cls,SparseY-cluster,Hybrid,Set B,Traditional-best,XGB,65.04981813333332,329.2710513207607,30,1,True,3.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SY-sgl,SparseY-single,Hybrid,Set B,BERT-best,SciBERT,163.97002532000002,1711.107375084778,5,1,True,4.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SY-sgl,SparseY-single,Hybrid,Set B,GPT-5.4,GPT-5.4,165.24,1824.2655987396945,5,1,True,5.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SY-sgl,SparseY-single,Hybrid,Set B,LLM-Prop,LLM-Prop,242.89256286621094,1825.0970031923857,5,1,True,6.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SY-sgl,SparseY-single,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,162.96649536132813,1792.8513182929917,5,1,True,2.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SY-sgl,SparseY-single,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,162.96883605957032,1812.9726514872084,5,1,True,3.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SY-sgl,SparseY-single,Hybrid,Set B,Traditional-best,MLP,134.90187132,1307.4354376495567,5,1,True,1.0,True
+HEA__hea__El,HEA-El,LOCO,LOCO,Hybrid,Set B,BERT-best,SciBERT,14.621707421374046,103.86144901482565,393,5,True,6.0,False
+HEA__hea__El,HEA-El,LOCO,LOCO,Hybrid,Set B,GPT-5.4,GPT-5.4,10.919872773536897,63.31178709282533,393,5,True,1.0,True
+HEA__hea__El,HEA-El,LOCO,LOCO,Hybrid,Set B,LLM-Prop,LLM-Prop,13.337841853537329,97.57462407923533,393,5,True,5.0,False
+HEA__hea__El,HEA-El,LOCO,LOCO,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,12.209965548527453,93.10678795513932,393,5,True,4.0,False
+HEA__hea__El,HEA-El,LOCO,LOCO,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,11.802181622357162,90.25698631468578,393,5,True,3.0,False
+HEA__hea__El,HEA-El,LOCO,LOCO,Hybrid,Set B,Traditional-best,CatBoost,11.487601912028843,83.83862741491295,393,5,True,2.0,False
+HEA__hea__El,HEA-El,RandCV,Random-CV,Hybrid,Set B,BERT-best,SteelBERT,8.54797333129771,55.29068899564752,393,5,True,5.0,False
+HEA__hea__El,HEA-El,RandCV,Random-CV,Hybrid,Set B,GPT-5.4,GPT-5.4,7.558651399491095,47.682950487778974,393,5,True,3.0,False
+HEA__hea__El,HEA-El,RandCV,Random-CV,Hybrid,Set B,LLM-Prop,LLM-Prop,9.696815177077859,72.88781384121035,393,5,True,6.0,False
+HEA__hea__El,HEA-El,RandCV,Random-CV,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,7.051740517507072,46.527725541590435,393,5,True,1.0,True
+HEA__hea__El,HEA-El,RandCV,Random-CV,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,7.9891978062442845,60.51563563462451,393,5,True,4.0,False
+HEA__hea__El,HEA-El,RandCV,Random-CV,Hybrid,Set B,Traditional-best,CatBoost,7.240090406429079,46.33914319973576,393,5,True,2.0,False
+HEA__hea__El,HEA-El,SX-cls,SparseX-cluster,Hybrid,Set B,BERT-best,SteelBERT,12.464547128571427,57.002736068808005,28,1,True,4.0,False
+HEA__hea__El,HEA-El,SX-cls,SparseX-cluster,Hybrid,Set B,GPT-5.4,GPT-5.4,14.846428571428572,76.05453303386695,28,1,True,6.0,False
+HEA__hea__El,HEA-El,SX-cls,SparseX-cluster,Hybrid,Set B,LLM-Prop,LLM-Prop,13.263119476182121,72.1915237296276,28,1,True,5.0,False
+HEA__hea__El,HEA-El,SX-cls,SparseX-cluster,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,12.296666526794434,73.8457082396086,28,1,True,3.0,False
+HEA__hea__El,HEA-El,SX-cls,SparseX-cluster,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,11.697550746372768,65.07976804889152,28,1,True,1.0,True
+HEA__hea__El,HEA-El,SX-cls,SparseX-cluster,Hybrid,Set B,Traditional-best,CatBoost,11.869486271263655,66.8981314227385,28,1,True,2.0,False
+HEA__hea__El,HEA-El,SX-sgl,SparseX-single,Hybrid,Set B,BERT-best,SteelBERT,7.5641131999999995,41.38345617538784,5,1,True,2.0,False
+HEA__hea__El,HEA-El,SX-sgl,SparseX-single,Hybrid,Set B,GPT-5.4,GPT-5.4,13.36,58.64647654000051,5,1,True,6.0,False
+HEA__hea__El,HEA-El,SX-sgl,SparseX-single,Hybrid,Set B,LLM-Prop,LLM-Prop,12.309174728393554,36.27684849562401,5,1,True,5.0,False
+HEA__hea__El,HEA-El,SX-sgl,SparseX-single,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,10.365413055419921,49.80461144380608,5,1,True,4.0,False
+HEA__hea__El,HEA-El,SX-sgl,SparseX-single,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,7.064354095458984,36.87386473903786,5,1,True,1.0,True
+HEA__hea__El,HEA-El,SX-sgl,SparseX-single,Hybrid,Set B,Traditional-best,CatBoost,8.081319988200676,41.20202020799951,5,1,True,3.0,False
+HEA__hea__El,HEA-El,SY-cls,SparseY-cluster,Hybrid,Set B,BERT-best,SciBERT,9.761478199999999,144.8171914860314,30,1,True,5.0,False
+HEA__hea__El,HEA-El,SY-cls,SparseY-cluster,Hybrid,Set B,GPT-5.4,GPT-5.4,8.223333333333333,173.58771202941256,30,1,True,4.0,False
+HEA__hea__El,HEA-El,SY-cls,SparseY-cluster,Hybrid,Set B,LLM-Prop,LLM-Prop,15.326068262259163,239.89021642289046,30,1,True,6.0,False
+HEA__hea__El,HEA-El,SY-cls,SparseY-cluster,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,6.512300815582275,136.09380189572894,30,1,True,1.0,True
+HEA__hea__El,HEA-El,SY-cls,SparseY-cluster,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,7.072608477274576,143.82878012024932,30,1,True,2.0,False
+HEA__hea__El,HEA-El,SY-cls,SparseY-cluster,Hybrid,Set B,Traditional-best,XGB,7.8728013,165.47244941063641,30,1,True,3.0,False
+HEA__hea__El,HEA-El,SY-sgl,SparseY-single,Hybrid,Set B,BERT-best,SteelBERT,17.26215104,599.0643449945068,5,1,True,2.0,False
+HEA__hea__El,HEA-El,SY-sgl,SparseY-single,Hybrid,Set B,GPT-5.4,GPT-5.4,18.48,851.6071428571428,5,1,True,5.0,False
+HEA__hea__El,HEA-El,SY-sgl,SparseY-single,Hybrid,Set B,LLM-Prop,LLM-Prop,16.566671299934388,680.2669106514318,5,1,True,1.0,True
+HEA__hea__El,HEA-El,SY-sgl,SparseY-single,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,17.324353523254395,806.1210373469761,5,1,True,3.0,False
+HEA__hea__El,HEA-El,SY-sgl,SparseY-single,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,18.75134880065918,946.100230898176,5,1,True,6.0,False
+HEA__hea__El,HEA-El,SY-sgl,SparseY-single,Hybrid,Set B,Traditional-best,CatBoost,18.149854204159595,802.483584534835,5,1,True,4.0,False
+HEA__hea__UTS_MPa,HEA-UTS,LOCO,LOCO,Hybrid,Set B,BERT-best,SteelBERT,172.7693769923664,32.030420648787974,393,5,True,5.0,False
+HEA__hea__UTS_MPa,HEA-UTS,LOCO,LOCO,Hybrid,Set B,GPT-5.4,GPT-5.4,159.66409669211194,31.104516110671945,393,5,True,3.0,False
+HEA__hea__UTS_MPa,HEA-UTS,LOCO,LOCO,Hybrid,Set B,LLM-Prop,LLM-Prop,173.5548601999841,36.54658874288264,393,5,True,6.0,False
+HEA__hea__UTS_MPa,HEA-UTS,LOCO,LOCO,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,156.6055085610737,33.391375728925304,393,5,True,2.0,False
+HEA__hea__UTS_MPa,HEA-UTS,LOCO,LOCO,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,150.9301929829139,32.26581771842325,393,5,True,1.0,True
+HEA__hea__UTS_MPa,HEA-UTS,LOCO,LOCO,Hybrid,Set B,Traditional-best,XGB,165.78279426463104,33.88283630363432,393,5,True,4.0,False
+HEA__hea__UTS_MPa,HEA-UTS,RandCV,Random-CV,Hybrid,Set B,BERT-best,SteelBERT,122.67935089058523,27.751722606525416,393,5,True,5.0,False
+HEA__hea__UTS_MPa,HEA-UTS,RandCV,Random-CV,Hybrid,Set B,GPT-5.4,GPT-5.4,93.90333333333334,28.856488096392106,393,5,True,2.0,False
+HEA__hea__UTS_MPa,HEA-UTS,RandCV,Random-CV,Hybrid,Set B,LLM-Prop,LLM-Prop,147.60059680890188,29.41868948771501,393,5,True,6.0,False
+HEA__hea__UTS_MPa,HEA-UTS,RandCV,Random-CV,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,89.23965241953921,25.715411834919223,393,5,True,1.0,True
+HEA__hea__UTS_MPa,HEA-UTS,RandCV,Random-CV,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,108.16318731176945,26.111453050242662,393,5,True,4.0,False
+HEA__hea__UTS_MPa,HEA-UTS,RandCV,Random-CV,Hybrid,Set B,Traditional-best,CatBoost,97.77486860777698,27.48031593088528,393,5,True,3.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SX-cls,SparseX-cluster,Hybrid,Set B,BERT-best,MatSciBERT,156.48942066666666,18.646343587717507,30,1,True,5.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SX-cls,SparseX-cluster,Hybrid,Set B,GPT-5.4,GPT-5.4,121.41666666666667,15.948082145572874,30,1,True,2.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SX-cls,SparseX-cluster,Hybrid,Set B,LLM-Prop,LLM-Prop,165.6017842610677,22.15293405709622,30,1,True,6.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SX-cls,SparseX-cluster,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,111.31016031901042,13.718220899320634,30,1,True,1.0,True
+HEA__hea__UTS_MPa,HEA-UTS,SX-cls,SparseX-cluster,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,126.67996012369791,16.440941108538322,30,1,True,3.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SX-cls,SparseX-cluster,Hybrid,Set B,Traditional-best,CatBoost,128.83102625367258,16.29410399483485,30,1,True,4.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SX-sgl,SparseX-single,Hybrid,Set B,BERT-best,MatSciBERT,102.22714000000003,12.100196067058082,5,1,True,5.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SX-sgl,SparseX-single,Hybrid,Set B,GPT-5.4,GPT-5.4,29.3,3.3890983888633612,5,1,True,1.0,True
+HEA__hea__UTS_MPa,HEA-UTS,SX-sgl,SparseX-single,Hybrid,Set B,LLM-Prop,LLM-Prop,131.2690673828125,13.983502509530837,5,1,True,6.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SX-sgl,SparseX-single,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,90.9180419921875,10.187897901706922,5,1,True,3.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SX-sgl,SparseX-single,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,101.67301025390627,11.939389094393732,5,1,True,4.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SX-sgl,SparseX-single,Hybrid,Set B,Traditional-best,MLP,78.43880999999999,8.884706470883016,5,1,True,2.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SY-cls,SparseY-cluster,Hybrid,Set B,BERT-best,SciBERT,210.2442349333333,154.9488091768166,30,1,True,5.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SY-cls,SparseY-cluster,Hybrid,Set B,GPT-5.4,GPT-5.4,163.1,236.4083182300168,30,1,True,1.0,True
+HEA__hea__UTS_MPa,HEA-UTS,SY-cls,SparseY-cluster,Hybrid,Set B,LLM-Prop,LLM-Prop,250.65723673502603,196.20829671691615,30,1,True,6.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SY-cls,SparseY-cluster,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,167.14734497070313,215.18324432598547,30,1,True,2.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SY-cls,SparseY-cluster,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,173.0870157877604,198.02142298912912,30,1,True,3.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SY-cls,SparseY-cluster,Hybrid,Set B,Traditional-best,XGB,178.24065893333332,229.23206634678976,30,1,True,4.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SY-sgl,SparseY-single,Hybrid,Set B,BERT-best,SteelBERT,418.2784078000001,889.434269779202,5,1,True,5.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SY-sgl,SparseY-single,Hybrid,Set B,GPT-5.4,GPT-5.4,339.6,1166.5500930190822,5,1,True,1.0,True
+HEA__hea__UTS_MPa,HEA-UTS,SY-sgl,SparseY-single,Hybrid,Set B,LLM-Prop,LLM-Prop,430.3261352539063,910.2314634621731,5,1,True,6.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SY-sgl,SparseY-single,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,371.312744140625,1120.6460260471486,5,1,True,3.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SY-sgl,SparseY-single,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,368.1783203125,988.419639586465,5,1,True,2.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SY-sgl,SparseY-single,Hybrid,Set B,Traditional-best,XGB,389.15848980000004,1174.017385450532,5,1,True,4.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,LOCO,LOCO,Hybrid,Set B,BERT-best,MatSciBERT,162.79915988,12.82467331414411,250,5,True,6.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,LOCO,LOCO,Hybrid,Set B,GPT-5.4,GPT-5.4,149.10920000000002,11.653899138777184,250,5,True,2.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,LOCO,LOCO,Hybrid,Set B,LLM-Prop,LLM-Prop,153.52841186523438,11.766856444245617,250,5,True,3.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,LOCO,LOCO,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,162.08709267578126,12.783375920550387,250,5,True,5.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,LOCO,LOCO,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,157.57269863281252,12.403706344051518,250,5,True,4.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,LOCO,LOCO,Hybrid,Set B,Traditional-best,CatBoost,146.58987200483554,11.597188357646882,250,5,True,1.0,True
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,RandCV,Random-CV,Hybrid,Set B,BERT-best,SciBERT,101.59856239999999,7.77199577076288,250,5,True,5.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,RandCV,Random-CV,Hybrid,Set B,GPT-5.4,GPT-5.4,80.0056,6.254813904429333,250,5,True,4.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,RandCV,Random-CV,Hybrid,Set B,LLM-Prop,LLM-Prop,123.49874536132812,9.46341201573967,250,5,True,6.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,RandCV,Random-CV,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,71.77067490234376,5.490499430315293,250,5,True,1.0,True
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,RandCV,Random-CV,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,73.43549326171876,5.626683245553069,250,5,True,2.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,RandCV,Random-CV,Hybrid,Set B,Traditional-best,CatBoost,75.53796022111301,5.813568605815629,250,5,True,3.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SX-cls,SparseX-cluster,Hybrid,Set B,BERT-best,MatSciBERT,109.32750333333335,8.028511244545504,30,1,True,4.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SX-cls,SparseX-cluster,Hybrid,Set B,GPT-5.4,GPT-5.4,144.64333333333335,10.279008563610741,30,1,True,6.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SX-cls,SparseX-cluster,Hybrid,Set B,LLM-Prop,LLM-Prop,141.50589192708333,10.508785109118984,30,1,True,5.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SX-cls,SparseX-cluster,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,98.19236572265625,7.038245029732811,30,1,True,1.0,True
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SX-cls,SparseX-cluster,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,100.01733723958334,7.164866774390051,30,1,True,2.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SX-cls,SparseX-cluster,Hybrid,Set B,Traditional-best,LightGBM,107.17209715816122,7.664867281021848,30,1,True,3.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SX-sgl,SparseX-single,Hybrid,Set B,BERT-best,SciBERT,92.76004000000003,6.680120183596118,5,1,True,2.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SX-sgl,SparseX-single,Hybrid,Set B,GPT-5.4,GPT-5.4,112.4,8.741417646282494,5,1,True,5.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SX-sgl,SparseX-single,Hybrid,Set B,LLM-Prop,LLM-Prop,155.2061767578125,11.334683964291917,5,1,True,6.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SX-sgl,SparseX-single,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,96.38360839843753,7.478530023902074,5,1,True,4.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SX-sgl,SparseX-single,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,93.87816406250003,7.068688453984518,5,1,True,3.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SX-sgl,SparseX-single,Hybrid,Set B,Traditional-best,XGB,84.81404000000002,6.209652572629371,5,1,True,1.0,True
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SY-cls,SparseY-cluster,Hybrid,Set B,BERT-best,SciBERT,173.98998,11.940893723002983,28,1,True,5.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SY-cls,SparseY-cluster,Hybrid,Set B,GPT-5.4,GPT-5.4,137.19642857142858,9.82166517912648,28,1,True,3.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SY-cls,SparseY-cluster,Hybrid,Set B,LLM-Prop,LLM-Prop,202.67703247070312,14.533599089119406,28,1,True,6.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SY-cls,SparseY-cluster,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,130.0831045968192,8.805657916481369,28,1,True,1.0,True
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SY-cls,SparseY-cluster,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,135.73703351702008,9.165946666898494,28,1,True,2.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SY-cls,SparseY-cluster,Hybrid,Set B,Traditional-best,CatBoost,154.35762299943744,10.638382650915249,28,1,True,4.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SY-sgl,SparseY-single,Hybrid,Set B,BERT-best,MatSciBERT,258.53026,16.870359247593342,5,1,True,5.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SY-sgl,SparseY-single,Hybrid,Set B,GPT-5.4,GPT-5.4,166.22,11.406029521345351,5,1,True,4.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SY-sgl,SparseY-single,Hybrid,Set B,LLM-Prop,LLM-Prop,336.4517822265625,22.54978550473375,5,1,True,6.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SY-sgl,SparseY-single,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,142.841923828125,9.015400740331698,5,1,True,1.0,True
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SY-sgl,SparseY-single,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,149.7471240234375,9.470619261870192,5,1,True,3.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SY-sgl,SparseY-single,Hybrid,Set B,Traditional-best,MLP,144.34089999999998,9.172477640224889,5,1,True,2.0,False
+Steel__steel__El,Steel-El,LOCO,LOCO,Hybrid,Set B,BERT-best,MatSciBERT,7.098737329151292,45.89899688272616,542,5,True,5.0,False
+Steel__steel__El,Steel-El,LOCO,LOCO,Hybrid,Set B,GPT-5.4,GPT-5.4,6.14619926199262,35.62252393046555,542,5,True,1.0,True
+Steel__steel__El,Steel-El,LOCO,LOCO,Hybrid,Set B,LLM-Prop,LLM-Prop,7.850608043565082,47.05570349689715,542,5,True,6.0,False
+Steel__steel__El,Steel-El,LOCO,LOCO,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,6.9058062849713435,41.333207210505755,542,5,True,4.0,False
+Steel__steel__El,Steel-El,LOCO,LOCO,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,6.772319152979834,41.39475632885993,542,5,True,2.0,False
+Steel__steel__El,Steel-El,LOCO,LOCO,Hybrid,Set B,Traditional-best,CatBoost,6.793313277892047,41.01270399568643,542,5,True,3.0,False
+Steel__steel__El,Steel-El,RandCV,Random-CV,Hybrid,Set B,BERT-best,SteelBERT,4.589170804428044,27.396530177820214,542,5,True,3.0,False
+Steel__steel__El,Steel-El,RandCV,Random-CV,Hybrid,Set B,GPT-5.4,GPT-5.4,3.9411808118081177,22.674085559356577,542,5,True,1.0,True
+Steel__steel__El,Steel-El,RandCV,Random-CV,Hybrid,Set B,LLM-Prop,LLM-Prop,5.702864192068796,35.056434972610006,542,5,True,6.0,False
+Steel__steel__El,Steel-El,RandCV,Random-CV,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,4.718931807275188,29.776164018637186,542,5,True,5.0,False
+Steel__steel__El,Steel-El,RandCV,Random-CV,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,4.291419696068852,25.78136761559506,542,5,True,2.0,False
+Steel__steel__El,Steel-El,RandCV,Random-CV,Hybrid,Set B,Traditional-best,XGB,4.621877760332103,28.667014910180807,542,5,True,4.0,False
+Steel__steel__El,Steel-El,SX-cls,SparseX-cluster,Hybrid,Set B,BERT-best,SteelBERT,4.396136384615385,30.98391455668532,26,1,True,2.0,False
+Steel__steel__El,Steel-El,SX-cls,SparseX-cluster,Hybrid,Set B,GPT-5.4,GPT-5.4,4.307307692307693,31.114199462405658,26,1,True,1.0,True
+Steel__steel__El,Steel-El,SX-cls,SparseX-cluster,Hybrid,Set B,LLM-Prop,LLM-Prop,7.4024841602032,55.24744377116862,26,1,True,6.0,False
+Steel__steel__El,Steel-El,SX-cls,SparseX-cluster,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,5.494883421384372,37.73644260906514,26,1,True,4.0,False
+Steel__steel__El,Steel-El,SX-cls,SparseX-cluster,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,5.631036605834961,39.01592142719672,26,1,True,5.0,False
+Steel__steel__El,Steel-El,SX-cls,SparseX-cluster,Hybrid,Set B,Traditional-best,LightGBM,4.876779738542847,32.88445705002752,26,1,True,3.0,False
+Steel__steel__El,Steel-El,SX-sgl,SparseX-single,Hybrid,Set B,BERT-best,SteelBERT,5.0895981,51.531586095721806,5,1,True,3.0,False
+Steel__steel__El,Steel-El,SX-sgl,SparseX-single,Hybrid,Set B,GPT-5.4,GPT-5.4,3.2119999999999997,28.149889366634607,5,1,True,1.0,True
+Steel__steel__El,Steel-El,SX-sgl,SparseX-single,Hybrid,Set B,LLM-Prop,LLM-Prop,5.702441596984863,55.0767134078774,5,1,True,4.0,False
+Steel__steel__El,Steel-El,SX-sgl,SparseX-single,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,7.091087425231933,66.61259172006069,5,1,True,6.0,False
+Steel__steel__El,Steel-El,SX-sgl,SparseX-single,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,6.120926620483399,57.1335217950067,5,1,True,5.0,False
+Steel__steel__El,Steel-El,SX-sgl,SparseX-single,Hybrid,Set B,Traditional-best,MLP,4.748946599999999,42.975447295946,5,1,True,2.0,False
+Steel__steel__El,Steel-El,SY-cls,SparseY-cluster,Hybrid,Set B,BERT-best,MatSciBERT,8.750386644827588,51.280717291714325,29,1,True,3.0,False
+Steel__steel__El,Steel-El,SY-cls,SparseY-cluster,Hybrid,Set B,GPT-5.4,GPT-5.4,7.491724137931034,41.021559583864544,29,1,True,1.0,True
+Steel__steel__El,Steel-El,SY-cls,SparseY-cluster,Hybrid,Set B,LLM-Prop,LLM-Prop,10.038483981428476,45.23460596319385,29,1,True,6.0,False
+Steel__steel__El,Steel-El,SY-cls,SparseY-cluster,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,9.432139184886012,49.223097186403045,29,1,True,5.0,False
+Steel__steel__El,Steel-El,SY-cls,SparseY-cluster,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,8.614204122609106,40.756870670871876,29,1,True,2.0,False
+Steel__steel__El,Steel-El,SY-cls,SparseY-cluster,Hybrid,Set B,Traditional-best,XGB,9.41903233448276,46.223174189779776,29,1,True,4.0,False
+Steel__steel__El,Steel-El,SY-sgl,SparseY-single,Hybrid,Set B,BERT-best,SteelBERT,11.313442199999999,64.93496443797778,5,1,True,4.0,False
+Steel__steel__El,Steel-El,SY-sgl,SparseY-single,Hybrid,Set B,GPT-5.4,GPT-5.4,8.19,78.59297853670749,5,1,True,1.0,True
+Steel__steel__El,Steel-El,SY-sgl,SparseY-single,Hybrid,Set B,LLM-Prop,LLM-Prop,14.851955795288083,75.69243374137216,5,1,True,6.0,False
+Steel__steel__El,Steel-El,SY-sgl,SparseY-single,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,12.390765686035156,105.52733534952517,5,1,True,5.0,False
+Steel__steel__El,Steel-El,SY-sgl,SparseY-single,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,10.803578872680664,74.61050265255768,5,1,True,3.0,False
+Steel__steel__El,Steel-El,SY-sgl,SparseY-single,Hybrid,Set B,Traditional-best,LightGBM,10.097011063635685,94.35029145725785,5,1,True,2.0,False
+Steel__steel__UTS_MPa,Steel-UTS,LOCO,LOCO,Hybrid,Set B,BERT-best,SteelBERT,175.5365116605166,26.668072451647546,542,5,True,4.0,False
+Steel__steel__UTS_MPa,Steel-UTS,LOCO,LOCO,Hybrid,Set B,GPT-5.4,GPT-5.4,143.56529520295203,19.41679667574041,542,5,True,1.0,True
+Steel__steel__UTS_MPa,Steel-UTS,LOCO,LOCO,Hybrid,Set B,LLM-Prop,LLM-Prop,191.17058993969457,25.99832038519644,542,5,True,6.0,False
+Steel__steel__UTS_MPa,Steel-UTS,LOCO,LOCO,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,181.06090723016604,26.295769236698458,542,5,True,5.0,False
+Steel__steel__UTS_MPa,Steel-UTS,LOCO,LOCO,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,164.34081659633736,22.978602737983913,542,5,True,2.0,False
+Steel__steel__UTS_MPa,Steel-UTS,LOCO,LOCO,Hybrid,Set B,Traditional-best,LightGBM,168.56001664748266,24.086899065394967,542,5,True,3.0,False
+Steel__steel__UTS_MPa,Steel-UTS,RandCV,Random-CV,Hybrid,Set B,BERT-best,MatSciBERT,89.84938741697418,11.620187727763778,542,5,True,5.0,False
+Steel__steel__UTS_MPa,Steel-UTS,RandCV,Random-CV,Hybrid,Set B,GPT-5.4,GPT-5.4,67.51924354243542,8.796675588181458,542,5,True,1.0,True
+Steel__steel__UTS_MPa,Steel-UTS,RandCV,Random-CV,Hybrid,Set B,LLM-Prop,LLM-Prop,95.10125608549787,12.435207438792466,542,5,True,6.0,False
+Steel__steel__UTS_MPa,Steel-UTS,RandCV,Random-CV,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,88.07534892965506,11.388471741344732,542,5,True,3.0,False
+Steel__steel__UTS_MPa,Steel-UTS,RandCV,Random-CV,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,73.9447558368528,9.519023035198385,542,5,True,2.0,False
+Steel__steel__UTS_MPa,Steel-UTS,RandCV,Random-CV,Hybrid,Set B,Traditional-best,XGB,89.15590496309963,11.47339584058881,542,5,True,4.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SX-cls,SparseX-cluster,Hybrid,Set B,BERT-best,SciBERT,145.96400566666668,20.86242710864121,30,1,True,3.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SX-cls,SparseX-cluster,Hybrid,Set B,GPT-5.4,GPT-5.4,209.09333333333333,29.77628565187845,30,1,True,6.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SX-cls,SparseX-cluster,Hybrid,Set B,LLM-Prop,LLM-Prop,165.71814473470053,22.935521022911065,30,1,True,5.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SX-cls,SparseX-cluster,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,159.95557698567706,22.61208466978927,30,1,True,4.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SX-cls,SparseX-cluster,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,144.0280592854818,20.44739086401734,30,1,True,1.0,True
+Steel__steel__UTS_MPa,Steel-UTS,SX-cls,SparseX-cluster,Hybrid,Set B,Traditional-best,RF,145.3766211579481,22.488697027324903,30,1,True,2.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SX-sgl,SparseX-single,Hybrid,Set B,BERT-best,SteelBERT,103.47675,17.664332857170884,5,1,True,1.0,True
+Steel__steel__UTS_MPa,Steel-UTS,SX-sgl,SparseX-single,Hybrid,Set B,GPT-5.4,GPT-5.4,135.4,19.147228411952057,5,1,True,2.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SX-sgl,SparseX-single,Hybrid,Set B,LLM-Prop,LLM-Prop,145.2989501953125,22.356034044425343,5,1,True,3.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SX-sgl,SparseX-single,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,204.74954833984376,32.227750845278365,5,1,True,6.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SX-sgl,SparseX-single,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,162.91197509765624,26.416680597410807,5,1,True,4.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SX-sgl,SparseX-single,Hybrid,Set B,Traditional-best,CatBoost,168.5926039207566,27.713809777365988,5,1,True,5.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SY-cls,SparseY-cluster,Hybrid,Set B,BERT-best,SciBERT,118.52295000000001,22.849567695656518,29,1,True,5.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SY-cls,SparseY-cluster,Hybrid,Set B,GPT-5.4,GPT-5.4,91.34103448275862,16.307709393909374,29,1,True,1.0,True
+Steel__steel__UTS_MPa,Steel-UTS,SY-cls,SparseY-cluster,Hybrid,Set B,LLM-Prop,LLM-Prop,127.33105889682112,24.23516116512833,29,1,True,6.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SY-cls,SparseY-cluster,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,110.07540628367457,20.542747892183545,29,1,True,4.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SY-cls,SparseY-cluster,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,109.42362241547683,17.228235527889048,29,1,True,3.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SY-cls,SparseY-cluster,Hybrid,Set B,Traditional-best,LightGBM,106.00569350695054,19.151491771902744,29,1,True,2.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SY-sgl,SparseY-single,Hybrid,Set B,BERT-best,SteelBERT,51.381085999999996,7.0373210374550625,5,1,True,2.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SY-sgl,SparseY-single,Hybrid,Set B,GPT-5.4,GPT-5.4,34.7,6.485569471123116,5,1,True,1.0,True
+Steel__steel__UTS_MPa,Steel-UTS,SY-sgl,SparseY-single,Hybrid,Set B,LLM-Prop,LLM-Prop,55.34024658203125,9.964678949818557,5,1,True,3.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SY-sgl,SparseY-single,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,115.36622314453125,26.857117149825037,5,1,True,6.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SY-sgl,SparseY-single,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,71.91831665039064,15.70810514232572,5,1,True,4.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SY-sgl,SparseY-single,Hybrid,Set B,Traditional-best,LightGBM,113.41296386352897,26.97554635315969,5,1,True,5.0,False
+Ti__titanium__El,Ti-El,LOCO,LOCO,Hybrid,Set B,BERT-best,SteelBERT,5.22469426922043,327.2481897267663,186,5,True,5.0,False
+Ti__titanium__El,Ti-El,LOCO,LOCO,Hybrid,Set B,GPT-5.4,GPT-5.4,5.590806451612904,322.74779567289454,186,5,True,6.0,False
+Ti__titanium__El,Ti-El,LOCO,LOCO,Hybrid,Set B,LLM-Prop,LLM-Prop,5.1390973760956715,307.9232504507214,186,5,True,4.0,False
+Ti__titanium__El,Ti-El,LOCO,LOCO,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,4.984858013993951,277.72069750879314,186,5,True,1.0,True
+Ti__titanium__El,Ti-El,LOCO,LOCO,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,5.050843410697034,286.7293444065561,186,5,True,3.0,False
+Ti__titanium__El,Ti-El,LOCO,LOCO,Hybrid,Set B,Traditional-best,RF,4.986970573719708,313.8844879689032,186,5,True,2.0,False
+Ti__titanium__El,Ti-El,RandCV,Random-CV,Hybrid,Set B,BERT-best,SteelBERT,3.8682627985806453,178.31054984878097,186,5,True,5.0,False
+Ti__titanium__El,Ti-El,RandCV,Random-CV,Hybrid,Set B,GPT-5.4,GPT-5.4,3.122365591397849,89.00529236392597,186,5,True,1.0,True
+Ti__titanium__El,Ti-El,RandCV,Random-CV,Hybrid,Set B,LLM-Prop,LLM-Prop,4.566774925437345,187.48335869775622,186,5,True,6.0,False
+Ti__titanium__El,Ti-El,RandCV,Random-CV,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,3.1296944961752944,147.62066001259936,186,5,True,2.0,False
+Ti__titanium__El,Ti-El,RandCV,Random-CV,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,3.364149121699795,159.87700628368498,186,5,True,4.0,False
+Ti__titanium__El,Ti-El,RandCV,Random-CV,Hybrid,Set B,Traditional-best,CatBoost,3.1650926933448806,118.09599816568668,186,5,True,3.0,False
+Ti__titanium__El,Ti-El,SX-cls,SparseX-cluster,Hybrid,Set B,BERT-best,SteelBERT,5.054995164137931,442.97192328569645,29,1,True,5.0,False
+Ti__titanium__El,Ti-El,SX-cls,SparseX-cluster,Hybrid,Set B,GPT-5.4,GPT-5.4,4.139655172413793,463.4616999119184,29,1,True,2.0,False
+Ti__titanium__El,Ti-El,SX-cls,SparseX-cluster,Hybrid,Set B,LLM-Prop,LLM-Prop,5.832901574157435,470.1033827519892,29,1,True,6.0,False
+Ti__titanium__El,Ti-El,SX-cls,SparseX-cluster,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,4.2005882776194605,583.9413672378755,29,1,True,3.0,False
+Ti__titanium__El,Ti-El,SX-cls,SparseX-cluster,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,4.341218384380998,628.8726551439239,29,1,True,4.0,False
+Ti__titanium__El,Ti-El,SX-cls,SparseX-cluster,Hybrid,Set B,Traditional-best,LightGBM,3.518426610059504,183.00412877409693,29,1,True,1.0,True
+Ti__titanium__El,Ti-El,SX-sgl,SparseX-single,Hybrid,Set B,BERT-best,MatSciBERT,5.764153106,203.5937318506366,5,1,True,3.0,False
+Ti__titanium__El,Ti-El,SX-sgl,SparseX-single,Hybrid,Set B,GPT-5.4,GPT-5.4,8.462,426.2915766976586,5,1,True,6.0,False
+Ti__titanium__El,Ti-El,SX-sgl,SparseX-single,Hybrid,Set B,LLM-Prop,LLM-Prop,5.162444114685059,471.07445444154746,5,1,True,2.0,False
+Ti__titanium__El,Ti-El,SX-sgl,SparseX-single,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,6.582195960998535,418.1475981054049,5,1,True,5.0,False
+Ti__titanium__El,Ti-El,SX-sgl,SparseX-single,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,6.010769954681396,345.51511294693876,5,1,True,4.0,False
+Ti__titanium__El,Ti-El,SX-sgl,SparseX-single,Hybrid,Set B,Traditional-best,RF,4.7186185655290895,376.53504020653685,5,1,True,1.0,True
+Ti__titanium__El,Ti-El,SY-cls,SparseY-cluster,Hybrid,Set B,BERT-best,SteelBERT,6.0366052725333335,445.2662993890865,30,1,True,5.0,False
+Ti__titanium__El,Ti-El,SY-cls,SparseY-cluster,Hybrid,Set B,GPT-5.4,GPT-5.4,5.479,411.1693427563679,30,1,True,1.0,True
+Ti__titanium__El,Ti-El,SY-cls,SparseY-cluster,Hybrid,Set B,LLM-Prop,LLM-Prop,6.445352893819412,391.99157388930354,30,1,True,6.0,False
+Ti__titanium__El,Ti-El,SY-cls,SparseY-cluster,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,5.592495750109355,495.0467165707597,30,1,True,3.0,False
+Ti__titanium__El,Ti-El,SY-cls,SparseY-cluster,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,5.940721949895223,507.4143244264575,30,1,True,4.0,False
+Ti__titanium__El,Ti-El,SY-cls,SparseY-cluster,Hybrid,Set B,Traditional-best,CatBoost,5.525132154442141,473.81971055694885,30,1,True,2.0,False
+Ti__titanium__El,Ti-El,SY-sgl,SparseY-single,Hybrid,Set B,BERT-best,SciBERT,6.31268491,2527.3439965738294,5,1,True,1.0,True
+Ti__titanium__El,Ti-El,SY-sgl,SparseY-single,Hybrid,Set B,GPT-5.4,GPT-5.4,6.965999999999999,1409.927221037669,5,1,True,3.0,False
+Ti__titanium__El,Ti-El,SY-sgl,SparseY-single,Hybrid,Set B,LLM-Prop,LLM-Prop,11.110051189363002,1753.1007893911967,5,1,True,6.0,False
+Ti__titanium__El,Ti-El,SY-sgl,SparseY-single,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,7.80546460723877,2411.2034549808022,5,1,True,4.0,False
+Ti__titanium__El,Ti-El,SY-sgl,SparseY-single,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,8.549649578094483,2153.155544609064,5,1,True,5.0,False
+Ti__titanium__El,Ti-El,SY-sgl,SparseY-single,Hybrid,Set B,Traditional-best,CatBoost,6.881012559484023,1901.0473434810378,5,1,True,2.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,LOCO,LOCO,Hybrid,Set B,BERT-best,MatSciBERT,145.69989645161291,19.514675336476557,186,5,True,1.0,True
+Ti__titanium__UTS_MPa,Ti-UTS,LOCO,LOCO,Hybrid,Set B,GPT-5.4,GPT-5.4,205.09564516129032,29.596059233010262,186,5,True,6.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,LOCO,LOCO,Hybrid,Set B,LLM-Prop,LLM-Prop,180.7079311904087,24.04736592810598,186,5,True,5.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,LOCO,LOCO,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,161.4128835107947,22.95871471956907,186,5,True,3.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,LOCO,LOCO,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,163.0033169391591,22.69798400926617,186,5,True,4.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,LOCO,LOCO,Hybrid,Set B,Traditional-best,RF,156.3680737435081,21.497991143942468,186,5,True,2.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,RandCV,Random-CV,Hybrid,Set B,BERT-best,SteelBERT,99.7444698924731,12.486875762554947,186,5,True,5.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,RandCV,Random-CV,Hybrid,Set B,GPT-5.4,GPT-5.4,85.765,10.586197844167103,186,5,True,3.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,RandCV,Random-CV,Hybrid,Set B,LLM-Prop,LLM-Prop,108.7311770531439,13.441373621512367,186,5,True,6.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,RandCV,Random-CV,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,77.78692500288768,9.483869777781852,186,5,True,1.0,True
+Ti__titanium__UTS_MPa,Ti-UTS,RandCV,Random-CV,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,87.1538924547421,10.642530118123123,186,5,True,4.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,RandCV,Random-CV,Hybrid,Set B,Traditional-best,CatBoost,79.59868251024268,10.047499134266753,186,5,True,2.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SX-cls,SparseX-cluster,Hybrid,Set B,BERT-best,MatSciBERT,148.157351,18.171547733730158,30,1,True,3.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SX-cls,SparseX-cluster,Hybrid,Set B,GPT-5.4,GPT-5.4,153.91366666666667,18.18108508692595,30,1,True,5.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SX-cls,SparseX-cluster,Hybrid,Set B,LLM-Prop,LLM-Prop,183.33714396158854,19.95827961139693,30,1,True,6.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SX-cls,SparseX-cluster,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,139.27647819010414,16.277582399451997,30,1,True,1.0,True
+Ti__titanium__UTS_MPa,Ti-UTS,SX-cls,SparseX-cluster,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,153.89478059895833,17.435001729824748,30,1,True,4.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SX-cls,SparseX-cluster,Hybrid,Set B,Traditional-best,CatBoost,139.7493947216199,16.219237968195678,30,1,True,2.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SX-sgl,SparseX-single,Hybrid,Set B,BERT-best,MatSciBERT,144.88024,17.262827480752286,5,1,True,1.0,True
+Ti__titanium__UTS_MPa,Ti-UTS,SX-sgl,SparseX-single,Hybrid,Set B,GPT-5.4,GPT-5.4,211.72799999999998,23.66439334121035,5,1,True,5.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SX-sgl,SparseX-single,Hybrid,Set B,LLM-Prop,LLM-Prop,245.1398193359375,27.99798526205371,5,1,True,6.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SX-sgl,SparseX-single,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,195.31796582031245,22.15639610171237,5,1,True,4.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SX-sgl,SparseX-single,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,180.78092968749996,20.38729052165832,5,1,True,3.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SX-sgl,SparseX-single,Hybrid,Set B,Traditional-best,MLP,177.127254,19.70688680373466,5,1,True,2.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SY-cls,SparseY-cluster,Hybrid,Set B,BERT-best,SteelBERT,112.02711,12.386512896264382,29,1,True,1.0,True
+Ti__titanium__UTS_MPa,Ti-UTS,SY-cls,SparseY-cluster,Hybrid,Set B,GPT-5.4,GPT-5.4,128.67310344827587,13.584790826213176,29,1,True,3.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SY-cls,SparseY-cluster,Hybrid,Set B,LLM-Prop,LLM-Prop,139.40848199252426,15.17959585211719,29,1,True,6.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SY-cls,SparseY-cluster,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,128.1658597538389,14.993026495995386,29,1,True,2.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SY-cls,SparseY-cluster,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,130.79565257105335,15.137402294900108,29,1,True,4.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SY-cls,SparseY-cluster,Hybrid,Set B,Traditional-best,CatBoost,135.04310961874015,15.14109819662791,29,1,True,5.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SY-sgl,SparseY-single,Hybrid,Set B,BERT-best,MatSciBERT,174.75074999999998,21.376482711690773,5,1,True,4.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SY-sgl,SparseY-single,Hybrid,Set B,GPT-5.4,GPT-5.4,169.22199999999998,17.143717512696156,5,1,True,2.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SY-sgl,SparseY-single,Hybrid,Set B,LLM-Prop,LLM-Prop,171.1826904296875,22.534057275851318,5,1,True,3.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SY-sgl,SparseY-single,Hybrid,Set B,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,166.3227385253906,16.812147908212143,5,1,True,1.0,True
+Ti__titanium__UTS_MPa,Ti-UTS,SY-sgl,SparseY-single,Hybrid,Set B,TabPFN Text,TabPFN-2.5-Plus-Text,206.8101530761719,21.07856283694985,5,1,True,6.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SY-sgl,SparseY-single,Hybrid,Set B,Traditional-best,LightGBM,177.137312050383,18.26695931382178,5,1,True,5.0,False
+Al__aluminum__UTS_MPa,Al-UTS,Extra.,Extrapolation,Pure,Pure Extra.,BERT-best,MatSciBERT,95.89319385542169,12.990471600593871,166,1,True,3.0,False
+Al__aluminum__UTS_MPa,Al-UTS,Extra.,Extrapolation,Pure,Pure Extra.,GPT-5.4,GPT-5.4,87.27560240963855,11.677110023025971,166,1,True,1.0,True
+Al__aluminum__UTS_MPa,Al-UTS,Extra.,Extrapolation,Pure,Pure Extra.,LLM-Prop,LLM-Prop,101.09367756671216,13.511067213488154,166,1,True,6.0,False
+Al__aluminum__UTS_MPa,Al-UTS,Extra.,Extrapolation,Pure,Pure Extra.,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,100.17527804087443,13.432735725173309,166,1,True,5.0,False
+Al__aluminum__UTS_MPa,Al-UTS,Extra.,Extrapolation,Pure,Pure Extra.,TabPFN Text,TabPFN-2.5-Plus-Text,97.4006797698607,13.053518515453208,166,1,True,4.0,False
+Al__aluminum__UTS_MPa,Al-UTS,Extra.,Extrapolation,Pure,Pure Extra.,Traditional-best,CatBoost,92.130561201988,12.341288830975422,166,1,True,2.0,False
+HEA__hea__El,HEA-El,Extra.,Extrapolation,Pure,Pure Extra.,BERT-best,SteelBERT,27.830344714285715,40.19875244577469,98,1,True,4.0,False
+HEA__hea__El,HEA-El,Extra.,Extrapolation,Pure,Pure Extra.,GPT-5.4,GPT-5.4,26.052040816326528,37.516665569849366,98,1,True,1.0,True
+HEA__hea__El,HEA-El,Extra.,Extrapolation,Pure,Pure Extra.,LLM-Prop,LLM-Prop,35.207190961253886,51.06126949541576,98,1,True,6.0,False
+HEA__hea__El,HEA-El,Extra.,Extrapolation,Pure,Pure Extra.,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,26.557093725399096,38.28308169721321,98,1,True,3.0,False
+HEA__hea__El,HEA-El,Extra.,Extrapolation,Pure,Pure Extra.,TabPFN Text,TabPFN-2.5-Plus-Text,29.47824601543193,42.43877892105381,98,1,True,5.0,False
+HEA__hea__El,HEA-El,Extra.,Extrapolation,Pure,Pure Extra.,Traditional-best,CatBoost,26.107885786408996,37.48316258488641,98,1,True,2.0,False
+HEA__hea__UTS_MPa,HEA-UTS,Extra.,Extrapolation,Pure,Pure Extra.,BERT-best,SteelBERT,402.9638235714286,27.335077260683573,98,1,True,4.0,False
+HEA__hea__UTS_MPa,HEA-UTS,Extra.,Extrapolation,Pure,Pure Extra.,GPT-5.4,GPT-5.4,349.5204081632653,23.68775279409438,98,1,True,2.0,False
+HEA__hea__UTS_MPa,HEA-UTS,Extra.,Extrapolation,Pure,Pure Extra.,LLM-Prop,LLM-Prop,503.73947517239316,34.27836132719686,98,1,True,6.0,False
+HEA__hea__UTS_MPa,HEA-UTS,Extra.,Extrapolation,Pure,Pure Extra.,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,382.9174991529815,25.851776381392774,98,1,True,3.0,False
+HEA__hea__UTS_MPa,HEA-UTS,Extra.,Extrapolation,Pure,Pure Extra.,TabPFN Text,TabPFN-2.5-Plus-Text,433.43058496591993,29.318998052513063,98,1,True,5.0,False
+HEA__hea__UTS_MPa,HEA-UTS,Extra.,Extrapolation,Pure,Pure Extra.,Traditional-best,XGB,335.47554755102044,22.715882699040623,98,1,True,1.0,True
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,Extra.,Extrapolation,Pure,Pure Extra.,BERT-best,SciBERT,376.9514016129032,18.635003566314566,62,1,True,1.0,True
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,Extra.,Extrapolation,Pure,Pure Extra.,GPT-5.4,GPT-5.4,397.258064516129,19.6196086877233,62,1,True,2.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,Extra.,Extrapolation,Pure,Pure Extra.,LLM-Prop,LLM-Prop,560.9703881048387,28.304350070416017,62,1,True,6.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,Extra.,Extrapolation,Pure,Pure Extra.,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,422.8917728547127,20.811324879922644,62,1,True,4.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,Extra.,Extrapolation,Pure,Pure Extra.,TabPFN Text,TabPFN-2.5-Plus-Text,429.90944154800906,21.13490401574835,62,1,True,5.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,Extra.,Extrapolation,Pure,Pure Extra.,Traditional-best,MLP,403.1587483870968,19.538376714091868,62,1,True,3.0,False
+Steel__steel__El,Steel-El,Extra.,Extrapolation,Pure,Pure Extra.,BERT-best,MatSciBERT,34.47442266666667,57.73834297195311,135,1,True,5.0,False
+Steel__steel__El,Steel-El,Extra.,Extrapolation,Pure,Pure Extra.,GPT-5.4,GPT-5.4,29.546296296296298,49.58951333346827,135,1,True,1.0,True
+Steel__steel__El,Steel-El,Extra.,Extrapolation,Pure,Pure Extra.,LLM-Prop,LLM-Prop,34.506985106291594,58.17726764909937,135,1,True,6.0,False
+Steel__steel__El,Steel-El,Extra.,Extrapolation,Pure,Pure Extra.,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,34.18786742033782,57.33851234379075,135,1,True,3.0,False
+Steel__steel__El,Steel-El,Extra.,Extrapolation,Pure,Pure Extra.,TabPFN Text,TabPFN-2.5-Plus-Text,33.918378612377026,56.80929637858531,135,1,True,2.0,False
+Steel__steel__El,Steel-El,Extra.,Extrapolation,Pure,Pure Extra.,Traditional-best,LightGBM,34.395289184472105,57.64222462268132,135,1,True,4.0,False
+Steel__steel__UTS_MPa,Steel-UTS,Extra.,Extrapolation,Pure,Pure Extra.,BERT-best,MatSciBERT,582.9892097037036,36.20107066074302,135,1,True,3.0,False
+Steel__steel__UTS_MPa,Steel-UTS,Extra.,Extrapolation,Pure,Pure Extra.,GPT-5.4,GPT-5.4,298.6459259259259,18.75030755182047,135,1,True,1.0,True
+Steel__steel__UTS_MPa,Steel-UTS,Extra.,Extrapolation,Pure,Pure Extra.,LLM-Prop,LLM-Prop,592.8297736273871,36.98485960745033,135,1,True,5.0,False
+Steel__steel__UTS_MPa,Steel-UTS,Extra.,Extrapolation,Pure,Pure Extra.,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,596.1968771701389,37.26292883197834,135,1,True,6.0,False
+Steel__steel__UTS_MPa,Steel-UTS,Extra.,Extrapolation,Pure,Pure Extra.,TabPFN Text,TabPFN-2.5-Plus-Text,574.4730024775752,35.778449072026824,135,1,True,2.0,False
+Steel__steel__UTS_MPa,Steel-UTS,Extra.,Extrapolation,Pure,Pure Extra.,Traditional-best,MLP,586.5949360740741,36.7921825313571,135,1,True,4.0,False
+Ti__titanium__El,Ti-El,Extra.,Extrapolation,Pure,Pure Extra.,BERT-best,SteelBERT,13.187674107446808,46.089896104150746,47,1,True,4.0,False
+Ti__titanium__El,Ti-El,Extra.,Extrapolation,Pure,Pure Extra.,GPT-5.4,GPT-5.4,12.20248936170213,42.73600124861043,47,1,True,1.0,True
+Ti__titanium__El,Ti-El,Extra.,Extrapolation,Pure,Pure Extra.,LLM-Prop,LLM-Prop,17.67214683776206,62.89097365444629,47,1,True,6.0,False
+Ti__titanium__El,Ti-El,Extra.,Extrapolation,Pure,Pure Extra.,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,13.056142456217016,46.079312684180366,47,1,True,3.0,False
+Ti__titanium__El,Ti-El,Extra.,Extrapolation,Pure,Pure Extra.,TabPFN Text,TabPFN-2.5-Plus-Text,12.970709825312838,45.16934557994131,47,1,True,2.0,False
+Ti__titanium__El,Ti-El,Extra.,Extrapolation,Pure,Pure Extra.,Traditional-best,CatBoost,13.584706981968916,47.58829546600961,47,1,True,5.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,Extra.,Extrapolation,Pure,Pure Extra.,BERT-best,MatSciBERT,188.4264914893617,13.12382439895627,47,1,True,3.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,Extra.,Extrapolation,Pure,Pure Extra.,GPT-5.4,GPT-5.4,165.27425531914892,11.412901071701311,47,1,True,1.0,True
+Ti__titanium__UTS_MPa,Ti-UTS,Extra.,Extrapolation,Pure,Pure Extra.,LLM-Prop,LLM-Prop,206.7231302464262,14.330558406536237,47,1,True,4.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,Extra.,Extrapolation,Pure,Pure Extra.,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,226.7347705078125,15.713193641766587,47,1,True,5.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,Extra.,Extrapolation,Pure,Pure Extra.,TabPFN Text,TabPFN-2.5-Plus-Text,234.60841215093086,16.264835134170504,47,1,True,6.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,Extra.,Extrapolation,Pure,Pure Extra.,Traditional-best,LightGBM,183.36586641798974,12.738395261199994,47,1,True,2.0,False
+Al__aluminum__UTS_MPa,Al-UTS,LOCO,LOCO,Pure,Pure LOCO,BERT-best,MatSciBERT,61.573689924187725,22.881093999845206,831,5,True,5.0,False
+Al__aluminum__UTS_MPa,Al-UTS,LOCO,LOCO,Pure,Pure LOCO,GPT-5.4,GPT-5.4,54.03246450060169,21.574113752573417,831,5,True,3.0,False
+Al__aluminum__UTS_MPa,Al-UTS,LOCO,LOCO,Pure,Pure LOCO,LLM-Prop,LLM-Prop,85.1923203634728,32.229955328216846,831,5,True,6.0,False
+Al__aluminum__UTS_MPa,Al-UTS,LOCO,LOCO,Pure,Pure LOCO,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,49.99067681613008,21.836424058775386,831,5,True,1.0,True
+Al__aluminum__UTS_MPa,Al-UTS,LOCO,LOCO,Pure,Pure LOCO,TabPFN Text,TabPFN-2.5-Plus-Text,52.07166110299268,21.645859116448186,831,5,True,2.0,False
+Al__aluminum__UTS_MPa,Al-UTS,LOCO,LOCO,Pure,Pure LOCO,Traditional-best,XGB,55.20948469554754,23.64613119576917,831,5,True,4.0,False
+HEA__hea__El,HEA-El,LOCO,LOCO,Pure,Pure LOCO,BERT-best,SciBERT,17.62906094052953,86.0009683634367,491,5,True,6.0,False
+HEA__hea__El,HEA-El,LOCO,LOCO,Pure,Pure LOCO,GPT-5.4,GPT-5.4,14.477087576374746,72.56996673796799,491,5,True,2.0,False
+HEA__hea__El,HEA-El,LOCO,LOCO,Pure,Pure LOCO,LLM-Prop,LLM-Prop,16.655650068446235,95.98744017067175,491,5,True,5.0,False
+HEA__hea__El,HEA-El,LOCO,LOCO,Pure,Pure LOCO,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,14.721293624598237,81.78478455657236,491,5,True,3.0,False
+HEA__hea__El,HEA-El,LOCO,LOCO,Pure,Pure LOCO,TabPFN Text,TabPFN-2.5-Plus-Text,15.773557794458268,99.62809068066778,491,5,True,4.0,False
+HEA__hea__El,HEA-El,LOCO,LOCO,Pure,Pure LOCO,Traditional-best,CatBoost,14.330860897538937,78.200774529023,491,5,True,1.0,True
+HEA__hea__UTS_MPa,HEA-UTS,LOCO,LOCO,Pure,Pure LOCO,BERT-best,SciBERT,288.856569490835,44.081016279474646,491,5,True,5.0,False
+HEA__hea__UTS_MPa,HEA-UTS,LOCO,LOCO,Pure,Pure LOCO,GPT-5.4,GPT-5.4,199.879816700611,30.908830663939916,491,5,True,1.0,True
+HEA__hea__UTS_MPa,HEA-UTS,LOCO,LOCO,Pure,Pure LOCO,LLM-Prop,LLM-Prop,296.51560647812977,39.69188566287597,491,5,True,6.0,False
+HEA__hea__UTS_MPa,HEA-UTS,LOCO,LOCO,Pure,Pure LOCO,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,202.78702843069786,31.132431823907925,491,5,True,2.0,False
+HEA__hea__UTS_MPa,HEA-UTS,LOCO,LOCO,Pure,Pure LOCO,TabPFN Text,TabPFN-2.5-Plus-Text,223.31539834203156,36.4341362068096,491,5,True,4.0,False
+HEA__hea__UTS_MPa,HEA-UTS,LOCO,LOCO,Pure,Pure LOCO,Traditional-best,CatBoost,202.88572478917888,32.18119227507964,491,5,True,3.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,LOCO,LOCO,Pure,Pure LOCO,BERT-best,SciBERT,226.55278416666667,16.29246774569334,312,5,True,3.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,LOCO,LOCO,Pure,Pure LOCO,GPT-5.4,GPT-5.4,212.17980769230772,15.190866063420867,312,5,True,1.0,True
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,LOCO,LOCO,Pure,Pure LOCO,LLM-Prop,LLM-Prop,275.67643053103717,18.807703622184558,312,5,True,6.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,LOCO,LOCO,Pure,Pure LOCO,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,235.9322690523588,16.63535672941092,312,5,True,4.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,LOCO,LOCO,Pure,Pure LOCO,TabPFN Text,TabPFN-2.5-Plus-Text,257.56934454502203,18.357056735764992,312,5,True,5.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,LOCO,LOCO,Pure,Pure LOCO,Traditional-best,RF,215.10304799854524,14.362003049109745,312,5,True,2.0,False
+Steel__steel__El,Steel-El,LOCO,LOCO,Pure,Pure LOCO,BERT-best,SciBERT,12.614552840915804,49.35503258920093,677,5,True,3.0,False
+Steel__steel__El,Steel-El,LOCO,LOCO,Pure,Pure LOCO,GPT-5.4,GPT-5.4,8.530974889217134,42.11301899518575,677,5,True,1.0,True
+Steel__steel__El,Steel-El,LOCO,LOCO,Pure,Pure LOCO,LLM-Prop,LLM-Prop,22.56751931259516,122.5709545643803,677,5,True,6.0,False
+Steel__steel__El,Steel-El,LOCO,LOCO,Pure,Pure LOCO,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,12.360441675228419,63.809604506910674,677,5,True,2.0,False
+Steel__steel__El,Steel-El,LOCO,LOCO,Pure,Pure LOCO,TabPFN Text,TabPFN-2.5-Plus-Text,14.017062139299806,74.18576340074249,677,5,True,5.0,False
+Steel__steel__El,Steel-El,LOCO,LOCO,Pure,Pure LOCO,Traditional-best,XGB,13.549753023485968,71.29074305425151,677,5,True,4.0,False
+Steel__steel__UTS_MPa,Steel-UTS,LOCO,LOCO,Pure,Pure LOCO,BERT-best,SteelBERT,273.7994560265879,28.852224119454934,677,5,True,4.0,False
+Steel__steel__UTS_MPa,Steel-UTS,LOCO,LOCO,Pure,Pure LOCO,GPT-5.4,GPT-5.4,197.82846381093057,21.318918191062444,677,5,True,1.0,True
+Steel__steel__UTS_MPa,Steel-UTS,LOCO,LOCO,Pure,Pure LOCO,LLM-Prop,LLM-Prop,319.06789372273704,36.06915379364148,677,5,True,6.0,False
+Steel__steel__UTS_MPa,Steel-UTS,LOCO,LOCO,Pure,Pure LOCO,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,267.0045657903088,28.63309156831174,677,5,True,3.0,False
+Steel__steel__UTS_MPa,Steel-UTS,LOCO,LOCO,Pure,Pure LOCO,TabPFN Text,TabPFN-2.5-Plus-Text,277.69426992576973,31.66358562251041,677,5,True,5.0,False
+Steel__steel__UTS_MPa,Steel-UTS,LOCO,LOCO,Pure,Pure LOCO,Traditional-best,LightGBM,263.37911937292967,28.136345733526873,677,5,True,2.0,False
+Ti__titanium__El,Ti-El,LOCO,LOCO,Pure,Pure LOCO,BERT-best,SteelBERT,7.297821149141631,199.3743873773767,233,5,True,1.0,True
+Ti__titanium__El,Ti-El,LOCO,LOCO,Pure,Pure LOCO,GPT-5.4,GPT-5.4,8.543463519313304,362.51420562421754,233,5,True,6.0,False
+Ti__titanium__El,Ti-El,LOCO,LOCO,Pure,Pure LOCO,LLM-Prop,LLM-Prop,7.913470352827991,154.67641600476827,233,5,True,3.0,False
+Ti__titanium__El,Ti-El,LOCO,LOCO,Pure,Pure LOCO,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,7.7967617021487,283.492999553418,233,5,True,2.0,False
+Ti__titanium__El,Ti-El,LOCO,LOCO,Pure,Pure LOCO,TabPFN Text,TabPFN-2.5-Plus-Text,8.210943220785246,338.6214269636018,233,5,True,5.0,False
+Ti__titanium__El,Ti-El,LOCO,LOCO,Pure,Pure LOCO,Traditional-best,RF,8.010085630763264,352.01918622078415,233,5,True,4.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,LOCO,LOCO,Pure,Pure LOCO,BERT-best,MatSciBERT,184.69100798283262,22.99463131173303,233,5,True,5.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,LOCO,LOCO,Pure,Pure LOCO,GPT-5.4,GPT-5.4,204.87476394849784,26.818038126240104,233,5,True,6.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,LOCO,LOCO,Pure,Pure LOCO,LLM-Prop,LLM-Prop,159.67316983595427,19.340768725041546,233,5,True,2.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,LOCO,LOCO,Pure,Pure LOCO,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,172.89421551225522,23.15082397226191,233,5,True,4.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,LOCO,LOCO,Pure,Pure LOCO,TabPFN Text,TabPFN-2.5-Plus-Text,166.001665227669,21.64142632414724,233,5,True,3.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,LOCO,LOCO,Pure,Pure LOCO,Traditional-best,XGB,158.7592177253219,21.117280009606127,233,5,True,1.0,True
+Al__aluminum__UTS_MPa,Al-UTS,RandCV,Random-CV,Pure,Pure RandCV,BERT-best,SteelBERT,41.32821552033695,19.533551305533262,831,5,True,5.0,False
+Al__aluminum__UTS_MPa,Al-UTS,RandCV,Random-CV,Pure,Pure RandCV,GPT-5.4,GPT-5.4,31.15323465703971,16.833451297207105,831,5,True,4.0,False
+Al__aluminum__UTS_MPa,Al-UTS,RandCV,Random-CV,Pure,Pure RandCV,LLM-Prop,LLM-Prop,44.397084756018025,20.26621640679141,831,5,True,6.0,False
+Al__aluminum__UTS_MPa,Al-UTS,RandCV,Random-CV,Pure,Pure RandCV,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,29.28599920092421,15.923387279347835,831,5,True,1.0,True
+Al__aluminum__UTS_MPa,Al-UTS,RandCV,Random-CV,Pure,Pure RandCV,TabPFN Text,TabPFN-2.5-Plus-Text,30.55369603214195,16.774893208722677,831,5,True,2.0,False
+Al__aluminum__UTS_MPa,Al-UTS,RandCV,Random-CV,Pure,Pure RandCV,Traditional-best,CatBoost,30.68377999779543,16.494073257608957,831,5,True,3.0,False
+HEA__hea__El,HEA-El,RandCV,Random-CV,Pure,Pure RandCV,BERT-best,SciBERT,11.783696421995927,61.5292697508782,491,5,True,5.0,False
+HEA__hea__El,HEA-El,RandCV,Random-CV,Pure,Pure RandCV,GPT-5.4,GPT-5.4,8.071384928716904,39.38008763675543,491,5,True,1.0,True
+HEA__hea__El,HEA-El,RandCV,Random-CV,Pure,Pure RandCV,LLM-Prop,LLM-Prop,12.424041634907304,62.31853791992038,491,5,True,6.0,False
+HEA__hea__El,HEA-El,RandCV,Random-CV,Pure,Pure RandCV,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,8.60243981510947,44.26475706308794,491,5,True,2.0,False
+HEA__hea__El,HEA-El,RandCV,Random-CV,Pure,Pure RandCV,TabPFN Text,TabPFN-2.5-Plus-Text,9.690814454880849,57.48919214991264,491,5,True,4.0,False
+HEA__hea__El,HEA-El,RandCV,Random-CV,Pure,Pure RandCV,Traditional-best,CatBoost,8.606631116847009,47.90231785776647,491,5,True,3.0,False
+HEA__hea__UTS_MPa,HEA-UTS,RandCV,Random-CV,Pure,Pure RandCV,BERT-best,SciBERT,164.81900944806517,28.025951396247606,491,5,True,5.0,False
+HEA__hea__UTS_MPa,HEA-UTS,RandCV,Random-CV,Pure,Pure RandCV,GPT-5.4,GPT-5.4,103.23464358452138,24.796608940800763,491,5,True,1.0,True
+HEA__hea__UTS_MPa,HEA-UTS,RandCV,Random-CV,Pure,Pure RandCV,LLM-Prop,LLM-Prop,204.77728569823225,35.41062570528631,491,5,True,6.0,False
+HEA__hea__UTS_MPa,HEA-UTS,RandCV,Random-CV,Pure,Pure RandCV,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,107.25943115482991,23.63036620985014,491,5,True,2.0,False
+HEA__hea__UTS_MPa,HEA-UTS,RandCV,Random-CV,Pure,Pure RandCV,TabPFN Text,TabPFN-2.5-Plus-Text,134.20509501097885,26.274302113863,491,5,True,4.0,False
+HEA__hea__UTS_MPa,HEA-UTS,RandCV,Random-CV,Pure,Pure RandCV,Traditional-best,CatBoost,113.88153362442016,25.708885196986238,491,5,True,3.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,RandCV,Random-CV,Pure,Pure RandCV,BERT-best,MatSciBERT,126.99128141025642,9.273972600253716,312,5,True,5.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,RandCV,Random-CV,Pure,Pure RandCV,GPT-5.4,GPT-5.4,91.50865384615385,6.629337960119502,312,5,True,4.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,RandCV,Random-CV,Pure,Pure RandCV,LLM-Prop,LLM-Prop,184.42838013477814,12.45449165684773,312,5,True,6.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,RandCV,Random-CV,Pure,Pure RandCV,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,76.62588234925882,5.474086270278899,312,5,True,2.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,RandCV,Random-CV,Pure,Pure RandCV,TabPFN Text,TabPFN-2.5-Plus-Text,75.42532904209234,5.372099396491752,312,5,True,1.0,True
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,RandCV,Random-CV,Pure,Pure RandCV,Traditional-best,CatBoost,86.39829033623187,6.136448627475238,312,5,True,3.0,False
+Steel__steel__El,Steel-El,RandCV,Random-CV,Pure,Pure RandCV,BERT-best,SciBERT,7.023535561890695,33.120076288418794,677,5,True,3.0,False
+Steel__steel__El,Steel-El,RandCV,Random-CV,Pure,Pure RandCV,GPT-5.4,GPT-5.4,4.909807976366322,23.16324017470305,677,5,True,1.0,True
+Steel__steel__El,Steel-El,RandCV,Random-CV,Pure,Pure RandCV,LLM-Prop,LLM-Prop,7.819040025882918,37.390957976136136,677,5,True,6.0,False
+Steel__steel__El,Steel-El,RandCV,Random-CV,Pure,Pure RandCV,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,7.170203718047374,35.231099286915025,677,5,True,4.0,False
+Steel__steel__El,Steel-El,RandCV,Random-CV,Pure,Pure RandCV,TabPFN Text,TabPFN-2.5-Plus-Text,5.95235089672545,29.16877810889265,677,5,True,2.0,False
+Steel__steel__El,Steel-El,RandCV,Random-CV,Pure,Pure RandCV,Traditional-best,LightGBM,7.316134420852962,36.591144390859164,677,5,True,5.0,False
+Steel__steel__UTS_MPa,Steel-UTS,RandCV,Random-CV,Pure,Pure RandCV,BERT-best,SciBERT,144.27892392909897,15.373075216267631,677,5,True,5.0,False
+Steel__steel__UTS_MPa,Steel-UTS,RandCV,Random-CV,Pure,Pure RandCV,GPT-5.4,GPT-5.4,80.41186115214181,8.481618080891577,677,5,True,1.0,True
+Steel__steel__UTS_MPa,Steel-UTS,RandCV,Random-CV,Pure,Pure RandCV,LLM-Prop,LLM-Prop,173.34829067303477,18.418321564843477,677,5,True,6.0,False
+Steel__steel__UTS_MPa,Steel-UTS,RandCV,Random-CV,Pure,Pure RandCV,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,131.98298550446594,14.061305662005497,677,5,True,3.0,False
+Steel__steel__UTS_MPa,Steel-UTS,RandCV,Random-CV,Pure,Pure RandCV,TabPFN Text,TabPFN-2.5-Plus-Text,114.94376351067729,12.046093829685834,677,5,True,2.0,False
+Steel__steel__UTS_MPa,Steel-UTS,RandCV,Random-CV,Pure,Pure RandCV,Traditional-best,LightGBM,136.21866719185363,14.68482964468293,677,5,True,4.0,False
+Ti__titanium__El,Ti-El,RandCV,Random-CV,Pure,Pure RandCV,BERT-best,SteelBERT,5.108029567450644,227.41557751166744,233,5,True,5.0,False
+Ti__titanium__El,Ti-El,RandCV,Random-CV,Pure,Pure RandCV,GPT-5.4,GPT-5.4,3.5817038626609445,111.04395591219986,233,5,True,1.0,True
+Ti__titanium__El,Ti-El,RandCV,Random-CV,Pure,Pure RandCV,LLM-Prop,LLM-Prop,6.543769679515914,236.44587165153635,233,5,True,6.0,False
+Ti__titanium__El,Ti-El,RandCV,Random-CV,Pure,Pure RandCV,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,3.9256159353542737,177.38115609435712,233,5,True,3.0,False
+Ti__titanium__El,Ti-El,RandCV,Random-CV,Pure,Pure RandCV,TabPFN Text,TabPFN-2.5-Plus-Text,4.445406782747851,200.47180731525322,233,5,True,4.0,False
+Ti__titanium__El,Ti-El,RandCV,Random-CV,Pure,Pure RandCV,Traditional-best,XGB,3.891200909939914,178.10799511120752,233,5,True,2.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,RandCV,Random-CV,Pure,Pure RandCV,BERT-best,SteelBERT,115.96391497854077,13.3023634797516,233,5,True,5.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,RandCV,Random-CV,Pure,Pure RandCV,GPT-5.4,GPT-5.4,74.79429184549356,8.541312604790742,233,5,True,2.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,RandCV,Random-CV,Pure,Pure RandCV,LLM-Prop,LLM-Prop,137.45045765889049,15.349778413875796,233,5,True,6.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,RandCV,Random-CV,Pure,Pure RandCV,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,71.11449133877079,8.233360512210856,233,5,True,1.0,True
+Ti__titanium__UTS_MPa,Ti-UTS,RandCV,Random-CV,Pure,Pure RandCV,TabPFN Text,TabPFN-2.5-Plus-Text,93.72163870750067,10.308935380622001,233,5,True,4.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,RandCV,Random-CV,Pure,Pure RandCV,Traditional-best,CatBoost,78.4990799179519,9.046028850700452,233,5,True,3.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SX-cls,SparseX-cluster,Pure,Pure SX-cls,BERT-best,MatSciBERT,38.98755933333334,8.57408177676201,30,1,True,5.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SX-cls,SparseX-cluster,Pure,Pure SX-cls,GPT-5.4,GPT-5.4,47.70563333333334,9.446237206602893,30,1,True,6.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SX-cls,SparseX-cluster,Pure,Pure SX-cls,LLM-Prop,LLM-Prop,34.91100260416666,8.246211717048498,30,1,True,4.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SX-cls,SparseX-cluster,Pure,Pure SX-cls,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,26.321173697916667,5.68012954653223,30,1,True,1.0,True
+Al__aluminum__UTS_MPa,Al-UTS,SX-cls,SparseX-cluster,Pure,Pure SX-cls,TabPFN Text,TabPFN-2.5-Plus-Text,26.772163077799476,5.925259874389457,30,1,True,3.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SX-cls,SparseX-cluster,Pure,Pure SX-cls,Traditional-best,LightGBM,26.335330778960643,5.786851313854524,30,1,True,2.0,False
+HEA__hea__El,HEA-El,SX-cls,SparseX-cluster,Pure,Pure SX-cls,BERT-best,SteelBERT,11.514289626666665,148.27869251971612,30,1,True,3.0,False
+HEA__hea__El,HEA-El,SX-cls,SparseX-cluster,Pure,Pure SX-cls,GPT-5.4,GPT-5.4,13.389999999999999,132.2965346691204,30,1,True,6.0,False
+HEA__hea__El,HEA-El,SX-cls,SparseX-cluster,Pure,Pure SX-cls,LLM-Prop,LLM-Prop,12.380367060502373,68.66101137229865,30,1,True,5.0,False
+HEA__hea__El,HEA-El,SX-cls,SparseX-cluster,Pure,Pure SX-cls,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,9.81141990661621,118.55484420394336,30,1,True,2.0,False
+HEA__hea__El,HEA-El,SX-cls,SparseX-cluster,Pure,Pure SX-cls,TabPFN Text,TabPFN-2.5-Plus-Text,11.859828859965006,174.72716105469564,30,1,True,4.0,False
+HEA__hea__El,HEA-El,SX-cls,SparseX-cluster,Pure,Pure SX-cls,Traditional-best,XGB,7.907269193333334,109.73330110155419,30,1,True,1.0,True
+HEA__hea__UTS_MPa,HEA-UTS,SX-cls,SparseX-cluster,Pure,Pure SX-cls,BERT-best,SciBERT,222.655332,32.80818405668118,30,1,True,2.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SX-cls,SparseX-cluster,Pure,Pure SX-cls,GPT-5.4,GPT-5.4,259.86333333333334,31.193640337317156,30,1,True,5.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SX-cls,SparseX-cluster,Pure,Pure SX-cls,LLM-Prop,LLM-Prop,296.3388326009115,39.101193479386076,30,1,True,6.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SX-cls,SparseX-cluster,Pure,Pure SX-cls,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,208.15487386067707,25.004887809594383,30,1,True,1.0,True
+HEA__hea__UTS_MPa,HEA-UTS,SX-cls,SparseX-cluster,Pure,Pure SX-cls,TabPFN Text,TabPFN-2.5-Plus-Text,248.91214721679688,31.351530827183108,30,1,True,4.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SX-cls,SparseX-cluster,Pure,Pure SX-cls,Traditional-best,CatBoost,242.39663190331302,30.266590481181407,30,1,True,3.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SX-cls,SparseX-cluster,Pure,Pure SX-cls,BERT-best,MatSciBERT,146.09193103448277,9.575637192923697,29,1,True,2.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SX-cls,SparseX-cluster,Pure,Pure SX-cls,GPT-5.4,GPT-5.4,182.78965517241377,12.020779329731758,29,1,True,5.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SX-cls,SparseX-cluster,Pure,Pure SX-cls,LLM-Prop,LLM-Prop,222.92054906384698,15.539911321879412,29,1,True,6.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SX-cls,SparseX-cluster,Pure,Pure SX-cls,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,166.20034011314655,11.032275696673253,29,1,True,4.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SX-cls,SparseX-cluster,Pure,Pure SX-cls,TabPFN Text,TabPFN-2.5-Plus-Text,163.80536856815732,10.921531126353315,29,1,True,3.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SX-cls,SparseX-cluster,Pure,Pure SX-cls,Traditional-best,LightGBM,137.0025878081069,9.180913389208781,29,1,True,1.0,True
+Steel__steel__El,Steel-El,SX-cls,SparseX-cluster,Pure,Pure SX-cls,BERT-best,SteelBERT,12.61333246,54.15885598576248,30,1,True,6.0,False
+Steel__steel__El,Steel-El,SX-cls,SparseX-cluster,Pure,Pure SX-cls,GPT-5.4,GPT-5.4,9.254,33.93782980522544,30,1,True,1.0,True
+Steel__steel__El,Steel-El,SX-cls,SparseX-cluster,Pure,Pure SX-cls,LLM-Prop,LLM-Prop,10.81588872273763,36.12479015719752,30,1,True,3.0,False
+Steel__steel__El,Steel-El,SX-cls,SparseX-cluster,Pure,Pure SX-cls,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,11.344364640553794,57.93776256562868,30,1,True,5.0,False
+Steel__steel__El,Steel-El,SX-cls,SparseX-cluster,Pure,Pure SX-cls,TabPFN Text,TabPFN-2.5-Plus-Text,11.302125804265339,55.13089464335254,30,1,True,4.0,False
+Steel__steel__El,Steel-El,SX-cls,SparseX-cluster,Pure,Pure SX-cls,Traditional-best,XGB,10.341352756666668,49.53999233285454,30,1,True,2.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SX-cls,SparseX-cluster,Pure,Pure SX-cls,BERT-best,MatSciBERT,175.86142733333332,18.67051804774518,30,1,True,1.0,True
+Steel__steel__UTS_MPa,Steel-UTS,SX-cls,SparseX-cluster,Pure,Pure SX-cls,GPT-5.4,GPT-5.4,205.99666666666664,21.967403588240845,30,1,True,4.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SX-cls,SparseX-cluster,Pure,Pure SX-cls,LLM-Prop,LLM-Prop,222.49868570963542,21.34216673456592,30,1,True,5.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SX-cls,SparseX-cluster,Pure,Pure SX-cls,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,223.44529703776044,22.243073145901654,30,1,True,6.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SX-cls,SparseX-cluster,Pure,Pure SX-cls,TabPFN Text,TabPFN-2.5-Plus-Text,202.7041064453125,19.872790138468666,30,1,True,3.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SX-cls,SparseX-cluster,Pure,Pure SX-cls,Traditional-best,CatBoost,202.33290568554222,20.636680929950003,30,1,True,2.0,False
+Ti__titanium__El,Ti-El,SX-cls,SparseX-cluster,Pure,Pure SX-cls,BERT-best,SteelBERT,7.495622724137932,136.6879358617637,29,1,True,6.0,False
+Ti__titanium__El,Ti-El,SX-cls,SparseX-cluster,Pure,Pure SX-cls,GPT-5.4,GPT-5.4,4.62196551724138,89.31569503348726,29,1,True,1.0,True
+Ti__titanium__El,Ti-El,SX-cls,SparseX-cluster,Pure,Pure SX-cls,LLM-Prop,LLM-Prop,5.959186734824345,80.63606056766135,29,1,True,3.0,False
+Ti__titanium__El,Ti-El,SX-cls,SparseX-cluster,Pure,Pure SX-cls,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,5.44367420367537,107.63287200516365,29,1,True,2.0,False
+Ti__titanium__El,Ti-El,SX-cls,SparseX-cluster,Pure,Pure SX-cls,TabPFN Text,TabPFN-2.5-Plus-Text,7.120422381302406,107.0956083245163,29,1,True,5.0,False
+Ti__titanium__El,Ti-El,SX-cls,SparseX-cluster,Pure,Pure SX-cls,Traditional-best,XGB,6.242229051724138,102.9886065435258,29,1,True,4.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SX-cls,SparseX-cluster,Pure,Pure SX-cls,BERT-best,SciBERT,126.06553310344827,13.98125097513917,29,1,True,5.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SX-cls,SparseX-cluster,Pure,Pure SX-cls,GPT-5.4,GPT-5.4,114.54206896551725,11.689495319487673,29,1,True,4.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SX-cls,SparseX-cluster,Pure,Pure SX-cls,LLM-Prop,LLM-Prop,103.6053782495959,11.004134762921323,29,1,True,3.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SX-cls,SparseX-cluster,Pure,Pure SX-cls,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,95.35873324690195,10.021985365469622,29,1,True,1.0,True
+Ti__titanium__UTS_MPa,Ti-UTS,SX-cls,SparseX-cluster,Pure,Pure SX-cls,TabPFN Text,TabPFN-2.5-Plus-Text,140.85375479862608,16.47770602651769,29,1,True,6.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SX-cls,SparseX-cluster,Pure,Pure SX-cls,Traditional-best,XGB,99.42180482758623,10.303086948780436,29,1,True,2.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SX-sgl,SparseX-single,Pure,Pure SX-sgl,BERT-best,SciBERT,51.773129999999995,9.523214273868922,5,1,True,5.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SX-sgl,SparseX-single,Pure,Pure SX-sgl,GPT-5.4,GPT-5.4,74.92179999999999,13.405958215891562,5,1,True,6.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SX-sgl,SparseX-single,Pure,Pure SX-sgl,LLM-Prop,LLM-Prop,27.549475097656238,5.745719792849874,5,1,True,4.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SX-sgl,SparseX-single,Pure,Pure SX-sgl,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,22.472809521484372,4.404436704634426,5,1,True,3.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SX-sgl,SparseX-single,Pure,Pure SX-sgl,TabPFN Text,TabPFN-2.5-Plus-Text,14.482056347656249,2.8029979349861227,5,1,True,2.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SX-sgl,SparseX-single,Pure,Pure SX-sgl,Traditional-best,CatBoost,12.63288702650417,2.4822403904909853,5,1,True,1.0,True
+HEA__hea__El,HEA-El,SX-sgl,SparseX-single,Pure,Pure SX-sgl,BERT-best,MatSciBERT,13.662822899999998,625.1977823188448,5,1,True,1.0,True
+HEA__hea__El,HEA-El,SX-sgl,SparseX-single,Pure,Pure SX-sgl,GPT-5.4,GPT-5.4,19.740000000000002,566.5074465063951,5,1,True,5.0,False
+HEA__hea__El,HEA-El,SX-sgl,SparseX-single,Pure,Pure SX-sgl,LLM-Prop,LLM-Prop,22.215505146980284,888.699276182873,5,1,True,6.0,False
+HEA__hea__El,HEA-El,SX-sgl,SparseX-single,Pure,Pure SX-sgl,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,19.08475845336914,530.9245152476992,5,1,True,4.0,False
+HEA__hea__El,HEA-El,SX-sgl,SparseX-single,Pure,Pure SX-sgl,TabPFN Text,TabPFN-2.5-Plus-Text,16.31915412902832,682.0882270360493,5,1,True,3.0,False
+HEA__hea__El,HEA-El,SX-sgl,SparseX-single,Pure,Pure SX-sgl,Traditional-best,CatBoost,14.419825556630448,384.46494326809596,5,1,True,2.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SX-sgl,SparseX-single,Pure,Pure SX-sgl,BERT-best,SciBERT,252.791906,38.6021698282122,5,1,True,4.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SX-sgl,SparseX-single,Pure,Pure SX-sgl,GPT-5.4,GPT-5.4,244.3,45.92135322110257,5,1,True,2.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SX-sgl,SparseX-single,Pure,Pure SX-sgl,LLM-Prop,LLM-Prop,311.9873291015625,50.87929268587,5,1,True,6.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SX-sgl,SparseX-single,Pure,Pure SX-sgl,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,186.27163085937502,32.33110086794714,5,1,True,1.0,True
+HEA__hea__UTS_MPa,HEA-UTS,SX-sgl,SparseX-single,Pure,Pure SX-sgl,TabPFN Text,TabPFN-2.5-Plus-Text,285.765283203125,54.165140426742504,5,1,True,5.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SX-sgl,SparseX-single,Pure,Pure SX-sgl,Traditional-best,CatBoost,246.29667357465695,43.94145853303097,5,1,True,3.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SX-sgl,SparseX-single,Pure,Pure SX-sgl,BERT-best,MatSciBERT,80.58971999999999,5.866563506844523,5,1,True,2.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SX-sgl,SparseX-single,Pure,Pure SX-sgl,GPT-5.4,GPT-5.4,64.37999999999997,4.871319588208355,5,1,True,1.0,True
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SX-sgl,SparseX-single,Pure,Pure SX-sgl,LLM-Prop,LLM-Prop,285.5509765625,18.084202121968715,5,1,True,6.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SX-sgl,SparseX-single,Pure,Pure SX-sgl,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,111.46221191406252,7.752023412732646,5,1,True,4.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SX-sgl,SparseX-single,Pure,Pure SX-sgl,TabPFN Text,TabPFN-2.5-Plus-Text,87.90999023437503,6.43173791097923,5,1,True,3.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SX-sgl,SparseX-single,Pure,Pure SX-sgl,Traditional-best,MLP,116.25418000000005,7.836741478813271,5,1,True,5.0,False
+Steel__steel__El,Steel-El,SX-sgl,SparseX-single,Pure,Pure SX-sgl,BERT-best,MatSciBERT,15.2778678,73.00944842034104,5,1,True,5.0,False
+Steel__steel__El,Steel-El,SX-sgl,SparseX-single,Pure,Pure SX-sgl,GPT-5.4,GPT-5.4,10.779999999999998,65.49577365759458,5,1,True,1.0,True
+Steel__steel__El,Steel-El,SX-sgl,SparseX-single,Pure,Pure SX-sgl,LLM-Prop,LLM-Prop,18.33539276123047,72.9222721239338,5,1,True,6.0,False
+Steel__steel__El,Steel-El,SX-sgl,SparseX-single,Pure,Pure SX-sgl,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,14.967318344116212,87.92899299605608,5,1,True,4.0,False
+Steel__steel__El,Steel-El,SX-sgl,SparseX-single,Pure,Pure SX-sgl,TabPFN Text,TabPFN-2.5-Plus-Text,13.589163398742674,73.95352250873047,5,1,True,3.0,False
+Steel__steel__El,Steel-El,SX-sgl,SparseX-single,Pure,Pure SX-sgl,Traditional-best,LightGBM,12.552031203000443,73.83267493199544,5,1,True,2.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SX-sgl,SparseX-single,Pure,Pure SX-sgl,BERT-best,SciBERT,220.13372799999996,22.88987035227916,5,1,True,2.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SX-sgl,SparseX-single,Pure,Pure SX-sgl,GPT-5.4,GPT-5.4,148.2,15.826246441852552,5,1,True,1.0,True
+Steel__steel__UTS_MPa,Steel-UTS,SX-sgl,SparseX-single,Pure,Pure SX-sgl,LLM-Prop,LLM-Prop,343.18271484375,33.1044619471606,5,1,True,6.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SX-sgl,SparseX-single,Pure,Pure SX-sgl,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,227.09583740234376,23.699770876375975,5,1,True,3.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SX-sgl,SparseX-single,Pure,Pure SX-sgl,TabPFN Text,TabPFN-2.5-Plus-Text,237.92127685546876,24.56500425396751,5,1,True,4.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SX-sgl,SparseX-single,Pure,Pure SX-sgl,Traditional-best,RF,259.1039663828256,27.87802564607042,5,1,True,5.0,False
+Ti__titanium__El,Ti-El,SX-sgl,SparseX-single,Pure,Pure SX-sgl,BERT-best,MatSciBERT,5.09430866,520.1116020337863,5,1,True,4.0,False
+Ti__titanium__El,Ti-El,SX-sgl,SparseX-single,Pure,Pure SX-sgl,GPT-5.4,GPT-5.4,4.8759999999999994,206.3811842080403,5,1,True,3.0,False
+Ti__titanium__El,Ti-El,SX-sgl,SparseX-single,Pure,Pure SX-sgl,LLM-Prop,LLM-Prop,6.5133403778076175,208.10825892861362,5,1,True,6.0,False
+Ti__titanium__El,Ti-El,SX-sgl,SparseX-single,Pure,Pure SX-sgl,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,5.127728462219239,316.65134247048894,5,1,True,5.0,False
+Ti__titanium__El,Ti-El,SX-sgl,SparseX-single,Pure,Pure SX-sgl,TabPFN Text,TabPFN-2.5-Plus-Text,4.638043403625488,282.53553039410946,5,1,True,2.0,False
+Ti__titanium__El,Ti-El,SX-sgl,SparseX-single,Pure,Pure SX-sgl,Traditional-best,LightGBM,4.200713183902688,210.75721916803383,5,1,True,1.0,True
+Ti__titanium__UTS_MPa,Ti-UTS,SX-sgl,SparseX-single,Pure,Pure SX-sgl,BERT-best,MatSciBERT,131.43053200000003,16.031385484682357,5,1,True,2.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SX-sgl,SparseX-single,Pure,Pure SX-sgl,GPT-5.4,GPT-5.4,185.616,24.41942468288014,5,1,True,6.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SX-sgl,SparseX-single,Pure,Pure SX-sgl,LLM-Prop,LLM-Prop,175.008349609375,20.285622328910968,5,1,True,5.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SX-sgl,SparseX-single,Pure,Pure SX-sgl,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,138.30248681640623,17.186999846828073,5,1,True,4.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SX-sgl,SparseX-single,Pure,Pure SX-sgl,TabPFN Text,TabPFN-2.5-Plus-Text,135.94735986328126,16.34991237014652,5,1,True,3.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SX-sgl,SparseX-single,Pure,Pure SX-sgl,Traditional-best,LightGBM,128.24990139520304,16.25673199892133,5,1,True,1.0,True
+Al__aluminum__UTS_MPa,Al-UTS,SY-cls,SparseY-cluster,Pure,Pure SY-cls,BERT-best,SteelBERT,70.23394135769232,391.2863910855609,26,1,True,4.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SY-cls,SparseY-cluster,Pure,Pure SY-cls,GPT-5.4,GPT-5.4,67.76076923076923,367.0530330587948,26,1,True,2.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SY-cls,SparseY-cluster,Pure,Pure SY-cls,LLM-Prop,LLM-Prop,122.3772723858173,419.363295278794,26,1,True,6.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SY-cls,SparseY-cluster,Pure,Pure SY-cls,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,67.90466186523437,356.26548791026926,26,1,True,3.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SY-cls,SparseY-cluster,Pure,Pure SY-cls,TabPFN Text,TabPFN-2.5-Plus-Text,66.3524204664964,363.47641289136095,26,1,True,1.0,True
+Al__aluminum__UTS_MPa,Al-UTS,SY-cls,SparseY-cluster,Pure,Pure SY-cls,Traditional-best,XGB,76.46352558846155,380.21229265022623,26,1,True,5.0,False
+HEA__hea__El,HEA-El,SY-cls,SparseY-cluster,Pure,Pure SY-cls,BERT-best,SteelBERT,15.182624671666666,45.063900544014494,30,1,True,4.0,False
+HEA__hea__El,HEA-El,SY-cls,SparseY-cluster,Pure,Pure SY-cls,GPT-5.4,GPT-5.4,14.903333333333334,48.331724928652584,30,1,True,3.0,False
+HEA__hea__El,HEA-El,SY-cls,SparseY-cluster,Pure,Pure SY-cls,LLM-Prop,LLM-Prop,17.40793204307556,64.65947339342176,30,1,True,6.0,False
+HEA__hea__El,HEA-El,SY-cls,SparseY-cluster,Pure,Pure SY-cls,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,14.384308261871338,53.45056462936126,30,1,True,1.0,True
+HEA__hea__El,HEA-El,SY-cls,SparseY-cluster,Pure,Pure SY-cls,TabPFN Text,TabPFN-2.5-Plus-Text,15.518422940572103,55.36350363614387,30,1,True,5.0,False
+HEA__hea__El,HEA-El,SY-cls,SparseY-cluster,Pure,Pure SY-cls,Traditional-best,XGB,14.421300766666667,53.81971644427856,30,1,True,2.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SY-cls,SparseY-cluster,Pure,Pure SY-cls,BERT-best,SciBERT,170.35510599999998,149.5141861339568,30,1,True,1.0,True
+HEA__hea__UTS_MPa,HEA-UTS,SY-cls,SparseY-cluster,Pure,Pure SY-cls,GPT-5.4,GPT-5.4,197.7,235.98353719891267,30,1,True,4.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SY-cls,SparseY-cluster,Pure,Pure SY-cls,LLM-Prop,LLM-Prop,269.4782979329427,209.99610350723393,30,1,True,6.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SY-cls,SparseY-cluster,Pure,Pure SY-cls,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,191.55174560546874,221.90131165670417,30,1,True,3.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SY-cls,SparseY-cluster,Pure,Pure SY-cls,TabPFN Text,TabPFN-2.5-Plus-Text,218.1725606282552,206.2757782785769,30,1,True,5.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SY-cls,SparseY-cluster,Pure,Pure SY-cls,Traditional-best,LightGBM,175.31244982955158,236.8196279938939,30,1,True,2.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SY-cls,SparseY-cluster,Pure,Pure SY-cls,BERT-best,SciBERT,138.53722000000002,9.271458595396108,30,1,True,3.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SY-cls,SparseY-cluster,Pure,Pure SY-cls,GPT-5.4,GPT-5.4,170.41333333333338,10.830071065513112,30,1,True,5.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SY-cls,SparseY-cluster,Pure,Pure SY-cls,LLM-Prop,LLM-Prop,316.20542805989584,17.9653072772057,30,1,True,6.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SY-cls,SparseY-cluster,Pure,Pure SY-cls,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,117.20219319661462,7.506207986033039,30,1,True,2.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SY-cls,SparseY-cluster,Pure,Pure SY-cls,TabPFN Text,TabPFN-2.5-Plus-Text,115.09641113281253,7.34363511641928,30,1,True,1.0,True
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SY-cls,SparseY-cluster,Pure,Pure SY-cls,Traditional-best,LightGBM,149.1740025382052,9.17443576871989,30,1,True,4.0,False
+Steel__steel__El,Steel-El,SY-cls,SparseY-cluster,Pure,Pure SY-cls,BERT-best,MatSciBERT,11.403107566666668,38.202773538280866,30,1,True,4.0,False
+Steel__steel__El,Steel-El,SY-cls,SparseY-cluster,Pure,Pure SY-cls,GPT-5.4,GPT-5.4,11.229000000000001,30.442644131448557,30,1,True,3.0,False
+Steel__steel__El,Steel-El,SY-cls,SparseY-cluster,Pure,Pure SY-cls,LLM-Prop,LLM-Prop,12.457321516672769,31.507607125118803,30,1,True,5.0,False
+Steel__steel__El,Steel-El,SY-cls,SparseY-cluster,Pure,Pure SY-cls,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,12.65384523010254,34.636673908678375,30,1,True,6.0,False
+Steel__steel__El,Steel-El,SY-cls,SparseY-cluster,Pure,Pure SY-cls,TabPFN Text,TabPFN-2.5-Plus-Text,10.029453273773193,29.128507060921134,30,1,True,1.0,True
+Steel__steel__El,Steel-El,SY-cls,SparseY-cluster,Pure,Pure SY-cls,Traditional-best,XGB,11.0902777,29.83941314825234,30,1,True,2.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SY-cls,SparseY-cluster,Pure,Pure SY-cls,BERT-best,SteelBERT,492.5809006666667,32.143594975056494,30,1,True,5.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SY-cls,SparseY-cluster,Pure,Pure SY-cls,GPT-5.4,GPT-5.4,242.31,15.31079704283389,30,1,True,1.0,True
+Steel__steel__UTS_MPa,Steel-UTS,SY-cls,SparseY-cluster,Pure,Pure SY-cls,LLM-Prop,LLM-Prop,644.8016092936198,40.653462000009874,30,1,True,6.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SY-cls,SparseY-cluster,Pure,Pure SY-cls,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,427.53419230143226,28.55236063883707,30,1,True,3.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SY-cls,SparseY-cluster,Pure,Pure SY-cls,TabPFN Text,TabPFN-2.5-Plus-Text,450.41651652018226,29.169701068394936,30,1,True,4.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SY-cls,SparseY-cluster,Pure,Pure SY-cls,Traditional-best,MLP,417.0068136666667,27.088882464350316,30,1,True,2.0,False
+Ti__titanium__El,Ti-El,SY-cls,SparseY-cluster,Pure,Pure SY-cls,BERT-best,SteelBERT,7.717373053666666,523.1305781748074,30,1,True,3.0,False
+Ti__titanium__El,Ti-El,SY-cls,SparseY-cluster,Pure,Pure SY-cls,GPT-5.4,GPT-5.4,9.498666666666667,507.99469951489743,30,1,True,5.0,False
+Ti__titanium__El,Ti-El,SY-cls,SparseY-cluster,Pure,Pure SY-cls,LLM-Prop,LLM-Prop,12.450292640676102,667.8425551476531,30,1,True,6.0,False
+Ti__titanium__El,Ti-El,SY-cls,SparseY-cluster,Pure,Pure SY-cls,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,7.514654081980388,636.0525172171235,30,1,True,1.0,True
+Ti__titanium__El,Ti-El,SY-cls,SparseY-cluster,Pure,Pure SY-cls,TabPFN Text,TabPFN-2.5-Plus-Text,7.838862659454346,602.5479861440308,30,1,True,4.0,False
+Ti__titanium__El,Ti-El,SY-cls,SparseY-cluster,Pure,Pure SY-cls,Traditional-best,MLP,7.695449193666666,441.12110668707106,30,1,True,2.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SY-cls,SparseY-cluster,Pure,Pure SY-cls,BERT-best,SciBERT,178.07052333333334,18.56603677856129,30,1,True,5.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SY-cls,SparseY-cluster,Pure,Pure SY-cls,GPT-5.4,GPT-5.4,151.62933333333334,15.859904300049347,30,1,True,4.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SY-cls,SparseY-cluster,Pure,Pure SY-cls,LLM-Prop,LLM-Prop,143.14737040201823,15.0383182120436,30,1,True,2.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SY-cls,SparseY-cluster,Pure,Pure SY-cls,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,146.9723056640625,16.209803215279372,30,1,True,3.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SY-cls,SparseY-cluster,Pure,Pure SY-cls,TabPFN Text,TabPFN-2.5-Plus-Text,182.9599456380208,19.69538036680113,30,1,True,6.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SY-cls,SparseY-cluster,Pure,Pure SY-cls,Traditional-best,LightGBM,135.86580557214864,16.213907465205764,30,1,True,1.0,True
+Al__aluminum__UTS_MPa,Al-UTS,SY-sgl,SparseY-single,Pure,Pure SY-sgl,BERT-best,SteelBERT,153.32344152000002,1805.8117567679933,5,1,True,2.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SY-sgl,SparseY-single,Pure,Pure SY-sgl,GPT-5.4,GPT-5.4,172.68,1801.4232820956317,5,1,True,6.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SY-sgl,SparseY-single,Pure,Pure SY-sgl,LLM-Prop,LLM-Prop,165.90431518554686,1851.1568250911885,5,1,True,4.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SY-sgl,SparseY-single,Pure,Pure SY-sgl,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,170.78957336425782,1729.3195517798042,5,1,True,5.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SY-sgl,SparseY-single,Pure,Pure SY-sgl,TabPFN Text,TabPFN-2.5-Plus-Text,156.3325939941406,1801.1553501414733,5,1,True,3.0,False
+Al__aluminum__UTS_MPa,Al-UTS,SY-sgl,SparseY-single,Pure,Pure SY-sgl,Traditional-best,MLP,151.96796951999997,1569.9206186353176,5,1,True,1.0,True
+HEA__hea__El,HEA-El,SY-sgl,SparseY-single,Pure,Pure SY-sgl,BERT-best,SteelBERT,28.6081162,34.737069001970006,5,1,True,2.0,False
+HEA__hea__El,HEA-El,SY-sgl,SparseY-single,Pure,Pure SY-sgl,GPT-5.4,GPT-5.4,29.380000000000003,35.15442603496437,5,1,True,3.0,False
+HEA__hea__El,HEA-El,SY-sgl,SparseY-single,Pure,Pure SY-sgl,LLM-Prop,LLM-Prop,36.23564224243164,43.99038564412679,5,1,True,6.0,False
+HEA__hea__El,HEA-El,SY-sgl,SparseY-single,Pure,Pure SY-sgl,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,30.67927978515625,36.7287011314594,5,1,True,4.0,False
+HEA__hea__El,HEA-El,SY-sgl,SparseY-single,Pure,Pure SY-sgl,TabPFN Text,TabPFN-2.5-Plus-Text,32.53717620849609,39.62694086549326,5,1,True,5.0,False
+HEA__hea__El,HEA-El,SY-sgl,SparseY-single,Pure,Pure SY-sgl,Traditional-best,CatBoost,27.35139536128508,32.87348750875746,5,1,True,1.0,True
+HEA__hea__UTS_MPa,HEA-UTS,SY-sgl,SparseY-single,Pure,Pure SY-sgl,BERT-best,SciBERT,343.93070320000004,963.7416304905564,5,1,True,3.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SY-sgl,SparseY-single,Pure,Pure SY-sgl,GPT-5.4,GPT-5.4,349.2,1314.0653289337765,5,1,True,4.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SY-sgl,SparseY-single,Pure,Pure SY-sgl,LLM-Prop,LLM-Prop,443.8527099609375,821.6144255993015,5,1,True,5.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SY-sgl,SparseY-single,Pure,Pure SY-sgl,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,337.36912841796874,1113.0062988568627,5,1,True,2.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SY-sgl,SparseY-single,Pure,Pure SY-sgl,TabPFN Text,TabPFN-2.5-Plus-Text,463.2211181640625,1059.7764534513371,5,1,True,6.0,False
+HEA__hea__UTS_MPa,HEA-UTS,SY-sgl,SparseY-single,Pure,Pure SY-sgl,Traditional-best,MLP,252.67219920000002,1031.0066634114628,5,1,True,1.0,True
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SY-sgl,SparseY-single,Pure,Pure SY-sgl,BERT-best,SciBERT,118.23842799999996,8.00867240892364,5,1,True,1.0,True
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SY-sgl,SparseY-single,Pure,Pure SY-sgl,GPT-5.4,GPT-5.4,151.38000000000002,10.865239079303782,5,1,True,4.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SY-sgl,SparseY-single,Pure,Pure SY-sgl,LLM-Prop,LLM-Prop,487.810302734375,30.19672000336525,5,1,True,6.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SY-sgl,SparseY-single,Pure,Pure SY-sgl,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,134.97232910156245,8.498493444996528,5,1,True,2.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SY-sgl,SparseY-single,Pure,Pure SY-sgl,TabPFN Text,TabPFN-2.5-Plus-Text,142.15399414062495,8.813665031307805,5,1,True,3.0,False
+MatbenchSteels__matbench_steels_ood__yield_strength,Matbench Steel-YS,SY-sgl,SparseY-single,Pure,Pure SY-sgl,Traditional-best,MLP,183.254348,10.56585991836895,5,1,True,5.0,False
+Steel__steel__El,Steel-El,SY-sgl,SparseY-single,Pure,Pure SY-sgl,BERT-best,SciBERT,22.700787799999997,27.75901320917901,5,1,True,4.0,False
+Steel__steel__El,Steel-El,SY-sgl,SparseY-single,Pure,Pure SY-sgl,GPT-5.4,GPT-5.4,17.06,21.492932775816517,5,1,True,1.0,True
+Steel__steel__El,Steel-El,SY-sgl,SparseY-single,Pure,Pure SY-sgl,LLM-Prop,LLM-Prop,31.420889854431152,41.240749261485576,5,1,True,6.0,False
+Steel__steel__El,Steel-El,SY-sgl,SparseY-single,Pure,Pure SY-sgl,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,25.870421905517578,33.53158941116365,5,1,True,5.0,False
+Steel__steel__El,Steel-El,SY-sgl,SparseY-single,Pure,Pure SY-sgl,TabPFN Text,TabPFN-2.5-Plus-Text,18.144855041503906,23.527890477112503,5,1,True,2.0,False
+Steel__steel__El,Steel-El,SY-sgl,SparseY-single,Pure,Pure SY-sgl,Traditional-best,LightGBM,22.53969122195316,29.645801507418486,5,1,True,3.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SY-sgl,SparseY-single,Pure,Pure SY-sgl,BERT-best,SciBERT,452.41018999999994,22.637278224850423,5,1,True,5.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SY-sgl,SparseY-single,Pure,Pure SY-sgl,GPT-5.4,GPT-5.4,149.8,7.21084141660215,5,1,True,1.0,True
+Steel__steel__UTS_MPa,Steel-UTS,SY-sgl,SparseY-single,Pure,Pure SY-sgl,LLM-Prop,LLM-Prop,663.9216430664062,32.87595944209405,5,1,True,6.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SY-sgl,SparseY-single,Pure,Pure SY-sgl,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,391.7591796875,19.29303300065867,5,1,True,4.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SY-sgl,SparseY-single,Pure,Pure SY-sgl,TabPFN Text,TabPFN-2.5-Plus-Text,278.6593017578125,13.85208105105966,5,1,True,2.0,False
+Steel__steel__UTS_MPa,Steel-UTS,SY-sgl,SparseY-single,Pure,Pure SY-sgl,Traditional-best,XGB,371.42814,18.430295877613503,5,1,True,3.0,False
+Ti__titanium__El,Ti-El,SY-sgl,SparseY-single,Pure,Pure SY-sgl,BERT-best,SciBERT,12.886004016000001,3115.900265203088,5,1,True,5.0,False
+Ti__titanium__El,Ti-El,SY-sgl,SparseY-single,Pure,Pure SY-sgl,GPT-5.4,GPT-5.4,6.014,1617.8627790983269,5,1,True,1.0,True
+Ti__titanium__El,Ti-El,SY-sgl,SparseY-single,Pure,Pure SY-sgl,LLM-Prop,LLM-Prop,14.639413200318813,3546.7988462254007,5,1,True,6.0,False
+Ti__titanium__El,Ti-El,SY-sgl,SparseY-single,Pure,Pure SY-sgl,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,10.86598329925537,2336.9735852494077,5,1,True,3.0,False
+Ti__titanium__El,Ti-El,SY-sgl,SparseY-single,Pure,Pure SY-sgl,TabPFN Text,TabPFN-2.5-Plus-Text,12.261286643981933,2657.387024944067,5,1,True,4.0,False
+Ti__titanium__El,Ti-El,SY-sgl,SparseY-single,Pure,Pure SY-sgl,Traditional-best,CatBoost,10.130872565937178,2541.9410592321483,5,1,True,2.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SY-sgl,SparseY-single,Pure,Pure SY-sgl,BERT-best,SteelBERT,238.66583200000005,29.006943609003052,5,1,True,5.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SY-sgl,SparseY-single,Pure,Pure SY-sgl,GPT-5.4,GPT-5.4,63.302,11.951769131545445,5,1,True,1.0,True
+Ti__titanium__UTS_MPa,Ti-UTS,SY-sgl,SparseY-single,Pure,Pure SY-sgl,LLM-Prop,LLM-Prop,253.6552978515625,28.578447731439166,5,1,True,6.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SY-sgl,SparseY-single,Pure,Pure SY-sgl,TabPFN Numeric,TabPFN-2.5-Plus-Numeric,134.0948125,16.05556655847528,5,1,True,2.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SY-sgl,SparseY-single,Pure,Pure SY-sgl,TabPFN Text,TabPFN-2.5-Plus-Text,184.34588671875,20.5919274381178,5,1,True,4.0,False
+Ti__titanium__UTS_MPa,Ti-UTS,SY-sgl,SparseY-single,Pure,Pure SY-sgl,Traditional-best,CatBoost,139.55683820285063,16.85659437968038,5,1,True,3.0,False

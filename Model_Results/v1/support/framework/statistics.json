@@ -1,0 +1,928 @@
+{
+  "analysis_id": "wax_v2_p1_q2_cc_train_standard_median_vfa0_vfr1e-08_exact_i1000000",
+  "counts": {
+    "tasks": 8,
+    "methods": 6,
+    "environments": 80,
+    "models": 12,
+    "model_runs": 960
+  },
+  "scale_definition": {
+    "predictors": "z(Rx) + z(Ry) + z(Rx)*z(Ry)",
+    "outcome": "NRMSE = RMSE / SD(y_train)",
+    "surface_domain": "observed 5th-95th percentiles of Rx and Ry"
+  },
+  "normalization": {
+    "randcv_baseline": "test_n_weighted_mean_per_task_and_space",
+    "split_ratio": "split_w / weighted_randcv_w"
+  },
+  "severity_relationship": {
+    "pearson_r": 0.0350033342254419,
+    "pearson_p": 0.7578948422821652,
+    "spearman_r": -0.10232154761331137,
+    "spearman_p": 0.36644018116591653
+  },
+  "main_model": {
+    "r2": 0.5170756272286324,
+    "coefficients": [
+      {
+        "predictor": "z_Rx",
+        "estimate": 0.118091879161216,
+        "ci_low": -0.09809876026841115,
+        "ci_high": 0.24807585384171962,
+        "bootstrap_p": 0.323
+      },
+      {
+        "predictor": "z_Ry",
+        "estimate": 0.6061670116138828,
+        "ci_low": 0.36709397043991504,
+        "ci_high": 0.7258672028469625,
+        "bootstrap_p": 0.0
+      },
+      {
+        "predictor": "interaction_raw",
+        "estimate": -0.07630928787752793,
+        "ci_low": -0.5801126682520293,
+        "ci_high": 0.25681223218108934,
+        "bootstrap_p": 0.37
+      }
+    ]
+  },
+  "extended_model": {
+    "r2": 0.5200079958288426,
+    "coefficients": [
+      {
+        "predictor": "z_Rx",
+        "estimate": 0.12981485578205765,
+        "ci_low": -0.36369529481155055,
+        "ci_high": 0.321633215286161,
+        "bootstrap_p": 0.459
+      },
+      {
+        "predictor": "z_Ry",
+        "estimate": 0.601434945451469,
+        "ci_low": 0.35962219383114175,
+        "ci_high": 0.7506306714723191,
+        "bootstrap_p": 0.0
+      },
+      {
+        "predictor": "z_pattern_distance",
+        "estimate": -0.1387973608311381,
+        "ci_low": -0.33607376445480047,
+        "ci_high": 0.08012078687038755,
+        "bootstrap_p": 0.212
+      },
+      {
+        "predictor": "z_hhi",
+        "estimate": -0.11116445940226442,
+        "ci_low": -0.5579031856409709,
+        "ci_high": 0.7778184402879876,
+        "bootstrap_p": 0.775
+      },
+      {
+        "predictor": "z_top1_share",
+        "estimate": 0.20248705458300653,
+        "ci_low": -0.526943741623944,
+        "ci_high": 0.7032950693370036,
+        "bootstrap_p": 0.607
+      },
+      {
+        "predictor": "z_composition_share",
+        "estimate": 0.029926831112736235,
+        "ci_low": -0.09802287590277439,
+        "ci_high": 0.15384232985752824,
+        "bootstrap_p": 0.677
+      },
+      {
+        "predictor": "interaction_raw",
+        "estimate": -0.07634306928748975,
+        "ci_low": -0.6000494046627877,
+        "ci_high": 0.3773499970267311,
+        "bootstrap_p": 0.409
+      }
+    ]
+  },
+  "ti_uts_error_model": {
+    "target": "nrmse",
+    "predictors": [
+      "z_Rx",
+      "z_Ry",
+      "z_pattern_distance",
+      "interaction_raw"
+    ],
+    "r2": 0.5138837175411168,
+    "environment_count": 10,
+    "model_run_count": 120,
+    "scaling": {
+      "Rx": {
+        "mean": 2.6372539289908508,
+        "std": 0.9356448191842399
+      },
+      "Ry": {
+        "mean": 6.609704308423096,
+        "std": 4.85938924043393
+      },
+      "pattern_distance": {
+        "mean": 0.25924277354654324,
+        "std": 0.22174358834414112
+      }
+    },
+    "coefficients": [
+      {
+        "predictor": "z_Rx",
+        "estimate": -0.206232931565024,
+        "ci_low": -0.5366831408798894,
+        "ci_high": 0.3228796071641681,
+        "bootstrap_p": 0.292
+      },
+      {
+        "predictor": "z_Ry",
+        "estimate": 0.09068572735110886,
+        "ci_low": -0.14989698436912846,
+        "ci_high": 0.4394859358320606,
+        "bootstrap_p": 0.24
+      },
+      {
+        "predictor": "z_pattern_distance",
+        "estimate": 0.20210331361613265,
+        "ci_low": -0.40734378868514126,
+        "ci_high": 0.505344781405752,
+        "bootstrap_p": 0.348
+      },
+      {
+        "predictor": "interaction_raw",
+        "estimate": -0.0011131411795918026,
+        "ci_low": -0.6789381464555827,
+        "ci_high": 0.44600757890059944,
+        "bootstrap_p": 0.835
+      }
+    ]
+  },
+  "variance_decomposition": [
+    {
+      "block": "Task + model",
+      "r2_share": 0.125611469417785,
+      "percent_total_variance": 12.5611469417785
+    },
+    {
+      "block": "Covariate shift",
+      "r2_share": 0.008616481179903407,
+      "percent_total_variance": 0.8616481179903407
+    },
+    {
+      "block": "Target shift",
+      "r2_share": 0.3631496121893986,
+      "percent_total_variance": 36.314961218939864
+    },
+    {
+      "block": "WaX pattern",
+      "r2_share": 0.011562275105514478,
+      "percent_total_variance": 1.1562275105514477
+    },
+    {
+      "block": "Interaction",
+      "r2_share": 0.011068157936241099,
+      "percent_total_variance": 1.1068157936241099
+    },
+    {
+      "block": "Residual",
+      "r2_share": 0.4799920041711574,
+      "percent_total_variance": 47.99920041711574
+    }
+  ],
+  "diagnostics": {
+    "raw_residual_skewness": 6.313491844045565,
+    "log_residual_skewness": 1.1212073166574241,
+    "negative_main_fitted_count": 0,
+    "negative_extended_fitted_count": 0,
+    "negative_surface_count": 0,
+    "surface_prediction_min": 0.5921310977003947,
+    "surface_prediction_max": 2.4148344828580868
+  },
+  "scaling": {
+    "Rx": {
+      "mean": 4.7733517322771855,
+      "std": 5.549777807545168
+    },
+    "Ry": {
+      "mean": 7.765611944354627,
+      "std": 7.779655126189608
+    }
+  },
+  "ti_uts": {
+    "ood_environments": 10,
+    "randcv_reference_folds": 5,
+    "displayed_environments": 15,
+    "features": 15,
+    "displayed_feature_rows": 15,
+    "top_mean_feature": "Zr(wt%)",
+    "top_feature_spearman_r": -0.33333333333333326,
+    "top_feature_spearman_p": 0.3465935070873343,
+    "significant_single_features_fdr_0_05": 0,
+    "pattern_distance_spearman_r": 0.5151515151515151,
+    "pattern_distance_spearman_p": 0.1275528697032343,
+    "most_variable_feature": "Zr(wt%)",
+    "most_variable_feature_sd": 0.20862741114179742
+  },
+  "bootstrap_replicates": 2000,
+  "seed": 42,
+  "figure_configuration": {
+    "task_panels": [
+      "extra",
+      "sample_map",
+      "heatmap",
+      "forest"
+    ],
+    "panel_letters": {
+      "extra": "a",
+      "sample_map": "b",
+      "heatmap": "c",
+      "forest": "d"
+    },
+    "sample_map_feature_limit": 15,
+    "sample_map_color": "raw_y_true",
+    "sample_map_colormap": "cividis",
+    "sample_map_x_clip_quantile": 0.995
+  },
+  "sample_target_beeswarm": {
+    "tasks": 8,
+    "samples": 788,
+    "sample_feature_rows": 16700,
+    "missing_y_true": 0,
+    "task_summaries": {
+      "al_uts": {
+        "target": "UTS(MPa)",
+        "samples": 166,
+        "source_features": 30,
+        "displayed_features": 15,
+        "target_min": 674.0,
+        "target_max": 829.4,
+        "contribution_clip_limit_pct": 0.4569981708749037,
+        "clipped_points": 13,
+        "plotted_points": 2490
+      },
+      "hea_el": {
+        "target": "El(%)",
+        "samples": 98,
+        "source_features": 22,
+        "displayed_features": 15,
+        "target_min": 57.3,
+        "target_max": 98.0,
+        "contribution_clip_limit_pct": 0.5166768197352043,
+        "clipped_points": 8,
+        "plotted_points": 1470
+      },
+      "hea_uts": {
+        "target": "UTS(MPa)",
+        "samples": 98,
+        "source_features": 22,
+        "displayed_features": 15,
+        "target_min": 1240.0,
+        "target_max": 1862.0,
+        "contribution_clip_limit_pct": 1.2013680805595783,
+        "clipped_points": 8,
+        "plotted_points": 1470
+      },
+      "matbench_steel_ys": {
+        "target": "yield strength",
+        "samples": 62,
+        "source_features": 14,
+        "displayed_features": 14,
+        "target_min": 1669.3,
+        "target_max": 2510.3,
+        "contribution_clip_limit_pct": 1.5576505981758426,
+        "clipped_points": 5,
+        "plotted_points": 868
+      },
+      "steel_el": {
+        "target": "El(%)",
+        "samples": 135,
+        "source_features": 19,
+        "displayed_features": 15,
+        "target_min": 39.0,
+        "target_max": 94.0,
+        "contribution_clip_limit_pct": 0.5012629046747039,
+        "clipped_points": 11,
+        "plotted_points": 2025
+      },
+      "steel_uts": {
+        "target": "UTS(MPa)",
+        "samples": 135,
+        "source_features": 19,
+        "displayed_features": 15,
+        "target_min": 1202.0,
+        "target_max": 2183.0,
+        "contribution_clip_limit_pct": 1.85768466499032,
+        "clipped_points": 11,
+        "plotted_points": 2025
+      },
+      "ti_el": {
+        "target": "El(%)",
+        "samples": 47,
+        "source_features": 15,
+        "displayed_features": 15,
+        "target_min": 21.1,
+        "target_max": 45.57,
+        "contribution_clip_limit_pct": 1.2064416503596043,
+        "clipped_points": 4,
+        "plotted_points": 705
+      },
+      "ti_uts": {
+        "target": "UTS(MPa)",
+        "samples": 47,
+        "source_features": 15,
+        "displayed_features": 15,
+        "target_min": 1288.17,
+        "target_max": 1700.0,
+        "contribution_clip_limit_pct": 1.1032439245766952,
+        "clipped_points": 4,
+        "plotted_points": 705
+      }
+    }
+  },
+  "formal_main_scale": "raw",
+  "formal_main_outcome": "nrmse",
+  "log_scale_backup": "log_scale_backup",
+  "task_attribution": {
+    "al_uts": {
+      "ood_environments": 10,
+      "randcv_reference_folds": 5,
+      "displayed_environments": 15,
+      "features": 31,
+      "displayed_feature_rows": 20,
+      "top_mean_feature": "Third_Aging_Time_h",
+      "top_feature_spearman_r": -0.2121212121212121,
+      "top_feature_spearman_p": 0.5563057751029299,
+      "significant_single_features_fdr_0_05": 1,
+      "pattern_distance_spearman_r": -0.32121212121212117,
+      "pattern_distance_spearman_p": 0.36546831043867045,
+      "most_variable_feature": "Third_Aging_Time_h",
+      "most_variable_feature_sd": 0.17713516451887196
+    },
+    "hea_el": {
+      "ood_environments": 10,
+      "randcv_reference_folds": 5,
+      "displayed_environments": 15,
+      "features": 22,
+      "displayed_feature_rows": 20,
+      "top_mean_feature": "V(at%)",
+      "top_feature_spearman_r": -0.18787878787878787,
+      "top_feature_spearman_p": 0.6032176100292089,
+      "significant_single_features_fdr_0_05": 1,
+      "pattern_distance_spearman_r": -0.6969696969696969,
+      "pattern_distance_spearman_p": 0.025096675882251854,
+      "most_variable_feature": "Nb(at%)",
+      "most_variable_feature_sd": 0.22032459207370872
+    },
+    "hea_uts": {
+      "ood_environments": 10,
+      "randcv_reference_folds": 5,
+      "displayed_environments": 15,
+      "features": 22,
+      "displayed_feature_rows": 20,
+      "top_mean_feature": "V(at%)",
+      "top_feature_spearman_r": -0.309090909090909,
+      "top_feature_spearman_p": 0.38484123026128353,
+      "significant_single_features_fdr_0_05": 0,
+      "pattern_distance_spearman_r": -0.4424242424242424,
+      "pattern_distance_spearman_p": 0.2004226867119421,
+      "most_variable_feature": "Nb(at%)",
+      "most_variable_feature_sd": 0.2192452366429288
+    },
+    "matbench_steel_ys": {
+      "ood_environments": 10,
+      "randcv_reference_folds": 5,
+      "displayed_environments": 15,
+      "features": 14,
+      "displayed_feature_rows": 14,
+      "top_mean_feature": "Nb(at%)",
+      "top_feature_spearman_r": -0.01818181818181818,
+      "top_feature_spearman_p": 0.9602404181286242,
+      "significant_single_features_fdr_0_05": 0,
+      "pattern_distance_spearman_r": -0.06666666666666665,
+      "pattern_distance_spearman_p": 0.8548130882487427,
+      "most_variable_feature": "N(at%)",
+      "most_variable_feature_sd": 0.2604861612815614
+    },
+    "steel_el": {
+      "ood_environments": 10,
+      "randcv_reference_folds": 5,
+      "displayed_environments": 15,
+      "features": 19,
+      "displayed_feature_rows": 19,
+      "top_mean_feature": "N(wt%)",
+      "top_feature_spearman_r": -0.43030303030303024,
+      "top_feature_spearman_p": 0.21449233253280778,
+      "significant_single_features_fdr_0_05": 0,
+      "pattern_distance_spearman_r": -0.3939393939393939,
+      "pattern_distance_spearman_p": 0.2599977668348876,
+      "most_variable_feature": "N(wt%)",
+      "most_variable_feature_sd": 0.2678653226007747
+    },
+    "steel_uts": {
+      "ood_environments": 10,
+      "randcv_reference_folds": 5,
+      "displayed_environments": 15,
+      "features": 19,
+      "displayed_feature_rows": 19,
+      "top_mean_feature": "Co(wt%)",
+      "top_feature_spearman_r": 0.6,
+      "top_feature_spearman_p": 0.06668799999999998,
+      "significant_single_features_fdr_0_05": 0,
+      "pattern_distance_spearman_r": -0.06666666666666665,
+      "pattern_distance_spearman_p": 0.8548130882487427,
+      "most_variable_feature": "N(wt%)",
+      "most_variable_feature_sd": 0.27401983610812963
+    },
+    "ti_el": {
+      "ood_environments": 10,
+      "randcv_reference_folds": 5,
+      "displayed_environments": 15,
+      "features": 15,
+      "displayed_feature_rows": 15,
+      "top_mean_feature": "Zr(wt%)",
+      "top_feature_spearman_r": 0.0303030303030303,
+      "top_feature_spearman_p": 0.9337729580941466,
+      "significant_single_features_fdr_0_05": 1,
+      "pattern_distance_spearman_r": -0.3939393939393939,
+      "pattern_distance_spearman_p": 0.2599977668348876,
+      "most_variable_feature": "Zr(wt%)",
+      "most_variable_feature_sd": 0.2085112485351156
+    },
+    "ti_uts": {
+      "ood_environments": 10,
+      "randcv_reference_folds": 5,
+      "displayed_environments": 15,
+      "features": 15,
+      "displayed_feature_rows": 15,
+      "top_mean_feature": "Zr(wt%)",
+      "top_feature_spearman_r": -0.33333333333333326,
+      "top_feature_spearman_p": 0.3465935070873343,
+      "significant_single_features_fdr_0_05": 0,
+      "pattern_distance_spearman_r": 0.5151515151515151,
+      "pattern_distance_spearman_p": 0.1275528697032343,
+      "most_variable_feature": "Zr(wt%)",
+      "most_variable_feature_sd": 0.20862741114179742
+    }
+  },
+  "task_error_models": {
+    "al_uts": {
+      "target": "log1p_nrmse",
+      "predictors": [
+        "z_log_Rx",
+        "z_log_Ry",
+        "z_pattern_distance",
+        "interaction"
+      ],
+      "r2": 0.7563655841420759,
+      "environment_count": 10,
+      "model_run_count": 120,
+      "scaling": {
+        "log_Rx": {
+          "mean": 1.016928041634922,
+          "std": 0.464319746706216
+        },
+        "log_Ry": {
+          "mean": 1.8706352570698925,
+          "std": 0.6410427750283366
+        },
+        "pattern_distance": {
+          "mean": 0.41313689571058043,
+          "std": 0.19890640599601545
+        }
+      },
+      "coefficients": [
+        {
+          "predictor": "z_log_Rx",
+          "estimate": 0.0946354028116912,
+          "ci_low": -0.7883260882115823,
+          "ci_high": 0.25930762786913397,
+          "bootstrap_p": 0.796
+        },
+        {
+          "predictor": "z_log_Ry",
+          "estimate": 0.16244048616840076,
+          "ci_low": -0.2167466215420562,
+          "ci_high": 0.22435191171239677,
+          "bootstrap_p": 0.497
+        },
+        {
+          "predictor": "z_pattern_distance",
+          "estimate": -0.16687978698228387,
+          "ci_low": -0.2750654692081335,
+          "ci_high": 0.2925488907682743,
+          "bootstrap_p": 0.642
+        },
+        {
+          "predictor": "interaction",
+          "estimate": -0.047500818696339736,
+          "ci_low": -0.554649277228274,
+          "ci_high": 0.03724768791007502,
+          "bootstrap_p": 0.141
+        }
+      ],
+      "analysis_scale": "log1p"
+    },
+    "hea_el": {
+      "target": "log1p_nrmse",
+      "predictors": [
+        "z_log_Rx",
+        "z_log_Ry",
+        "z_pattern_distance",
+        "interaction"
+      ],
+      "r2": 0.4747459026613241,
+      "environment_count": 10,
+      "model_run_count": 120,
+      "scaling": {
+        "log_Rx": {
+          "mean": 1.1189518910109792,
+          "std": 0.852687960777831
+        },
+        "log_Ry": {
+          "mean": 1.2570963106784518,
+          "std": 0.9543620145523026
+        },
+        "pattern_distance": {
+          "mean": 0.5504820042559302,
+          "std": 0.19696187566558004
+        }
+      },
+      "coefficients": [
+        {
+          "predictor": "z_log_Rx",
+          "estimate": 0.1304464426055314,
+          "ci_low": -0.19520011341880827,
+          "ci_high": 0.3226953841875776,
+          "bootstrap_p": 0.811
+        },
+        {
+          "predictor": "z_log_Ry",
+          "estimate": 0.17015355871971824,
+          "ci_low": -0.2917183656218773,
+          "ci_high": 0.4498485138525252,
+          "bootstrap_p": 0.153
+        },
+        {
+          "predictor": "z_pattern_distance",
+          "estimate": -0.018735029417683007,
+          "ci_low": -0.45559629508224875,
+          "ci_high": 0.5070397654452612,
+          "bootstrap_p": 0.811
+        },
+        {
+          "predictor": "interaction",
+          "estimate": -0.14266624423160879,
+          "ci_low": -0.3386814675006491,
+          "ci_high": 0.12143253635771993,
+          "bootstrap_p": 0.115
+        }
+      ],
+      "analysis_scale": "log1p"
+    },
+    "hea_uts": {
+      "target": "log1p_nrmse",
+      "predictors": [
+        "z_log_Rx",
+        "z_log_Ry",
+        "z_pattern_distance",
+        "interaction"
+      ],
+      "r2": 0.42844562526405205,
+      "environment_count": 10,
+      "model_run_count": 120,
+      "scaling": {
+        "log_Rx": {
+          "mean": 1.156195850971448,
+          "std": 0.8188980800549659
+        },
+        "log_Ry": {
+          "mean": 1.5976505175384994,
+          "std": 0.8185573537271494
+        },
+        "pattern_distance": {
+          "mean": 0.5968475386495274,
+          "std": 0.15044043190108145
+        }
+      },
+      "coefficients": [
+        {
+          "predictor": "z_log_Rx",
+          "estimate": -0.027055964439895885,
+          "ci_low": -0.6221324312436568,
+          "ci_high": 1.2348559831537573,
+          "bootstrap_p": 0.818
+        },
+        {
+          "predictor": "z_log_Ry",
+          "estimate": 0.17089471255134506,
+          "ci_low": -0.874255706747474,
+          "ci_high": 0.47430969285743374,
+          "bootstrap_p": 0.598
+        },
+        {
+          "predictor": "z_pattern_distance",
+          "estimate": 0.056117548066929736,
+          "ci_low": -1.0067681802896882,
+          "ci_high": 0.5175489511446706,
+          "bootstrap_p": 0.963
+        },
+        {
+          "predictor": "interaction",
+          "estimate": 0.015930052511140855,
+          "ci_low": -1.1957781808287415,
+          "ci_high": 0.40178121568513303,
+          "bootstrap_p": 0.577
+        }
+      ],
+      "analysis_scale": "log1p"
+    },
+    "matbench_steel_ys": {
+      "target": "log1p_nrmse",
+      "predictors": [
+        "z_log_Rx",
+        "z_log_Ry",
+        "z_pattern_distance",
+        "interaction"
+      ],
+      "r2": 0.8044513359138167,
+      "environment_count": 10,
+      "model_run_count": 120,
+      "scaling": {
+        "log_Rx": {
+          "mean": 1.3116981238593128,
+          "std": 0.494589837905348
+        },
+        "log_Ry": {
+          "mean": 1.707328156519294,
+          "std": 0.7314688043617711
+        },
+        "pattern_distance": {
+          "mean": 0.37789672093277316,
+          "std": 0.18624622344320582
+        }
+      },
+      "coefficients": [
+        {
+          "predictor": "z_log_Rx",
+          "estimate": -0.011246161478669317,
+          "ci_low": -0.41796140322682684,
+          "ci_high": 0.40062307126269714,
+          "bootstrap_p": 0.968
+        },
+        {
+          "predictor": "z_log_Ry",
+          "estimate": 0.33432896880172447,
+          "ci_low": -0.22383295359125369,
+          "ci_high": 0.7262157556973075,
+          "bootstrap_p": 0.13
+        },
+        {
+          "predictor": "z_pattern_distance",
+          "estimate": 0.07723347689860234,
+          "ci_low": -0.35832489350747526,
+          "ci_high": 0.581891703834994,
+          "bootstrap_p": 0.491
+        },
+        {
+          "predictor": "interaction",
+          "estimate": 0.05402237055824062,
+          "ci_low": -0.36050319401904124,
+          "ci_high": 1.323693825333797,
+          "bootstrap_p": 0.513
+        }
+      ],
+      "analysis_scale": "log1p"
+    },
+    "steel_el": {
+      "target": "log1p_nrmse",
+      "predictors": [
+        "z_log_Rx",
+        "z_log_Ry",
+        "z_pattern_distance",
+        "interaction"
+      ],
+      "r2": 0.7262919275432071,
+      "environment_count": 10,
+      "model_run_count": 120,
+      "scaling": {
+        "log_Rx": {
+          "mean": 1.770757277466489,
+          "std": 0.688961290707461
+        },
+        "log_Ry": {
+          "mean": 2.2841616945367096,
+          "std": 0.7154637609478409
+        },
+        "pattern_distance": {
+          "mean": 0.5417753110205171,
+          "std": 0.15539718359659674
+        }
+      },
+      "coefficients": [
+        {
+          "predictor": "z_log_Rx",
+          "estimate": -0.11595081967728171,
+          "ci_low": -1.6669281659799482,
+          "ci_high": 0.7196427298073832,
+          "bootstrap_p": 0.755
+        },
+        {
+          "predictor": "z_log_Ry",
+          "estimate": 0.08599560122937935,
+          "ci_low": -0.397685477134176,
+          "ci_high": 0.9322328782754347,
+          "bootstrap_p": 0.229
+        },
+        {
+          "predictor": "z_pattern_distance",
+          "estimate": 0.011118345953880402,
+          "ci_low": -0.5174566643173388,
+          "ci_high": 0.5185156091144213,
+          "bootstrap_p": 0.837
+        },
+        {
+          "predictor": "interaction",
+          "estimate": -0.32274694904361745,
+          "ci_low": -6.965183926261018,
+          "ci_high": 2.007569117827434,
+          "bootstrap_p": 0.348
+        }
+      ],
+      "analysis_scale": "log1p"
+    },
+    "steel_uts": {
+      "target": "log1p_nrmse",
+      "predictors": [
+        "z_log_Rx",
+        "z_log_Ry",
+        "z_pattern_distance",
+        "interaction"
+      ],
+      "r2": 0.7472368006772883,
+      "environment_count": 10,
+      "model_run_count": 120,
+      "scaling": {
+        "log_Rx": {
+          "mean": 1.7076320965963863,
+          "std": 0.7305402210212323
+        },
+        "log_Ry": {
+          "mean": 1.866076704229561,
+          "std": 1.1616186903930235
+        },
+        "pattern_distance": {
+          "mean": 0.5644665997270094,
+          "std": 0.14119646910795502
+        }
+      },
+      "coefficients": [
+        {
+          "predictor": "z_log_Rx",
+          "estimate": -0.2133476957356933,
+          "ci_low": -1.0068229521998133,
+          "ci_high": 0.6413910164194895,
+          "bootstrap_p": 0.323
+        },
+        {
+          "predictor": "z_log_Ry",
+          "estimate": 0.29184998622296726,
+          "ci_low": -0.27771554236534374,
+          "ci_high": 1.0087608117481974,
+          "bootstrap_p": 0.119
+        },
+        {
+          "predictor": "z_pattern_distance",
+          "estimate": 0.00432038265292752,
+          "ci_low": -0.2760903942736715,
+          "ci_high": 0.6886588956048866,
+          "bootstrap_p": 0.822
+        },
+        {
+          "predictor": "interaction",
+          "estimate": 0.21338234932876893,
+          "ci_low": -0.9529258848299411,
+          "ci_high": 1.1264327701854648,
+          "bootstrap_p": 0.386
+        }
+      ],
+      "analysis_scale": "log1p"
+    },
+    "ti_el": {
+      "target": "log1p_nrmse",
+      "predictors": [
+        "z_log_Rx",
+        "z_log_Ry",
+        "z_pattern_distance",
+        "interaction"
+      ],
+      "r2": 0.7862313940381169,
+      "environment_count": 10,
+      "model_run_count": 120,
+      "scaling": {
+        "log_Rx": {
+          "mean": 0.9321108331848886,
+          "std": 0.3054966706975143
+        },
+        "log_Ry": {
+          "mean": 0.700191767901314,
+          "std": 0.9472761002428172
+        },
+        "pattern_distance": {
+          "mean": 0.25614372903775945,
+          "std": 0.21615631525693024
+        }
+      },
+      "coefficients": [
+        {
+          "predictor": "z_log_Rx",
+          "estimate": -0.3080995149243214,
+          "ci_low": -0.9438040255038735,
+          "ci_high": 0.20438526333829807,
+          "bootstrap_p": 0.07
+        },
+        {
+          "predictor": "z_log_Ry",
+          "estimate": 0.02293562146229841,
+          "ci_low": -0.23958085855900765,
+          "ci_high": 0.17372248833153578,
+          "bootstrap_p": 0.865
+        },
+        {
+          "predictor": "z_pattern_distance",
+          "estimate": 0.21435221103899274,
+          "ci_low": -0.2601113904228096,
+          "ci_high": 0.851862325624109,
+          "bootstrap_p": 0.161
+        },
+        {
+          "predictor": "interaction",
+          "estimate": -0.09524372650997093,
+          "ci_low": -0.3514467530785828,
+          "ci_high": 0.3327719810271649,
+          "bootstrap_p": 0.186
+        }
+      ],
+      "analysis_scale": "log1p"
+    },
+    "ti_uts": {
+      "target": "nrmse",
+      "predictors": [
+        "z_Rx",
+        "z_Ry",
+        "z_pattern_distance",
+        "interaction_raw"
+      ],
+      "r2": 0.5138837175411168,
+      "environment_count": 10,
+      "model_run_count": 120,
+      "scaling": {
+        "Rx": {
+          "mean": 2.6372539289908508,
+          "std": 0.9356448191842399
+        },
+        "Ry": {
+          "mean": 6.609704308423096,
+          "std": 4.85938924043393
+        },
+        "pattern_distance": {
+          "mean": 0.25924277354654324,
+          "std": 0.22174358834414112
+        }
+      },
+      "coefficients": [
+        {
+          "predictor": "z_Rx",
+          "estimate": -0.206232931565024,
+          "ci_low": -0.5366831408798894,
+          "ci_high": 0.3228796071641681,
+          "bootstrap_p": 0.292
+        },
+        {
+          "predictor": "z_Ry",
+          "estimate": 0.09068572735110886,
+          "ci_low": -0.14989698436912846,
+          "ci_high": 0.4394859358320606,
+          "bootstrap_p": 0.24
+        },
+        {
+          "predictor": "z_pattern_distance",
+          "estimate": 0.20210331361613265,
+          "ci_low": -0.40734378868514126,
+          "ci_high": 0.505344781405752,
+          "bootstrap_p": 0.348
+        },
+        {
+          "predictor": "interaction_raw",
+          "estimate": -0.0011131411795918026,
+          "ci_low": -0.6789381464555827,
+          "ci_high": 0.44600757890059944,
+          "bootstrap_p": 0.835
+        }
+      ],
+      "analysis_scale": "raw"
+    }
+  },
+  "supplementary_task_error_scale": "log1p_nrmse for Supplementary Figures S9-S15",
+  "hsic_permutations": 2000
+}

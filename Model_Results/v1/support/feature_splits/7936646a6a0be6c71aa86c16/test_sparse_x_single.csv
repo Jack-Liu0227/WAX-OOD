@@ -1,0 +1,6 @@
+ID,Number,Al(at%),C(at%),Co(at%),Cr(at%),Cu(at%),Fe(at%),Mn(at%),Mo(at%),Nb(at%),Ni(at%),Ta(at%),Ti(at%),V(at%),W(at%),Hom_Temp(K),CR(%),recrystalize temperature/K,recrystalize time/mins,Anneal_Temp(K),Anneal_Time(h),aging temperature/K,aging time/hours,Processing_Description,YS(MPa),UTS(MPa),El(%)
+23,917,0.7,0.0,0.0,26.64,0.0,1.38,0.0,0.85,0.0,65.64,0.0,0.0,0.0,4.8,1423,0.0,0,0.0,298,0.0,1093,4900.0,Homogenization was performed at 1423K. First heat treatment was performed at 298K. Secondary heat treatment was conducted at 1093K for 4900.0 hours,401.5,807.5,14.5
+25,482,7.42,1.1,0.0,5.93,0.0,39.96,34.42,0.0,0.0,11.17,0.0,0.0,0.0,0.0,0,0.0,0,0.0,1423,24.0,0,0.0,First heat treatment was performed at 1423K for 24.0 hours,146.0,322.0,33.0
+86,442,0.0,0.0,0.0,14.29,35.71,14.29,0.0,0.0,0.0,35.71,0.0,0.0,0.0,0.0,1273,0.0,0,0.0,0,0.0,0,0.0,Homogenization was performed at 1273K,332.0,608.0,19.2
+400,435,3.0,0.0,32.33,0.0,0.0,0.0,0.0,0.0,0.0,32.34,0.0,0.0,32.33,0.0,1373,66.0,0,0.0,973,1.0,0,0.0,Homogenization was performed at 1373K. followed by cold rolling to 66.0% reduction. First heat treatment was performed at 973K for 1.0 hours,1426.0,1750.0,1.4
+447,853,1.16,0.0,0.1,20.31,0.0,18.93,0.0,1.75,3.12,53.37,0.0,1.26,0.0,0.0,1123,0.0,0,0.0,298,0.0,0,0.0,Homogenization was performed at 1123K. First heat treatment was performed at 298K,660.0,1079.0,41.0

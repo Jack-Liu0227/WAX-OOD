@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "figure_file": "manuscript/paper/Figure_3.png",
+  "figure_sha256": "b7fee018cac8dd7db9d15ddea7b05fef07175ba2d85638042482b0d3fa6549a1",
+  "bundle_figure_file": "Figure_3.png",
+  "bundle_figure_sha256": "b7fee018cac8dd7db9d15ddea7b05fef07175ba2d85638042482b0d3fa6549a1",
+  "manuscript_figure": "Figure 3",
+  "panel_order": [
+    "a",
+    "b",
+    "c"
+  ],
+  "workbook": "Figure_3_source_data.xlsx",
+  "workbook_sha256": "5cf35edfbb892c895b1834024e0791aeb7f4daa0de1f81c40f3eda35efa04307",
+  "worksheet_names": [
+    "a",
+    "b",
+    "c"
+  ],
+  "source_files": [
+    {
+      "path": "manuscript/draft-v6/scripts/rebuild_canonical_data.py",
+      "sha256": "4be9f4279c97e886be984ac0c62d392f4dedab7c28226d45f4834048ebf39865"
+    },
+    {
+      "path": "manuscript/draft-v6/data/canonical_model_performance.csv",
+      "sha256": "9b1cc87ab0c8b2fe13d122e23e8f9fc523b0af8163fb1841cf50289ef80fe784"
+    }
+  ],
+  "panels": {
+    "a": {
+      "input_table": "generated panel table; see source_files and note",
+      "input_sha256": "67d4c31ca1f725ab61440d9b3689847b96afb310130e4060699f56755e97f8c1",
+      "output_csv": "Figure_3a.csv",
+      "output_sha256": "67d4c31ca1f725ab61440d9b3689847b96afb310130e4060699f56755e97f8c1",
+      "rows": 48,
+      "columns": 6,
+      "header": [
+        "regime",
+        "task",
+        "method",
+        "mean_rank",
+        "display_mean_rank",
+        "comparison_count"
+      ]
+    },
+    "b": {
+      "input_table": "generated panel table; see source_files and note",
+      "input_sha256": "9b9daff8ca7def7046fc4edcd387724abac948e5f2d850988299a63d01d6c075",
+      "output_csv": "Figure_3b.csv",
+      "output_sha256": "9b9daff8ca7def7046fc4edcd387724abac948e5f2d850988299a63d01d6c075",
+      "rows": 48,
+      "columns": 6,
+      "header": [
+        "regime",
+        "task",
+        "method",
+        "mean_rank",
+        "display_mean_rank",
+        "comparison_count"
+      ]
+    },
+    "c": {
+      "input_table": "generated panel table; see source_files and note",
+      "input_sha256": "e5bd8c0233a7dd1552cecf402964c2fdb9d6a66fa89fec61bf07c8fd1a8c7745",
+      "output_csv": "Figure_3c.csv",
+      "output_sha256": "e5bd8c0233a7dd1552cecf402964c2fdb9d6a66fa89fec61bf07c8fd1a8c7745",
+      "rows": 48,
+      "columns": 6,
+      "header": [
+        "regime",
+        "task",
+        "method",
+        "mean_rank",
+        "display_mean_rank",
+        "comparison_count"
+      ]
+    }
+  },
+  "note": "Rebuilt directly from OOD/results; the 912-row rebuild matches the archive.",
+  "exporter_stdout": "figure: Figure_3.png sha256=b7fee018cac8dd7db9d15ddea7b05fef07175ba2d85638042482b0d3fa6549a1\npanel a: Figure_3a.csv rows=48 columns=6 sha256=67d4c31ca1f725ab61440d9b3689847b96afb310130e4060699f56755e97f8c1\npanel b: Figure_3b.csv rows=48 columns=6 sha256=9b9daff8ca7def7046fc4edcd387724abac948e5f2d850988299a63d01d6c075\npanel c: Figure_3c.csv rows=48 columns=6 sha256=e5bd8c0233a7dd1552cecf402964c2fdb9d6a66fa89fec61bf07c8fd1a8c7745\nworkbook: Figure_3_source_data.xlsx",
+  "figure3_rebuild": {
+    "raw_roots": [
+      "OOD/results/pure_ood",
+      "OOD/results/hybrid_ood/k5"
+    ],
+    "canonical_rows": 912,
+    "archived_canonical_match": true,
+    "rebuild_script": "manuscript/draft-v6/scripts/rebuild_canonical_data.py",
+    "rebuild_script_sha256": "4be9f4279c97e886be984ac0c62d392f4dedab7c28226d45f4834048ebf39865"
+  },
+  "plotting_scripts": [
+    {
+      "source": "manuscript/paper/plot/plot_figure_3.py",
+      "snapshot": "plot/plot_figure_3.py",
+      "sha256": "8efb7684fb9f81f05d42c5e743ccdc464b60bd4ff6f517b896973b2c5d587cde"
+    },
+    {
+      "source": "manuscript/draft-v6/scripts/build_submission_assets.py",
+      "snapshot": "plot/_support/build_submission_assets.py",
+      "sha256": "f103b52c4a4f7d9924bf5929f3833507e5c9ea505c862241e548ebadd8b266cd"
+    },
+    {
+      "source": "manuscript/draft-v6/scripts/rebuild_canonical_data.py",
+      "snapshot": "plot/_support/rebuild_canonical_data.py",
+      "sha256": "4be9f4279c97e886be984ac0c62d392f4dedab7c28226d45f4834048ebf39865"
+    }
+  ]
+}

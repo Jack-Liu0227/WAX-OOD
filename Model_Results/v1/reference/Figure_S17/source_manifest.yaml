@@ -1,0 +1,22 @@
+figure: Figure_S17
+derived_by: derive_source_data.py
+upstream: Figure_2/source_data/model_runs_raw_nrmse.csv
+files:
+  Figure_S17_decomposition.csv:
+    sha256: c41c77489ad65aad73cad0955c102dfb28e176535c41bdf7542f6564b9c5b34a
+    bytes: 742
+  Figure_S17_direct.csv:
+    sha256: 8ccc2c108e623474fae816efdf53eed2b4926a68f5b9d92521588c3a90d37ecb
+    bytes: 881
+  Figure_S17_shapley.csv:
+    sha256: 3a4880cee84a28920fb1919b17ad6c4a028efdf782a6d9e70720c101cd39cdbd
+    bytes: 624
+  Figure_S17_protocol_effects.csv:
+    sha256: 4240ddfd2637e1996ccf361b1ea0540ad63552a9d664fb8234ff31f7a4ac2f97
+    bytes: 602
+  Figure_S17_protocol_split.csv:
+    sha256: 99f43c30abc8cd80fa0f2a61d761c26d51f36ee0eac2a004e08da2e51fe407a3
+    bytes: 628
+  provenance.json:
+    sha256: 76aa6dc61908feee72ef10d5e67a52af0cfa030c582811c1ce79ac1232f685cf
+    bytes: 1035

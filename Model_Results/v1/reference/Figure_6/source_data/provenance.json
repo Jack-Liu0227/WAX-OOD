@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "figure_file": "manuscript/paper/Figure_6.png",
+  "figure_sha256": "f2d5903616ff4be68f6a2e67a5a8d180f05eb80adcdc6be8b4658544c1c2ec48",
+  "bundle_figure_file": "Figure_6.png",
+  "bundle_figure_sha256": "f2d5903616ff4be68f6a2e67a5a8d180f05eb80adcdc6be8b4658544c1c2ec48",
+  "manuscript_figure": "Figure 6",
+  "panel_order": [
+    "a",
+    "b",
+    "c"
+  ],
+  "workbook": "Figure_6_source_data.xlsx",
+  "workbook_sha256": "75a6848eac03912bee1a411765c717e422bd534d6c4e7e14512cf75e8a4ab61f",
+  "worksheet_names": [
+    "a",
+    "b",
+    "c"
+  ],
+  "source_files": [
+    {
+      "path": "output/calibration/figures/final_with_gpt/overview/calibration_main.png",
+      "sha256": "2f5c99a5ff1a14aa60c84da8de232a11a4b2023be499619836dc3c4b528ab089"
+    },
+    {
+      "path": "output/calibration/figures/final_with_gpt/data/method_tier_summary.csv",
+      "sha256": "3ef9dd8c5c648b6148ced18b16dcb448abdadb880d1e2b9fa85c4549dd100dd1"
+    },
+    {
+      "path": "output/calibration/figures/final_with_gpt/data/method_protocol_summary.csv",
+      "sha256": "e5d6a081f8281e5ab66e664e6805e5aaef0440458c042cf7aadeea9a454fd626"
+    }
+  ],
+  "panels": {
+    "a": {
+      "input_table": "generated panel table; see source_files and note",
+      "input_sha256": "7236e6b4d75ac793d3b98d1edfe3f394ac729ba6e0980a17e4f501a21876ac7b",
+      "output_csv": "Figure_6a.csv",
+      "output_sha256": "7236e6b4d75ac793d3b98d1edfe3f394ac729ba6e0980a17e4f501a21876ac7b",
+      "rows": 18,
+      "columns": 8,
+      "header": [
+        "protocol",
+        "method",
+        "display_method",
+        "confidence_tier",
+        "normalized_mae_mean",
+        "bootstrap_ci95_low",
+        "bootstrap_ci95_high",
+        "observation_count"
+      ]
+    },
+    "b": {
+      "input_table": "generated panel table; see source_files and note",
+      "input_sha256": "878e86f4df991c63fced3f188f98d851c24500bec2c7d538f9c5d51d1f49a5bd",
+      "output_csv": "Figure_6b.csv",
+      "output_sha256": "878e86f4df991c63fced3f188f98d851c24500bec2c7d538f9c5d51d1f49a5bd",
+      "rows": 42,
+      "columns": 6,
+      "header": [
+        "method",
+        "display_method",
+        "protocol",
+        "discrimination_mean",
+        "discrimination_valid_count",
+        "discrimination_total_count"
+      ]
+    },
+    "c": {
+      "input_table": "generated panel table; see source_files and note",
+      "input_sha256": "b3eb284a89633fcb5633e169f82c54589bba7288c25c4cc342d49c15603a8897",
+      "output_csv": "Figure_6c.csv",
+      "output_sha256": "b3eb284a89633fcb5633e169f82c54589bba7288c25c4cc342d49c15603a8897",
+      "rows": 42,
+      "columns": 7,
+      "header": [
+        "method",
+        "display_method",
+        "protocol",
+        "tier_spearman_mean",
+        "tier_spearman_valid_count",
+        "tier_spearman_total_count",
+        "tier_spearman_valid_percent"
+      ]
+    }
+  },
+  "note": "The directory filename Figure_6.png corresponds to manuscript Figure 6. Traditional-model confidence tiers were recomputed from k-NN density (mean neighbor_scores[:k], k from OOD/knn_ood/best_fold_configs.csv), binned by descending density to match GPT-5.4 per-unit High/Medium/Low counts.",
+  "exporter_stdout": "figure: Figure_6.png sha256=2c7756f23fd9b850260d97b44797fabe5796f5ddec330df3a50883967f9c597a\npanel a: Figure_6a.csv rows=18 columns=8 sha256=cfb8cbac0742a2b0b86adfaadea101eb1304342d87d59e3685d05555dc162cd3\npanel b: Figure_6b.csv rows=42 columns=6 sha256=dfb031f0ab9f12dda35727149dc869d2b41f4a3248fd9bc0590513f0ae25c768\npanel c: Figure_6c.csv rows=42 columns=7 sha256=e8c58cd4cfd1cd90a677c0ecc03649731835eb58db631fabf8ae6443610f0c7d\nworkbook: Figure_6_source_data.xlsx",
+  "plotting_scripts": [
+    {
+      "source": "manuscript/paper/plot/plot_figure_6.py",
+      "snapshot": "plot/plot_figure_6.py",
+      "sha256": "8829ce70713a45d7d9d1a821ec2b59e8827c337a979cf6f90edc04b6bfa33ec1"
+    },
+    {
+      "source": "D:/XJTU/ImportantFile/auto-design-alloy/BERT_ML/Scripts/figures/export_calibration_figure3_data.py",
+      "snapshot": "plot/_support/export_calibration_figure3_data.py",
+      "sha256": "2a20165c657d4c4dbca8030fdd6662302630543c54ece0d4b9d98c619a62709d"
+    },
+    {
+      "source": "D:/XJTU/ImportantFile/auto-design-alloy/BERT_ML/Scripts/figures/ood_figures_3_4/figure3.py",
+      "snapshot": "plot/_support/figure3.py",
+      "sha256": "5d3b8a6ee18a6bba5244c24c74cb515aa5062f8a7f42876b3ff539405e1e1e8c"
+    }
+  ]
+}

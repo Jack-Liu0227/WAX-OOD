@@ -1,0 +1,13 @@
+figure: Figure_S18
+derived_by: null   # no derivation step: the bundle table is a byte-preserving copy of the export
+upstream: D:/XJTU/ImportantFile/auto-design-alloy/BERT_ML/output/ti_leakage_matched
+files:
+  Figure_S18_model_metrics.csv:
+    sha256: b4215faf39f01bd32ac42b4cfeed1f0f692366f2d9809e4886fc08b2a7b19efa
+    bytes: 13152
+  README.md:
+    sha256: 22a878f94e6d3df3f8c0a3fbb53383e9f0b6b24ff279cccd63a8a48101e4e08a
+    bytes: 1455
+  provenance.json:
+    sha256: 918cf12c87b9569f811a3703baa0b20945c760618ae0e3432560a0e17cfc7c6d
+    bytes: 7147

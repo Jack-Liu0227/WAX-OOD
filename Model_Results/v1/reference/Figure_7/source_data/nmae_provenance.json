@@ -1,0 +1,18 @@
+{
+  "metric": "task-normalized NMAE",
+  "formula": "NMAE_t = OOD_MAE_t / IQR(Y_t), then equal-weight mean over eight tasks",
+  "task_iqr": {
+    "Al__aluminum__UTS_MPa": 170.8,
+    "HEA__hea__El": 30.8,
+    "HEA__hea__UTS_MPa": 401.5,
+    "MatbenchSteels__matbench_steels_ood__yield_strength": 356.6,
+    "Steel__steel__El": 18.91,
+    "Steel__steel__UTS_MPa": 414.0,
+    "Ti__titanium__El": 13.2,
+    "Ti__titanium__UTS_MPa": 507.3
+  },
+  "raw_inputs": [
+    "output\\training_size_ood\\csv\\selected_method_raw_ood_mae_by_task.csv",
+    "output\\training_size_ood\\figures\\data\\gpt54_degradation_ratio_by_repeat.csv"
+  ]
+}

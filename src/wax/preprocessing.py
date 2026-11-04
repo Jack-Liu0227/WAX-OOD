@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-from typing import Any, Sequence
 import warnings
+from collections.abc import Sequence
+from dataclasses import dataclass
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -276,7 +277,7 @@ def prepare_inputs(
             "excluded_features": excluded_features,
             "active_features": list(feature_names),
             "original_features": list(original_feature_names),
-            "effective_dimension": int(len(feature_names)),
+            "effective_dimension": len(feature_names),
             "feature_statistics": feature_statistics,
             "imputation_values": (
                 None

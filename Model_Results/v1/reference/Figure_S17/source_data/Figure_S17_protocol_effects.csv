@@ -1,0 +1,8 @@
+scope,n_runs,protocol,reference,cells,geom_mean_ratio,ci_low,ci_high,cells_worse,sign_test_p,mean_nrmse
+all,1440,random_cv,random_cv,96,1.0,1.0,1.0,0,1.0,0.6154
+all,1440,loco,random_cv,96,1.729,1.5849,1.9267,96,0.0,1.0867
+all,1440,sparse_x_cluster,random_cv,96,1.2403,1.1003,1.3862,71,3e-06,0.7761
+all,1440,sparse_x_single,random_cv,96,1.2568,1.0557,1.4812,73,0.0,0.8236
+all,1440,sparse_y_cluster,random_cv,96,1.8236,1.5343,2.2294,92,0.0,1.1258
+all,1440,sparse_y_single,random_cv,96,2.3294,1.881,2.9682,94,0.0,1.4892
+all,1440,target_extrapolation,random_cv,96,3.8056,2.8805,5.082,96,0.0,2.5203

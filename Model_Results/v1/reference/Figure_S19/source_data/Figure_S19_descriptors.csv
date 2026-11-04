@@ -1,0 +1,5 @@
+design,descriptor,task_pct,protocol_pct,residual_pct
+log_env,pattern_distance,19.136,57.1797,23.6843
+log_env,hhi,6.5428,37.9139,55.5433
+log_env,top1_share,8.2761,43.4149,48.309
+log_env,composition_share,64.1648,2.3878,33.4474

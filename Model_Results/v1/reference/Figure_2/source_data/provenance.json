@@ -1,0 +1,197 @@
+{
+  "schema_version": "1.0",
+  "figure_file": "manuscript/paper/Figure_2.png",
+  "figure_sha256": "497fa0dbb80dfc337fdb26e9de6c38cb4987719a790cac58cbd88d648fb33fa6",
+  "bundle_figure_file": "Figure_2.png",
+  "bundle_figure_sha256": "497fa0dbb80dfc337fdb26e9de6c38cb4987719a790cac58cbd88d648fb33fa6",
+  "manuscript_figure": "Figure 2",
+  "panel_order": [
+    "a",
+    "b",
+    "c",
+    "d"
+  ],
+  "workbook": "Figure_2_source_data.xlsx",
+  "workbook_sha256": "54e7953558f8e1e905a89aa4c87bfa21f2f17b24439de8306c0f18b38aa9ea60",
+  "worksheet_names": [
+    "a",
+    "b",
+    "c",
+    "d"
+  ],
+  "source_files": [
+    {
+      "path": "manuscript/paper/source_data/Figure_2/Figure_2a.csv",
+      "sha256": "23dd42a65534341b684c09e2d89f51e445593ed9508bcdafd5d26126ef8c12d9"
+    },
+    {
+      "path": "manuscript/paper/source_data/Figure_2/Figure_2b.csv",
+      "sha256": "b674b18bd749729a0e81f6fe9708009d2dca708c8d081ff1f6b859cc97ccddbd"
+    },
+    {
+      "path": "manuscript/paper/source_data/Figure_2/Figure_2c.csv",
+      "sha256": "a16a89834418ee75b57d4f414fe770817a4162944edb5d4e23ecb56416f6e020"
+    },
+    {
+      "path": "manuscript/paper/source_data/Figure_2/Figure_2d.csv",
+      "sha256": "795ef17dbc720a5781a3e55f7b1d7556b997a49ca3ba050c1d452b92c63dd46c"
+    },
+    {
+      "path": "manuscript/paper/plot/plot_figure_2.py",
+      "sha256": "38a608631a50828affbd39305bf85e1c5b8b2cad4afd27909ff7a987efe37e8d"
+    },
+    {
+      "path": "output/paper_figures/wx_wy_wax_framework_v6/source_data/environment_severity_raw.csv",
+      "sha256": "0fd5106c9a2f47f3d5243c87391590d399b1b6ed1ab516bec1960f1bba661252"
+    },
+    {
+      "path": "output/paper_figures/wx_wy_wax_framework_v6/source_data/model_runs_raw_nrmse.csv",
+      "sha256": "7d88096d9cd8b4b97f0d96ae0de36af4a9711bc3adfa7da5ec193ef474ce501c"
+    },
+    {
+      "path": "output/paper_figures/wx_wy_wax_framework_v6/source_data/partial_effects_raw.csv",
+      "sha256": "e91f54b67a9829c81cb09aef01aeca1ff73df726ff4c5832240bf40e7b3f07dc"
+    },
+    {
+      "path": "output/paper_figures/wx_wy_wax_framework_v6/source_data/variance_decomposition_raw.csv",
+      "sha256": "89aa9dacb78bba6173a7c5ac302df6b72efcfb7906cbad99e16526401c5c7a7b"
+    },
+    {
+      "path": "output/paper_figures/wx_wy_wax_framework_v6/statistics_raw_scale.json",
+      "sha256": "e059227a76835b92f60ba58ea4853af880ed4eac452a5ce92cc8dea34ae79b0c"
+    }
+  ],
+  "panels": {
+    "a": {
+      "input_table": "manuscript/paper/source_data/Figure_2/Figure_2a.csv",
+      "input_sha256": "23dd42a65534341b684c09e2d89f51e445593ed9508bcdafd5d26126ef8c12d9",
+      "output_csv": "Figure_2a.csv",
+      "output_sha256": "23dd42a65534341b684c09e2d89f51e445593ed9508bcdafd5d26126ef8c12d9",
+      "rows": 80,
+      "columns": 17,
+      "header": [
+        "task_id",
+        "base_strategy",
+        "fold_label",
+        "environment_id",
+        "Wx",
+        "Wy",
+        "Wx_random",
+        "Wy_random",
+        "Rx",
+        "Ry",
+        "z_Rx",
+        "z_Ry",
+        "interaction_raw",
+        "pattern_distance",
+        "hhi",
+        "top1_share",
+        "composition_share"
+      ]
+    },
+    "b": {
+      "input_table": "manuscript/paper/source_data/Figure_2/Figure_2b.csv",
+      "input_sha256": "b674b18bd749729a0e81f6fe9708009d2dca708c8d081ff1f6b859cc97ccddbd",
+      "output_csv": "Figure_2b.csv",
+      "output_sha256": "b674b18bd749729a0e81f6fe9708009d2dca708c8d081ff1f6b859cc97ccddbd",
+      "rows": 46,
+      "columns": 20,
+      "header": [
+        "q",
+        "threshold_x",
+        "threshold_y",
+        "n_total",
+        "n_high_x",
+        "n_high_y",
+        "high_fraction_x",
+        "high_fraction_y",
+        "observed_count",
+        "expected_count_independent",
+        "expected_count_nominal",
+        "observed_fraction",
+        "expected_fraction_independent",
+        "expected_fraction_nominal",
+        "observed_minus_expected",
+        "occupancy_ratio",
+        "relative_emptiness_candidate",
+        "independence_null_lower95",
+        "independence_null_upper95",
+        "weighting"
+      ]
+    },
+    "c": {
+      "input_table": "manuscript/paper/source_data/Figure_2/Figure_2c.csv",
+      "input_sha256": "a16a89834418ee75b57d4f414fe770817a4162944edb5d4e23ecb56416f6e020",
+      "output_csv": "Figure_2c.csv",
+      "output_sha256": "a16a89834418ee75b57d4f414fe770817a4162944edb5d4e23ecb56416f6e020",
+      "rows": 160,
+      "columns": 5,
+      "header": [
+        "predictor",
+        "severity_ratio",
+        "estimate",
+        "ci_low",
+        "ci_high"
+      ]
+    },
+    "d": {
+      "input_table": "manuscript/paper/source_data/Figure_2/Figure_2d.csv",
+      "input_sha256": "795ef17dbc720a5781a3e55f7b1d7556b997a49ca3ba050c1d452b92c63dd46c",
+      "output_csv": "Figure_2d.csv",
+      "output_sha256": "795ef17dbc720a5781a3e55f7b1d7556b997a49ca3ba050c1d452b92c63dd46c",
+      "rows": 6,
+      "columns": 3,
+      "header": [
+        "block",
+        "r2_share",
+        "percent_total_variance"
+      ]
+    }
+  },
+  "note": "Figure_2a.csv contains the 80 visible non-RandCV environments. Panels b/c/d are the authoritative eight-task raw-scale analyses: occupancy, adjusted effects, and blockwise variance decomposition, respectively. Panel d uses the pooled task-and-model fixed-effects baseline; task and model identities are not separated in this source table.",
+  "exporter_stdout": "figure: Figure_2.png sha256=497fa0dbb80dfc337fdb26e9de6c38cb4987719a790cac58cbd88d648fb33fa6\npanel a: Figure_2a.csv rows=80 columns=17 sha256=2444355ec51928a8377bd41645eca3075eae12e212cdd94c419dcfd5973749ff\npanel b: Figure_2b.csv rows=46 columns=20 sha256=ff3fe139c4d6cbb8efa9df3356c44fc5890b376d5e7994e73c06296f4655124a\npanel c: Figure_2c.csv rows=160 columns=5 sha256=a16a89834418ee75b57d4f414fe770817a4162944edb5d4e23ecb56416f6e020\npanel d: Figure_2d.csv rows=6 columns=3 sha256=795ef17dbc720a5781a3e55f7b1d7556b997a49ca3ba050c1d452b92c63dd46c\nworkbook: Figure_2_source_data.xlsx",
+  "panel_a_plot_filter": {
+    "source_table": "manuscript/paper/source_data/Figure_2/Figure_2a.csv",
+    "source_rows": 80,
+    "plotted_rows": 80,
+    "excluded_rows": 0,
+    "excluded_protocol": "RandCV",
+    "reason": "Figure_2a.csv is the canonical 80-row non-RandCV panel table; RandCV is omitted from the visible panel and retained only in upstream normalization inputs.",
+    "plotting_script": "manuscript/paper/plot/plot_figure_2.py",
+    "plotting_script_sha256": "38a608631a50828affbd39305bf85e1c5b8b2cad4afd27909ff7a987efe37e8d"
+  },
+  "aluminum_refresh": {
+    "source_dataset": "datasets/Al_Alloys/aluminum.csv",
+    "source_rows": 785,
+    "source_sha256": "1ce005429bce244e9ef57350ae4f659d6753e3eaf01db79c041dfdc237edc146",
+    "changed_files": [
+      "Figure_2a.csv",
+      "Figure_2b.csv"
+    ]
+  },
+  "active_render_q005": {
+    "figure": "reproduced/Figure_2.png",
+    "figure_sha256": "8d16e06c4413b3842b547282e114a996d74a4710bfe6421564723f527685c611",
+    "dpi": 600,
+    "dimensions": [
+      4287,
+      4270
+    ],
+    "configuration": "Figure_2.yaml",
+    "configuration_sha256": "c3a44cd8e1ec86d369e1a8c42f42d1f7c1963ffb8ee07af9cb6cd23b2c198474",
+    "renderer": "plot_figure_2.py",
+    "renderer_sha256": "c4816792830a847368a2357404bd356fccfa7da0f9e85985c5ba981be2452309",
+    "occupancy_panel": "b",
+    "occupancy_source": "source_data/Figure_2b_q005.csv",
+    "occupancy_source_sha256": "293650f90911b4dc3349ab70ff63c2f391d3631b61d2dcf682afaf94fd1d2b8c",
+    "quantile_start": 0.5,
+    "quantile_stop": 0.95,
+    "quantile_step": 0.05,
+    "quantile_count": 10,
+    "preserved_archives": [
+      "source_data/Figure_2b.csv",
+      "source_data/Figure_2.png",
+      "source_data/Figure_2_source_data.xlsx"
+    ]
+  }
+}

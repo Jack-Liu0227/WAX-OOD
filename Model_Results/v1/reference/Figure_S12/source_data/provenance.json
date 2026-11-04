@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.1",
+  "manuscript_figure": "Supplementary Figure 12",
+  "figure_file": "manuscript/paper/supplementary_figures/Figure_12.png",
+  "figure_sha256": "e1e62fdb3c5b0e18ee8f6be223098b567ebf8042586f2506b36458da05c91bb1",
+  "source_files": [
+    {
+      "path": "D:/XJTU/ImportantFile/auto-design-alloy/BERT_ML/output/top_tail_loco_proximity/xspace/csv/threshold_sweep_space_shift.csv",
+      "bundle_file": "Figure_12a.csv",
+      "sha256": "1eec2b527ca9334b6382680a0a1e2c9907a0b5fdc5e41b820400b3f89ce4550e",
+      "rows": 190,
+      "columns": 29
+    },
+    {
+      "path": "D:/XJTU/ImportantFile/auto-design-alloy/BERT_ML/output/top_tail_loco_proximity/xspace/csv/threshold_sweep_summary.csv",
+      "bundle_file": "Figure_12b.csv",
+      "sha256": "dfc7d7e1a1a36c291d821123166b9dfabb4e264b14b29a6fb1ae0be12d13575d",
+      "rows": 190,
+      "columns": 34
+    },
+    {
+      "path": "D:/XJTU/ImportantFile/auto-design-alloy/BERT_ML/output/top_tail_loco_proximity/xspace/csv/threshold_sweep_sample_level.csv",
+      "bundle_file": "Figure_12c.csv",
+      "sha256": "470025fd91a521246c3d907df2b5b5864201d0696f979f93ca173ada9fc94283",
+      "rows": 242865,
+      "columns": 15
+    },
+    {
+      "path": "D:/XJTU/ImportantFile/auto-design-alloy/BERT_ML/output/top_tail_loco_proximity/xspace/csv/analysis_manifest.csv",
+      "bundle_file": "analysis_manifest.csv",
+      "sha256": "9a6d1e954a46d73345e74b2ff0937b40dae0d460ace8332eb1fe0e21dfb40df3",
+      "rows": 10,
+      "columns": 15
+    },
+    {
+      "path": "D:/XJTU/ImportantFile/auto-design-alloy/BERT_ML/output/top_tail_loco_proximity/xspace/csv/analysis_config_resolved.json",
+      "bundle_file": "analysis_config_resolved.json",
+      "sha256": "6587c2da9cf959744110f490938ffb4234925f0834564fe2da2b5b71bcb4e700"
+    }
+  ],
+  "plotting_scripts": [
+    {
+      "source": "D:/XJTU/ImportantFile/auto-design-alloy/BERT_ML/Scripts/analysis/analyze_top_tail_loco_proximity.py",
+      "snapshot": "plot/plot_figure_S12.py",
+      "sha256": "99e4fb16ff106b7df3230a660401c2d593106a835933ce7c15f0fe1cefe194ba"
+    }
+  ],
+  "note": "Tail-fraction sensitivity of target-space and feature-space distances. Canonical data retain the threshold-by-task distance table, the threshold summary, and all sample-level threshold assignments.",
+  "support_scripts": [
+    {
+      "source": "D:/XJTU/ImportantFile/auto-design-alloy/BERT_ML/Scripts/analysis/analyze_top_tail_loco_proximity.py",
+      "snapshot": "plot/_support/analyze_top_tail_loco_proximity.py",
+      "sha256": "99e4fb16ff106b7df3230a660401c2d593106a835933ce7c15f0fe1cefe194ba"
+    },
+    {
+      "source": "D:/XJTU/ImportantFile/auto-design-alloy/BERT_ML/Scripts/analysis/export_three_space_w_ood_report.py",
+      "snapshot": "plot/_support/export_three_space_w_ood_report.py",
+      "sha256": "2df15ac8e3bf6d2939644f39226228c05f409d56e44245a4e58b84d356a0c701"
+    }
+  ]
+}

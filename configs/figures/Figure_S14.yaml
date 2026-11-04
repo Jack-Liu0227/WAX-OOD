@@ -1,0 +1,22 @@
+figure_id: Figure_S14
+canvas: {width_mm: 240, height_mm: 145, dpi: 600, facecolor: white}
+font: {family: [Times New Roman], mathtext_family: stix, base_size: 13, axis_label_size: 14, colorbar_label_size: 14, tick_size: 13, title_size: 14, legend_size: 13, legend_title_size: 13, annotation_size: 13, panel_label_size: 17, panel_label_weight: bold}
+layout: {left: 0.08, right: 0.98, bottom: 0.16, top: 0.93, wspace: 0.28, hspace: 0.44}
+data: {summary: source_data/Figure_S14a.csv}
+axes: {xlabel: 'Training-set size (%)', ylabel: 'Random-CV MAE (native task units)'}
+tasks:
+  - {panel_label: a, id: Al__aluminum__UTS_MPa, label: 'Al | UTS'}
+  - {panel_label: b, id: HEA__hea__El, label: 'HEA | El'}
+  - {panel_label: c, id: HEA__hea__UTS_MPa, label: 'HEA | UTS'}
+  - {panel_label: d, id: MatbenchSteels__matbench_steels_ood__yield_strength, label: 'MatbenchSteels | YS'}
+  - {panel_label: e, id: Steel__steel__El, label: 'Steel | El'}
+  - {panel_label: f, id: Steel__steel__UTS_MPa, label: 'Steel | UTS'}
+  - {panel_label: g, id: Ti__titanium__El, label: 'Ti | El'}
+  - {panel_label: h, id: Ti__titanium__UTS_MPa, label: 'Ti | UTS'}
+methods:
+  - {source: Traditional-best, label: Traditional, color: '#2E5B88'}
+  - {source: BERT-best, label: BERT, color: '#D95F02'}
+  - {source: LLM-Prop, label: LLM-Prop, color: '#1B9E77'}
+  - {source: TabPFN Numeric, label: TabPFN numeric, color: '#7570B3'}
+  - {source: TabPFN Text, label: TabPFN text, color: '#2B8CBE'}
+  - {source: GPT-5.4, label: GPT-5.4, color: '#262626'}

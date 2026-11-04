@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.0",
+  "figure_file": "manuscript/paper/Figure_7.png",
+  "figure_sha256": "61eaf75d5d45a1145beb54dd1b1d21880cb60bce84b6084c1bafb3e8f2e66f6b",
+  "bundle_figure_file": "Figure_7.png",
+  "bundle_figure_sha256": "61eaf75d5d45a1145beb54dd1b1d21880cb60bce84b6084c1bafb3e8f2e66f6b",
+  "manuscript_figure": "Figure 7",
+  "panel_order": [
+    "a",
+    "b",
+    "c",
+    "d"
+  ],
+  "workbook": "Figure_7_source_data.xlsx",
+  "workbook_sha256": "3884329b5839e073195dc00bc2f2ea7b87e3b40d231174e0b0e02144e1ff7b63",
+  "worksheet_names": [
+    "a",
+    "b",
+    "c",
+    "d"
+  ],
+  "source_files": [
+    {
+      "path": "output/training_size_ood/csv/selected_degradation_ratio_by_repeat.csv",
+      "sha256": "4a3a1254eddc83e103eb084469d9b503013f698bf323d2e61ccbf61ad3f48415"
+    },
+    {
+      "path": "output/training_size_ood/figures/data/gpt54_degradation_ratio_by_repeat.csv",
+      "sha256": "d5cf650a48ee8d859b237db1bc33cd940cf9dd514a881bf3ae6874515e866094"
+    },
+    {
+      "path": "output/training_size_ood/manifest.json",
+      "sha256": "a1c30476067f05bed70b11582bfdb3c95e740d057baef5d9407f627e0e5e99f4"
+    }
+  ],
+  "panels": {
+    "a": {
+      "input_table": "generated panel table; see source_files and note",
+      "input_sha256": "1bd31465e219a88588bf3a4559a5d1ae799c1b2fe925cc901d0a467cc4df2990",
+      "output_csv": "Figure_7a.csv",
+      "output_sha256": "1bd31465e219a88588bf3a4559a5d1ae799c1b2fe925cc901d0a467cc4df2990",
+      "rows": 30,
+      "columns": 13,
+      "header": [
+        "source_method",
+        "display_method",
+        "failure_axis",
+        "training_fraction",
+        "task_count",
+        "repeat_count_per_task",
+        "mean_degradation_ratio",
+        "ci95_low",
+        "ci95_high",
+        "bootstrap_iterations",
+        "bootstrap_seed",
+        "bootstrap_stream",
+        "bootstrap_group_index"
+      ]
+    },
+    "b": {
+      "input_table": "generated panel table; see source_files and note",
+      "input_sha256": "05b3828c63f3175a21cc1e589818623ea61b5912c2fbbce4b41de8bbfbc2be92",
+      "output_csv": "Figure_7b.csv",
+      "output_sha256": "05b3828c63f3175a21cc1e589818623ea61b5912c2fbbce4b41de8bbfbc2be92",
+      "rows": 30,
+      "columns": 13,
+      "header": [
+        "source_method",
+        "display_method",
+        "failure_axis",
+        "training_fraction",
+        "task_count",
+        "repeat_count_per_task",
+        "mean_degradation_ratio",
+        "ci95_low",
+        "ci95_high",
+        "bootstrap_iterations",
+        "bootstrap_seed",
+        "bootstrap_stream",
+        "bootstrap_group_index"
+      ]
+    },
+    "c": {
+      "input_table": "generated panel table; see source_files and note",
+      "input_sha256": "b0d2701af0a9c6eb88a83a1c3b7859ac56a92fcff210715c7d09374e36d44c29",
+      "output_csv": "Figure_7c.csv",
+      "output_sha256": "054005cfdb2efedf64a6e1f4e0aebf650d9497f571c7cb00eba3bab9d0cd9d3f",
+      "rows": 30,
+      "columns": 13,
+      "header": [
+        "source_method",
+        "display_method",
+        "failure_axis",
+        "training_fraction",
+        "task_count",
+        "repeat_count_per_task",
+        "mean_task_normalized_nmae",
+        "ci95_low",
+        "ci95_high",
+        "mean_native_ood_mae_audit",
+        "task_scale",
+        "bootstrap_iterations",
+        "bootstrap_seed"
+      ]
+    },
+    "d": {
+      "input_table": "generated panel table; see source_files and note",
+      "input_sha256": "27847b5fe11979fa7906d438ce5452831595ffcb47b071e01995e088a6873202",
+      "output_csv": "Figure_7d.csv",
+      "output_sha256": "e6520d798abb90177b0284d4d9322ec09e99f09f726a7eeec4163b2284f99524",
+      "rows": 30,
+      "columns": 13,
+      "header": [
+        "source_method",
+        "display_method",
+        "failure_axis",
+        "training_fraction",
+        "task_count",
+        "repeat_count_per_task",
+        "mean_task_normalized_nmae",
+        "ci95_low",
+        "ci95_high",
+        "mean_native_ood_mae_audit",
+        "task_scale",
+        "bootstrap_iterations",
+        "bootstrap_seed"
+      ]
+    }
+  },
+  "note": "Panels c-d report task-normalized OOD MAE (OOD MAE divided by full-dataset task IQR), while panels a-b retain the raw degradation ratio D without log transformation.",
+  "exporter_stdout": "figure: Figure_7.png sha256=fba5a89db9b6084859518a6599ceb31e323c4a533ba7ba62e95c5e893dd74ec5\npanel a: Figure_7a.csv rows=30 columns=13 sha256=1bd31465e219a88588bf3a4559a5d1ae799c1b2fe925cc901d0a467cc4df2990\npanel b: Figure_7b.csv rows=30 columns=13 sha256=05b3828c63f3175a21cc1e589818623ea61b5912c2fbbce4b41de8bbfbc2be92\npanel c: Figure_7c.csv rows=30 columns=13 sha256=b0d2701af0a9c6eb88a83a1c3b7859ac56a92fcff210715c7d09374e36d44c29\npanel d: Figure_7d.csv rows=30 columns=13 sha256=27847b5fe11979fa7906d438ce5452831595ffcb47b071e01995e088a6873202\nworkbook: Figure_7_source_data.xlsx",
+  "hierarchical_bootstrap": {
+    "iterations": 10000,
+    "seed": 20260707,
+    "outer_level": "task",
+    "inner_level": "training-subset repeat",
+    "common_task_count": 8
+  },
+  "plotting_scripts": [
+    {
+      "source": "manuscript/paper/plot/plot_figure_7.py",
+      "snapshot": "plot/plot_figure_7.py",
+      "sha256": "6b69f5cca1163a5eb1d8f0f33529f6be4bdaeb02548e5a6a04245ca5c2c9f18e"
+    },
+    {
+      "source": "D:/XJTU/ImportantFile/auto-design-alloy/BERT_ML/Scripts/figures/ood_figures_3_4/build_training_size_task_figures.py",
+      "snapshot": "plot/_support/build_training_size_task_figures.py",
+      "sha256": "f7e7bc2f7dc66dd3346c1497c101ad69ded02c2c74dfbe052a05b7959e104b95"
+    },
+    {
+      "source": "D:/XJTU/ImportantFile/auto-design-alloy/BERT_ML/Scripts/figures/ood_figures_3_4/training_size_task_figures.py",
+      "snapshot": "plot/_support/training_size_task_figures.py",
+      "sha256": "71fabc52b9695b094d1ddbee21d145a4dd0910ad5437f8810620be0eebfc9c98"
+    },
+    {
+      "source": "D:/XJTU/ImportantFile/auto-design-alloy/BERT_ML/Scripts/figures/ood_figures_3_4/training_size_gpt54_adapter.py",
+      "snapshot": "plot/_support/training_size_gpt54_adapter.py",
+      "sha256": "7e66d2897edf038ddd3c56ac50d52fa29ffd8137e80c213da6c7dfd098582911"
+    }
+  ]
+}

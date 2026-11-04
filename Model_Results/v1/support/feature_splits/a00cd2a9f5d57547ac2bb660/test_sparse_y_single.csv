@@ -1,0 +1,6 @@
+ID,reference_id,Al(wt%),Cr(wt%),Fe(wt%),Mo(wt%),Nb(wt%),Sn(wt%),Ti(wt%),V(wt%),Zr(wt%),Solution Temperature(℃),Solution Time(h),Aging Temperature(℃),Aging Time(h),Thermo-Mechanical Treatment Temperature(℃),Deformation(%),Processing_Description,UTS(MPa),El(%)
+2,23,0.0,0.0,0.0,2.96,11.8,2.95,76.38000000000001,0.0,5.91,0,0.0,0,0.0,20,0.0,No processing,519.0,6.4
+110,137,0.0,0.0,0.0,0.0,24.0,0.0,76.0,0.0,0.0,800,1.0,0,0.0,20,85.0,the first heat treatment is Solution treatment at 800.0℃ for 1.0 hours. the second heat treatment is Cold rolling at 20℃ with 85.0% reduction,411.0,30.69
+132,154,0.0,0.0,0.0,4.08,24.58,2.2,62.7,0.0,6.44,800,0.5,0,0.0,20,85.0,the first heat treatment is Solution treatment at 800.0℃ for 0.5 hours. the second heat treatment is Cold rolling at 20℃ with 85.0% reduction,1110.0,4.42
+178,热处理对TC33钛合金组织定量分析及性能影响规律研究 - 中国知网 (cnki.net),8.799999999999999,0.91,0.8500000000000001,2.47,0.0,0.0,82.31,4.66,0.0,860,2.0,500,3.0,20,0.0,the first heat treatment is Solution treatment at 860.0℃ for 2.0 hours. the second heat treatment is Aging at 500.0℃ for 3.0 hours,1492.81,3.22
+217,时效处理对固溶冷拉态TB10钛合金组织与性能的影响 (xjtu.edu.cn),5.46,5.67,0.0,2.0500000000000003,0.0,0.0,76.96,7.71,2.15,800,0.5,450,8.0,20,0.0,the first heat treatment is Solution treatment at 800.0℃ for 0.5 hours. the second heat treatment is Aging at 450.0℃ for 8.0 hours,1700.0,0.07

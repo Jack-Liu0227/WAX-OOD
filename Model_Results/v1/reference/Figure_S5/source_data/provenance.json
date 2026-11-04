@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.1",
+  "manuscript_figure": "Supplementary Figure 5",
+  "figure_file": "manuscript/paper/supplementary_figures/Figure_5.png",
+  "figure_sha256": "ef3ad69440804118ec7d6b84ad51e976c0e4b074ce3013164122b1b7c09d86e7",
+  "source_files": [
+    {
+      "path": "output/paper_figures/wx_wy_wax_framework_v6/source_data/task_attribution_hea_el_matrix.csv",
+      "bundle_file": "Figure_5a.csv",
+      "sha256": "31d6f9b44b69a678e79242b99485a8ede19559a1d9265737cd4942dde43667d1",
+      "rows": 24,
+      "columns": 16
+    },
+    {
+      "path": "output/paper_figures/wx_wy_wax_framework_v6/source_data/task_attribution_hea_el_sample_target_beeswarm.csv",
+      "bundle_file": "Figure_5b.csv",
+      "sha256": "779386941d9de4175cf8346e7b3d693373d57b26456ddaf6589c80d30335cdb2",
+      "rows": 1470,
+      "columns": 23
+    },
+    {
+      "path": "output/paper_figures/wx_wy_wax_framework_v6/source_data/task_attribution_hea_el_feature_correlations.csv",
+      "bundle_file": "Figure_5c.csv",
+      "sha256": "788fe2ce88831fa32913b6b44e114133e26bf4ecb610feb581bbe99875a45b3a",
+      "rows": 22,
+      "columns": 6
+    },
+    {
+      "path": "output/paper_figures/wx_wy_wax_framework_v6/source_data/task_attribution_hea_el_error_model_coefficients.csv",
+      "bundle_file": "Figure_5d.csv",
+      "sha256": "55665034d216b6dc03ca3fe6caf4bcd26872aa04fbce0e9fafd9f896dba74e00",
+      "rows": 4,
+      "columns": 5
+    },
+    {
+      "path": "output/paper_figures/wx_wy_wax_framework_v6/source_data/task_attribution_hea_el_error_model_bootstrap.csv",
+      "bundle_file": "Figure_5e.csv",
+      "sha256": "590f81cbd551ad5b8ff06ff2f9328f30237c3d325d3ce418f268713ae5bbbe86",
+      "rows": 2000,
+      "columns": 16
+    }
+  ],
+  "plotting_scripts": [
+    {
+      "source": "manuscript/draft-v6/scripts/build_shift_and_wax_figures.py",
+      "snapshot": "plot/plot_figure_S5.py",
+      "sha256": "17a11c219c59694f43f847398ae32b266720df75a11cf8ac377cd1eebbebc14c"
+    }
+  ],
+  "note": "Task-resolved published WaX application for hea_el. The five canonical CSVs retain the feature-share matrix, sample-level display data, feature-association results, coefficient table and complete environment-cluster bootstrap coefficients used by the task figure.",
+  "support_scripts": [
+    {
+      "source": "manuscript/draft-v6/scripts/build_shift_and_wax_figures.py",
+      "snapshot": "plot/_support/build_shift_and_wax_figures.py",
+      "sha256": "17a11c219c59694f43f847398ae32b266720df75a11cf8ac377cd1eebbebc14c"
+    }
+  ]
+}

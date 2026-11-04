@@ -1,0 +1,17 @@
+﻿figure_id: Figure_S15
+source_data:
+  - path: source_data/task_iqr.csv
+    sha256: 247b0ca59794148bfce832a0cbd559e1c72528d6907b32844b965bdc32e3889a
+  - path: source_data/Figure_S15a.csv
+    sha256: f5965a3b3df1d5c8fa21d53ddd2356382516de6a2d8cfa84ba055e9a8ba2c916
+  - path: source_data/Figure_S15b.csv
+    sha256: 61183e4b800035312aa2fdeb8b8337a15917f72346de8a5c8d65dd2f0b1fc3a5
+  - path: source_data/Figure_S15c.csv
+    sha256: d5cf650a48ee8d859b237db1bc33cd940cf9dd514a881bf3ae6874515e866094
+  - path: source_data/provenance.json
+    sha256: 8d0009eadceec0272e0f9d6d569c686d94742dae379bcc9ff72e754361b14053
+  - path: source_data/README.md
+    sha256: 01c6c128b40b6522008e5c93120495a3097b67241b6ee3459ecc1e52f8fd779a
+  - path: source_data/run_inventory.csv
+    sha256: 0a3a64aed06f07f8cf62879d2d02ac381595dec75f3cba486d62bec093303df1
+

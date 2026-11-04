@@ -1,0 +1,1829 @@
+schema_version: 2
+inputs: Model_Results/v1
+output: output/reproduction
+figures:
+- Figure_2
+- Figure_3
+- Figure_5
+- Figure_6
+- Figure_7
+- Figure_S2
+- Figure_S3
+- Figure_S4
+- Figure_S5
+- Figure_S6
+- Figure_S7
+- Figure_S8
+- Figure_S9
+- Figure_S10
+- Figure_S11
+- Figure_S12
+- Figure_S13
+- Figure_S14
+- Figure_S15
+- Figure_S16
+- Figure_S17
+- Figure_S18
+- Figure_S19
+- Figure_S20
+- Figure_S21
+dpi: 600
+severity_fields:
+- Rx
+- Ry
+- pattern_distance
+- hhi
+- top1_share
+- composition_share
+blocks:
+  Covariate shift:
+  - z_Rx
+  Target shift:
+  - z_Ry
+  WaX pattern:
+  - z_pattern_distance
+  - z_hhi
+  - z_top1_share
+  - z_composition_share
+  Interaction:
+  - interaction_raw
+ranking:
+  family_candidates:
+    Traditional-best:
+    - CatBoost
+    - LightGBM
+    - MLP
+    - RF
+    - XGB
+    BERT-best:
+    - MatSciBERT
+    - SciBERT
+    - SteelBERT
+  fixed_methods:
+    TabPFN-2.5-Plus-Numeric: TabPFN Numeric
+    TabPFN-2.5-Plus-Text: TabPFN Text
+    LLM-Prop: LLM-Prop
+    GPT-5.4: GPT-5.4
+training:
+  methods:
+  - Traditional-best
+  - BERT-best
+  - LLM-Prop
+  - TabPFN Numeric
+  - TabPFN Text
+  - GPT-5.4
+  fractions:
+  - 0.2
+  - 0.4
+  - 0.6
+  - 0.8
+  - 1.0
+  replicates: 10000
+  seed: 20260707
+  labels:
+    Traditional-best: Traditional (best)
+    BERT-best: BERT (best)
+    LLM-Prop: LLM-Prop
+    TabPFN Numeric: TabPFN-2.5+ (Numeric)
+    TabPFN Text: TabPFN-2.5+ (Text)
+    GPT-5.4: GPT-5.4
+calibration:
+  methods:
+  - Traditional-best
+  - BERT-best
+  - LLM-Prop
+  - TabPFN-2.5-Plus-Numeric
+  - TabPFN-2.5-Plus-Text
+  - GPT-5.4
+  protocols:
+  - RandomCV
+  - LOCO
+  - Extrapolation
+  - SparseXcluster
+  - SparseXsingle
+  - SparseYcluster
+  - SparseYsingle
+  tiers:
+  - High
+  - Medium
+  - Low
+  risk_scores:
+    High: 1.0
+    Medium: 2.0
+    Low: 3.0
+  bootstrap_iterations: 10000
+  bootstrap_seed: 20260715
+task_attribution:
+  Figure_S4: al_uts
+  Figure_S5: hea_el
+  Figure_S6: hea_uts
+  Figure_S7: matbench_steel_ys
+  Figure_S8: steel_el
+  Figure_S9: steel_uts
+  Figure_S10: ti_el
+solver:
+  rscript: Rscript
+  taskwise_bootstrap: 2000
+  seed: 42
+matched_metric_precision:
+  xgboost: float32
+  mlp: float32
+  scibert: float32
+  steelbert: float32
+  matscibert: float32
+  catboost: target_float32
+  lightgbm: target_float32
+  sklearn_rf: target_float32
+  llmprop-t5: float64
+  TabPFN-2.5-Plus-Numeric: float64
+  TabPFN-2.5-Plus-Text: float64
+include_s20_variants: true
+publication_spec:
+  METHOD_ORDER:
+  - RandCV
+  - Extra.
+  - LOCO
+  - SX-sgl
+  - SX-cls
+  - SY-sgl
+  - SY-cls
+  BASELINE_METHOD: RandCV
+  STRATEGY_TO_METHOD:
+    random_cv_baseline: RandCV
+    target_extrapolation: Extra.
+    loco: LOCO
+    sparse_x_single: SX-sgl
+    sparse_x_cluster: SX-cls
+    sparse_y_single: SY-sgl
+    sparse_y_cluster: SY-cls
+  METHOD_COLORS:
+    RandCV: '#666666'
+    Extra.: '#2F6DB0'
+    LOCO: '#D62728'
+    SX-sgl: '#F28E2B'
+    SX-cls: '#C65D00'
+    SY-sgl: '#2A9D8F'
+    SY-cls: '#147D75'
+  TASK_ORDER:
+  - Ti-UTS
+  - Ti-El
+  - Al-UTS
+  - HEA-UTS
+  - HEA-El
+  - Steel-UTS
+  - Steel-El
+  - Matbench Steel-YS
+  - Matbench Experimental Gap
+  - Matbench Dielectric-n
+  - Matbench JDFT2D-exfoliation
+  - Matbench log-GVRH
+  - Matbench log-KVRH
+  - Matbench MP-e_form
+  - Matbench MP-gap
+  - Matbench Perovskites-e_form
+  - Matbench Phonons-last_peak
+  - Al2-UTS
+  EXCLUDED_TASKS:
+  - HEA-YS
+  - Steel-YS
+  TASK_MARKERS:
+  - o
+  - s
+  - ^
+  - D
+  - P
+  - X
+  - v
+  - <
+  - '>'
+  - p
+  - h
+  - '8'
+  - H
+  - d
+  - +
+  - x
+  - '1'
+  - '*'
+  HIGH_SEVERITY_REGION:
+  - 8.0
+  - 5.0
+  REGION_FACE: '#D7E3F0'
+  REGION_EDGE: '#6B8097'
+  ALLOY_DISPLAY:
+    ti: Ti
+    al: Al
+    al2: Al2
+    hea: HEA
+    steel: Steel
+    matbenchsteels: Matbench Steel
+  TARGET_DISPLAY:
+    uts: UTS
+    ys: YS
+    el: El
+registry:
+  Figure_2:
+    renderer: figure_2.py
+    tables:
+      Figure_2a.csv:
+        mode: derived
+        origin: severity ratios from frozen OT evaluations; population scaling
+        header_rows: 1
+        numeric_columns:
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+        - 16
+      Figure_2a_relationship_statistics.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 1
+        numeric_columns:
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+      Figure_2a_task_protocol_summaries.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 1
+        numeric_columns:
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+      Figure_2b.csv:
+        mode: derived
+        origin: weighted occupancy; 2000 fresh independent-marginal resamples
+        header_rows: 1
+        numeric_columns:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+        - 16
+        - 17
+        - 18
+      Figure_2b_q005.csv:
+        mode: derived
+        origin: weighted occupancy; 2000 fresh independent-marginal resamples
+        header_rows: 1
+        numeric_columns:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+        - 16
+        - 17
+        - 18
+      Figure_2c.csv:
+        mode: derived
+        origin: partial response from fresh fit/bootstrap on frozen grid
+        header_rows: 1
+        numeric_columns:
+        - 1
+        - 2
+        - 3
+        - 4
+      Figure_2c_coefficients.csv:
+        mode: derived
+        origin: OLS and 2000 fresh environment-cluster resamples
+        header_rows: 1
+        numeric_columns:
+        - 1
+        - 2
+        - 3
+        - 4
+      Figure_2d.csv:
+        mode: derived
+        origin: all 16 subset fits; exact block Shapley weights
+        header_rows: 1
+        numeric_columns:
+        - 1
+        - 2
+      model_runs_raw_nrmse.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 1
+        numeric_columns:
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+        - 16
+        - 17
+        - 18
+        - 19
+  Figure_3:
+    renderer: figure_3.py
+    tables:
+      Figure_3a.csv:
+        mode: derived
+        origin: sample prediction errors; declared family selection; complete-case
+          mean ranks
+        header_rows: 1
+        numeric_columns:
+        - 3
+        - 4
+        - 5
+      Figure_3b.csv:
+        mode: derived
+        origin: sample prediction errors; declared family selection; complete-case
+          mean ranks
+        header_rows: 1
+        numeric_columns:
+        - 3
+        - 4
+        - 5
+      Figure_3c.csv:
+        mode: derived
+        origin: sample prediction errors; declared family selection; complete-case
+          mean ranks
+        header_rows: 1
+        numeric_columns:
+        - 3
+        - 4
+        - 5
+  Figure_5:
+    renderer: figure_5.py
+    tables:
+      Figure_5a.csv:
+        mode: derived
+        origin: feature ordering and percentages from frozen global OT relevance
+        header_rows: 1
+        numeric_columns:
+        - 1
+        - 2
+        - 3
+      Figure_5b.csv:
+        mode: derived
+        origin: percentages/signs/clipping from frozen per-sample OT relevance; retained
+          display jitter
+        header_rows: 1
+        numeric_columns:
+        - 5
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+        - 16
+        - 17
+        - 18
+        - 20
+        - 21
+        - 22
+      Figure_5c.csv:
+        mode: derived
+        origin: feature ordering and percentages from frozen global OT relevance
+        header_rows: 1
+        numeric_columns:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+      Figure_5d.csv:
+        mode: derived
+        origin: task-specific fit and 2000 fresh cluster resamples
+        header_rows: 1
+        numeric_columns:
+        - 1
+        - 2
+        - 3
+        - 4
+  Figure_6:
+    renderer: figure_6.py
+    tables:
+      Figure_6a.csv:
+        mode: derived
+        origin: density tier verification; sample-level errors; fresh 10000-replicate
+          task/protocol-cell bootstrap
+        header_rows: 1
+        numeric_columns:
+        - 4
+        - 5
+        - 6
+        - 7
+      Figure_6b.csv:
+        mode: derived
+        origin: density tier verification; sample-level errors; fresh 10000-replicate
+          task/protocol-cell bootstrap
+        header_rows: 1
+        numeric_columns:
+        - 3
+        - 4
+        - 5
+      Figure_6c.csv:
+        mode: derived
+        origin: density tier verification; sample-level errors; fresh 10000-replicate
+          task/protocol-cell bootstrap
+        header_rows: 1
+        numeric_columns:
+        - 3
+        - 4
+        - 5
+        - 6
+  Figure_7:
+    renderer: figure_7.py
+    tables:
+      Figure_7a.csv:
+        mode: derived
+        origin: task-then-repeat hierarchical bootstrap; fresh 10000 resamples
+        header_rows: 1
+        numeric_columns:
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+      Figure_7b.csv:
+        mode: derived
+        origin: task-then-repeat hierarchical bootstrap; fresh 10000 resamples
+        header_rows: 1
+        numeric_columns:
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+      Figure_7c.csv:
+        mode: derived
+        origin: IQR-scaled task means; fresh 10000 task-only resamples
+        header_rows: 1
+        numeric_columns:
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 11
+        - 12
+      Figure_7d.csv:
+        mode: derived
+        origin: IQR-scaled task means; fresh 10000 task-only resamples
+        header_rows: 1
+        numeric_columns:
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 11
+        - 12
+  Figure_S2:
+    renderer: figure_s2.py
+    tables:
+      Figure_S2a.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 1
+        numeric_columns:
+        - 12
+        - 13
+        - 14
+        - 15
+        - 16
+        - 17
+        - 18
+        - 19
+        - 20
+      Figure_S2a_composition.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 1
+        numeric_columns:
+        - 12
+        - 13
+        - 14
+        - 15
+        - 16
+        - 17
+        - 18
+        - 19
+        - 20
+      Figure_S2b.csv:
+        mode: derived
+        origin: weighted occupancy; 2000 fresh independent-marginal resamples
+        header_rows: 1
+        numeric_columns:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+        - 16
+        - 17
+        - 18
+      Figure_S2b_composition_q80_members.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 1
+        numeric_columns:
+        - 0
+        - 5
+        - 6
+        - 8
+        - 9
+        - 10
+        - 11
+      Figure_S2c_mixed_native_ofm.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 1
+        numeric_columns:
+        - 12
+        - 13
+        - 14
+        - 15
+        - 16
+        - 17
+        - 18
+        - 19
+        - 20
+      Figure_S2d.csv:
+        mode: derived
+        origin: weighted occupancy; 2000 fresh independent-marginal resamples
+        header_rows: 1
+        numeric_columns:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+        - 16
+        - 17
+        - 18
+      Figure_S2d_ofm_q80_members.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 1
+        numeric_columns:
+        - 0
+        - 5
+        - 6
+        - 8
+        - 9
+        - 10
+        - 11
+  Figure_S3:
+    renderer: figure_s3.py
+    tables:
+      Figure_S3a.csv:
+        mode: derived
+        origin: fresh original R QR point estimates; intervals recomputed from released
+          2000-replicate records
+        header_rows: 1
+        numeric_columns:
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+      Figure_S3a_pattern_detail.csv:
+        mode: derived
+        origin: fresh original R QR point estimates; intervals recomputed from released
+          2000-replicate records
+        header_rows: 1
+        numeric_columns:
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+      Figure_S3b.csv:
+        mode: frozen
+        origin: frozen original R bootstrap evaluation records; all 160000 values
+          retained
+        header_rows: 1
+        numeric_columns:
+        - 1
+        - 5
+  Figure_S4:
+    renderer: attribution_grid.py
+    tables:
+      Figure_S4a.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 3
+        numeric_columns:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+      Figure_S4b.csv:
+        mode: derived
+        origin: percentages/signs/clipping from frozen per-sample OT relevance; retained
+          display jitter
+        header_rows: 1
+        numeric_columns:
+        - 5
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+        - 16
+        - 17
+        - 18
+        - 20
+        - 21
+        - 22
+      Figure_S4c.csv:
+        mode: derived
+        origin: Spearman feature associations and BH correction from frozen OT shares
+        header_rows: 1
+        numeric_columns:
+        - 2
+        - 3
+        - 4
+        - 5
+      Figure_S4d.csv:
+        mode: derived
+        origin: task-specific fit and 2000 fresh cluster resamples
+        header_rows: 1
+        numeric_columns:
+        - 1
+        - 2
+        - 3
+        - 4
+      Figure_S4e.csv:
+        mode: derived
+        origin: 2000 fresh environment-cluster resamples
+        header_rows: 1
+        numeric_columns:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+  Figure_S5:
+    renderer: attribution_grid.py
+    tables:
+      Figure_S5a.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 3
+        numeric_columns:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+      Figure_S5b.csv:
+        mode: derived
+        origin: percentages/signs/clipping from frozen per-sample OT relevance; retained
+          display jitter
+        header_rows: 1
+        numeric_columns:
+        - 5
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+        - 16
+        - 17
+        - 18
+        - 20
+        - 21
+        - 22
+      Figure_S5c.csv:
+        mode: derived
+        origin: Spearman feature associations and BH correction from frozen OT shares
+        header_rows: 1
+        numeric_columns:
+        - 2
+        - 3
+        - 4
+        - 5
+      Figure_S5d.csv:
+        mode: derived
+        origin: task-specific fit and 2000 fresh cluster resamples
+        header_rows: 1
+        numeric_columns:
+        - 1
+        - 2
+        - 3
+        - 4
+      Figure_S5e.csv:
+        mode: derived
+        origin: 2000 fresh environment-cluster resamples
+        header_rows: 1
+        numeric_columns:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+  Figure_S6:
+    renderer: attribution_grid.py
+    tables:
+      Figure_S6a.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 3
+        numeric_columns:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+      Figure_S6b.csv:
+        mode: derived
+        origin: percentages/signs/clipping from frozen per-sample OT relevance; retained
+          display jitter
+        header_rows: 1
+        numeric_columns:
+        - 5
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+        - 16
+        - 17
+        - 18
+        - 20
+        - 21
+        - 22
+      Figure_S6c.csv:
+        mode: derived
+        origin: Spearman feature associations and BH correction from frozen OT shares
+        header_rows: 1
+        numeric_columns:
+        - 2
+        - 3
+        - 4
+        - 5
+      Figure_S6d.csv:
+        mode: derived
+        origin: task-specific fit and 2000 fresh cluster resamples
+        header_rows: 1
+        numeric_columns:
+        - 1
+        - 2
+        - 3
+        - 4
+      Figure_S6e.csv:
+        mode: derived
+        origin: 2000 fresh environment-cluster resamples
+        header_rows: 1
+        numeric_columns:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+  Figure_S7:
+    renderer: attribution_grid.py
+    tables:
+      Figure_S7a.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 3
+        numeric_columns:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+      Figure_S7b.csv:
+        mode: derived
+        origin: percentages/signs/clipping from frozen per-sample OT relevance; retained
+          display jitter
+        header_rows: 1
+        numeric_columns:
+        - 5
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+        - 16
+        - 17
+        - 18
+        - 20
+        - 21
+        - 22
+      Figure_S7c.csv:
+        mode: derived
+        origin: Spearman feature associations and BH correction from frozen OT shares
+        header_rows: 1
+        numeric_columns:
+        - 2
+        - 3
+        - 4
+        - 5
+      Figure_S7d.csv:
+        mode: derived
+        origin: task-specific fit and 2000 fresh cluster resamples
+        header_rows: 1
+        numeric_columns:
+        - 1
+        - 2
+        - 3
+        - 4
+      Figure_S7e.csv:
+        mode: derived
+        origin: 2000 fresh environment-cluster resamples
+        header_rows: 1
+        numeric_columns:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+  Figure_S8:
+    renderer: attribution_grid.py
+    tables:
+      Figure_S8a.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 3
+        numeric_columns:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+      Figure_S8b.csv:
+        mode: derived
+        origin: percentages/signs/clipping from frozen per-sample OT relevance; retained
+          display jitter
+        header_rows: 1
+        numeric_columns:
+        - 5
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+        - 16
+        - 17
+        - 18
+        - 20
+        - 21
+        - 22
+      Figure_S8c.csv:
+        mode: derived
+        origin: Spearman feature associations and BH correction from frozen OT shares
+        header_rows: 1
+        numeric_columns:
+        - 2
+        - 3
+        - 4
+        - 5
+      Figure_S8d.csv:
+        mode: derived
+        origin: task-specific fit and 2000 fresh cluster resamples
+        header_rows: 1
+        numeric_columns:
+        - 1
+        - 2
+        - 3
+        - 4
+      Figure_S8e.csv:
+        mode: derived
+        origin: 2000 fresh environment-cluster resamples
+        header_rows: 1
+        numeric_columns:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+  Figure_S9:
+    renderer: attribution_grid.py
+    tables:
+      Figure_S9a.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 3
+        numeric_columns:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+      Figure_S9b.csv:
+        mode: derived
+        origin: percentages/signs/clipping from frozen per-sample OT relevance; retained
+          display jitter
+        header_rows: 1
+        numeric_columns:
+        - 5
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+        - 16
+        - 17
+        - 18
+        - 20
+        - 21
+        - 22
+      Figure_S9c.csv:
+        mode: derived
+        origin: Spearman feature associations and BH correction from frozen OT shares
+        header_rows: 1
+        numeric_columns:
+        - 2
+        - 3
+        - 4
+        - 5
+      Figure_S9d.csv:
+        mode: derived
+        origin: task-specific fit and 2000 fresh cluster resamples
+        header_rows: 1
+        numeric_columns:
+        - 1
+        - 2
+        - 3
+        - 4
+      Figure_S9e.csv:
+        mode: derived
+        origin: 2000 fresh environment-cluster resamples
+        header_rows: 1
+        numeric_columns:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+  Figure_S10:
+    renderer: attribution_grid.py
+    tables:
+      Figure_S10a.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 3
+        numeric_columns:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+      Figure_S10b.csv:
+        mode: derived
+        origin: percentages/signs/clipping from frozen per-sample OT relevance; retained
+          display jitter
+        header_rows: 1
+        numeric_columns:
+        - 5
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+        - 16
+        - 17
+        - 18
+        - 20
+        - 21
+        - 22
+      Figure_S10c.csv:
+        mode: derived
+        origin: Spearman feature associations and BH correction from frozen OT shares
+        header_rows: 1
+        numeric_columns:
+        - 2
+        - 3
+        - 4
+        - 5
+      Figure_S10d.csv:
+        mode: derived
+        origin: task-specific fit and 2000 fresh cluster resamples
+        header_rows: 1
+        numeric_columns:
+        - 1
+        - 2
+        - 3
+        - 4
+      Figure_S10e.csv:
+        mode: derived
+        origin: 2000 fresh environment-cluster resamples
+        header_rows: 1
+        numeric_columns:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+  Figure_S11:
+    renderer: figure_s11.py
+    tables:
+      analysis_manifest.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 1
+        numeric_columns:
+        - 8
+        - 9
+        - 13
+        - 14
+      Figure_S11a.csv:
+        mode: derived
+        origin: cluster distance summaries from frozen sample-to-centroid evaluations
+        header_rows: 1
+        numeric_columns:
+        - 4
+        - 5
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+        - 16
+        - 17
+        - 18
+        - 20
+        - 21
+        - 22
+      Figure_S11b.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 1
+        numeric_columns:
+        - 4
+        - 5
+        - 11
+        - 12
+        - 14
+      outlier_handling_manifest.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 1
+        numeric_columns: []
+  Figure_S12:
+    renderer: figure_s12.py
+    tables:
+      analysis_manifest.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 1
+        numeric_columns:
+        - 8
+        - 9
+        - 13
+        - 14
+      Figure_S12a.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 1
+        numeric_columns:
+        - 5
+        - 6
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+        - 22
+        - 23
+        - 24
+        - 28
+      Figure_S12b.csv:
+        mode: derived
+        origin: threshold/cluster summaries from frozen sample-to-centroid evaluations
+        header_rows: 1
+        numeric_columns:
+        - 4
+        - 5
+        - 7
+        - 8
+        - 10
+        - 11
+        - 12
+        - 13
+        - 15
+        - 16
+        - 18
+        - 19
+        - 24
+        - 25
+        - 26
+        - 29
+        - 31
+        - 33
+      Figure_S12c.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 1
+        numeric_columns:
+        - 4
+        - 5
+        - 11
+        - 12
+        - 14
+  Figure_S13:
+    renderer: figure_s13.py
+    tables: {}
+  Figure_S14:
+    renderer: figure_s14.py
+    tables:
+      Figure_S14a.csv:
+        mode: derived
+        origin: baseline repeat-level MAEs; fresh 10000 resamples
+        header_rows: 1
+        numeric_columns:
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+      Figure_S14b.csv:
+        mode: derived
+        origin: repeat-level evaluation records; degradation ratios recomputed
+        header_rows: 1
+        numeric_columns:
+        - 4
+        - 6
+        - 17
+        - 18
+        - 19
+      Figure_S14c.csv:
+        mode: derived
+        origin: repeat-level evaluation records; degradation ratios recomputed
+        header_rows: 1
+        numeric_columns:
+        - 5
+        - 12
+        - 13
+        - 14
+      run_inventory.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 1
+        numeric_columns:
+        - 4
+        - 6
+  Figure_S15:
+    renderer: figure_s15.py
+    tables:
+      Figure_S15a.csv:
+        mode: derived
+        origin: repeat-level evaluation records; degradation ratios recomputed
+        header_rows: 1
+        numeric_columns:
+        - 4
+        - 6
+        - 17
+        - 18
+        - 19
+      Figure_S15b.csv:
+        mode: derived
+        origin: baseline repeat-level MAEs; fresh 10000 resamples
+        header_rows: 1
+        numeric_columns:
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+      Figure_S15c.csv:
+        mode: derived
+        origin: repeat-level evaluation records; degradation ratios recomputed
+        header_rows: 1
+        numeric_columns:
+        - 5
+        - 12
+        - 13
+        - 14
+      run_inventory.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 1
+        numeric_columns:
+        - 4
+        - 6
+      task_iqr.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 1
+        numeric_columns:
+        - 1
+  Figure_S16:
+    renderer: figure_s16.py
+    tables:
+      Figure_S15a.csv:
+        mode: derived
+        origin: repeat-level evaluation records; degradation ratios recomputed
+        header_rows: 1
+        numeric_columns:
+        - 4
+        - 6
+        - 17
+        - 18
+        - 19
+      Figure_S15b.csv:
+        mode: derived
+        origin: baseline repeat-level MAEs; fresh 10000 resamples
+        header_rows: 1
+        numeric_columns:
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+      Figure_S15c.csv:
+        mode: derived
+        origin: repeat-level evaluation records; degradation ratios recomputed
+        header_rows: 1
+        numeric_columns:
+        - 5
+        - 12
+        - 13
+        - 14
+      run_inventory.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 1
+        numeric_columns:
+        - 4
+        - 6
+      task_iqr.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 1
+        numeric_columns:
+        - 1
+  Figure_S17:
+    renderer: figure_s17.py
+    tables:
+      Figure_S17_decomposition.csv:
+        mode: derived
+        origin: fresh configured decomposition, contrasts, bootstrap and permutation
+          tests
+        header_rows: 1
+        numeric_columns:
+        - 1
+        - 4
+        - 5
+      Figure_S17_direct.csv:
+        mode: derived
+        origin: fresh configured decomposition, contrasts, bootstrap and permutation
+          tests
+        header_rows: 1
+        numeric_columns:
+        - 1
+        - 3
+      Figure_S17_protocol_effects.csv:
+        mode: derived
+        origin: fresh configured decomposition, contrasts, bootstrap and permutation
+          tests
+        header_rows: 1
+        numeric_columns:
+        - 1
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+      Figure_S17_protocol_split.csv:
+        mode: derived
+        origin: fresh configured decomposition, contrasts, bootstrap and permutation
+          tests
+        header_rows: 1
+        numeric_columns:
+        - 1
+        - 3
+        - 4
+        - 5
+        - 6
+      Figure_S17_shapley.csv:
+        mode: derived
+        origin: fresh configured decomposition, contrasts, bootstrap and permutation
+          tests
+        header_rows: 1
+        numeric_columns:
+        - 1
+        - 4
+  Figure_S18:
+    renderer: figure_s18.py
+    tables:
+      Figure_S18_model_metrics.csv:
+        mode: derived
+        origin: model MAEs verified against released matched sample predictions; imported
+          GPT repeat summary
+        header_rows: 1
+        numeric_columns:
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+  Figure_S19:
+    renderer: figure_s19.py
+    tables:
+      Figure_S19_descriptors.csv:
+        mode: derived
+        origin: fresh configured decomposition, contrasts, bootstrap and permutation
+          tests
+        header_rows: 1
+        numeric_columns:
+        - 2
+        - 3
+        - 4
+      Figure_S19_effects.csv:
+        mode: derived
+        origin: fresh configured decomposition, contrasts, bootstrap and permutation
+          tests
+        header_rows: 1
+        numeric_columns:
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+        - 16
+      Figure_S19_permutation.csv:
+        mode: derived
+        origin: fresh configured decomposition, contrasts, bootstrap and permutation
+          tests
+        header_rows: 1
+        numeric_columns:
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+      Figure_S19_protocol_split.csv:
+        mode: derived
+        origin: fresh configured decomposition, contrasts, bootstrap and permutation
+          tests
+        header_rows: 1
+        numeric_columns:
+        - 2
+        - 4
+        - 5
+        - 6
+        - 7
+      Figure_S19_shares.csv:
+        mode: derived
+        origin: fresh configured decomposition, contrasts, bootstrap and permutation
+          tests
+        header_rows: 1
+        numeric_columns:
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+  Figure_S20:
+    renderer: figure_s20.py
+    tables:
+      Figure_S20_complete_panelA.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 1
+        numeric_columns:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+      Figure_S20_complete_panelB.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 1
+        numeric_columns:
+        - 1
+        - 2
+        - 3
+      Figure_S20_complete_panelC.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 1
+        numeric_columns:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+      Figure_S20_contrasts.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 1
+        numeric_columns:
+        - 5
+        - 6
+        - 7
+      Figure_S20_observed_validation.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 1
+        numeric_columns:
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+      Figure_S20_specifications.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 1
+        numeric_columns:
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+      Figure_S20a_coefficients_and_contrasts.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 1
+        numeric_columns:
+        - 2
+        - 3
+        - 4
+      Figure_S20a_curves.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 1
+        numeric_columns:
+        - 1
+        - 2
+        - 3
+        - 4
+      Figure_S20b_variance_decomposition.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 1
+        numeric_columns:
+        - 2
+        - 3
+        - 4
+      Figure_S20c_leave_one_out.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 1
+        numeric_columns:
+        - 2
+        - 3
+        - 4
+      Figure_S20d_within_protocol_correlations.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 1
+        numeric_columns:
+        - 2
+        - 3
+        - 4
+        - 5
+  Figure_S21:
+    renderer: figure_s21.py
+    tables:
+      Figure_S21a_specifications.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 1
+        numeric_columns:
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+      Figure_S21b_contrasts.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 1
+        numeric_columns:
+        - 5
+        - 6
+        - 7
+      Figure_S21c_observed_vs_model.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 1
+        numeric_columns:
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+      Figure_S21d_protocol_observed.csv:
+        mode: frozen
+        origin: frozen_input_record
+        header_rows: 1
+        numeric_columns:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5

@@ -1,0 +1,19 @@
+﻿figure_id: Figure_7
+source_data:
+  - path: source_data/Figure_7.png
+    sha256: 61eaf75d5d45a1145beb54dd1b1d21880cb60bce84b6084c1bafb3e8f2e66f6b
+  - path: source_data/Figure_7_source_data.xlsx
+    sha256: 3884329b5839e073195dc00bc2f2ea7b87e3b40d231174e0b0e02144e1ff7b63
+  - path: source_data/Figure_7a.csv
+    sha256: 30b21d9bfd21b7546ae6de72f32afcd2bf60c8c0307ac99099b6381c5d3e7cd2
+  - path: source_data/Figure_7b.csv
+    sha256: 17c1433d7ca9867c4bf8480c2af3220379a93ff7c221ac33537217ec21f672f6
+  - path: source_data/Figure_7c.csv
+    sha256: 054005cfdb2efedf64a6e1f4e0aebf650d9497f571c7cb00eba3bab9d0cd9d3f
+  - path: source_data/Figure_7d.csv
+    sha256: e6520d798abb90177b0284d4d9322ec09e99f09f726a7eeec4163b2284f99524
+  - path: source_data/nmae_provenance.json
+    sha256: fd3ce5189fbd11586bb924bf9bfeece90264beb16ae6c7c614d9f8590889cfd2
+  - path: source_data/provenance.json
+    sha256: 0a4357eea25a71d5991ec3b92da644435e8ef09969c48eb11e07542c70e99643
+

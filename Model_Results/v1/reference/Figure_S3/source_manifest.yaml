@@ -1,0 +1,21 @@
+﻿figure_id: Figure_S3
+source_data:
+  - path: source_data/analysis_metadata.json
+    sha256: b20ea38cfad2cd5b47208d82f8702fec27b06242f94b95988c5ec5cdec923e5c
+  - path: source_data/analysis_notes.md
+    sha256: 5847b29fd257544dfd48ca5ac38cf5174a2be5ca0a1400202f64a55258c15a8e
+  - path: source_data/Figure_S3.png
+    sha256: 6dfd7d6ee792120df3aef9fa0125a72dd7016ea4baf925072167c48c4c1ce73e
+  - path: source_data/Figure_S3_source_data.xlsx
+    sha256: c36763dcc1b7c857187db9c03cc61d90a5ebb7d984174b7206342c8bf56c0132
+  - path: source_data/Figure_S3a.csv
+    sha256: f0fb82f2a914295d8759d8a8b40dd5130566313f28d707bbd7d758e76f7b34b1
+  - path: source_data/Figure_S3a_pattern_detail.csv
+    sha256: 14120037b88341570baaa9d3931493a98618a67e7827574c1d249540ee6f5708
+  - path: source_data/Figure_S3b.csv
+    sha256: 99568d467d4d9c2132a943813b2f02bf99f98eeb60a9c21ac1be607e1dec24a6
+  - path: source_data/provenance.json
+    sha256: 219601ceca90714a8ccdea5b63bf4ed8a415a9a9ee2b623c4adbd2cd355a67fa
+  - path: source_data/README.md
+    sha256: 050e1ece1c566d08311850fc746b12bafcfecdb4f372c4444ea5108a8c22d306
+

@@ -1,0 +1,40 @@
+{
+  "generated_utc": "2026-10-23T10:08:55+00:00",
+  "upstream": "Figure_2/source_data/model_runs_raw_nrmse.csv",
+  "upstream_sha256": "66c8a582595ac9bf283823a65b3da6d9eb4d7da1dba747ec9214409612a2fb9d",
+  "upstream_rows": 1440,
+  "response": "nrmse",
+  "block_order": [
+    "Task",
+    "Model",
+    "Protocol",
+    "Covariate shift",
+    "Target shift",
+    "Interaction",
+    "WaX pattern"
+  ],
+  "scopes": {
+    "ood": [
+      "random_cv"
+    ],
+    "all": []
+  },
+  "estimator": "OLS with intercept via numpy.linalg.lstsq; R^2 = 1 - SS_res / SS_tot",
+  "shapley_subsets": 128,
+  "protocol_split": {
+    "allocator": "exact Shapley within the protocol block, structure prefix always present",
+    "sums_to_parent": true,
+    "subsets": "2 ** number of protocols per scope"
+  },
+  "bootstrap": {
+    "seed": 20240710,
+    "resamples": 4000
+  },
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.1.2",
+    "pandas": "2.3.2",
+    "matplotlib": "3.10.6"
+  },
+  "git_revision": "62f4dcd"
+}

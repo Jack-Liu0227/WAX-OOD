@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "checks": [
+    {
+      "check": "pure_ood_coverage_and_identity",
+      "status": "pass",
+      "prediction_rows": 110772,
+      "evaluations": 1440,
+      "models": 12,
+      "tasks": 8
+    },
+    {
+      "check": "hybrid_ood/k5_coverage_and_identity",
+      "status": "pass",
+      "prediction_rows": 214728,
+      "evaluations": 2688,
+      "models": 12,
+      "tasks": 8
+    },
+    {
+      "check": "canonical_from_predictions",
+      "status": "pass",
+      "rows": 912
+    },
+    {
+      "check": "Figure_2_source_hashes",
+      "status": "pass",
+      "records": 13
+    },
+    {
+      "check": "Figure_3_source_hashes",
+      "status": "pass",
+      "records": 6
+    },
+    {
+      "check": "Figure_5_source_hashes",
+      "status": "pass",
+      "records": 7
+    },
+    {
+      "check": "Figure_6_source_hashes",
+      "status": "pass",
+      "records": 6
+    },
+    {
+      "check": "Figure_7_source_hashes",
+      "status": "pass",
+      "records": 8
+    },
+    {
+      "check": "Figure_S2_source_hashes",
+      "status": "pass",
+      "records": 9
+    },
+    {
+      "check": "Figure_S3_source_hashes",
+      "status": "pass",
+      "records": 9
+    },
+    {
+      "check": "Figure_S4_source_hashes",
+      "status": "pass",
+      "records": 7
+    },
+    {
+      "check": "Figure_S5_source_hashes",
+      "status": "pass",
+      "records": 7
+    },
+    {
+      "check": "Figure_S6_source_hashes",
+      "status": "pass",
+      "records": 7
+    },
+    {
+      "check": "Figure_S7_source_hashes",
+      "status": "pass",
+      "records": 7
+    },
+    {
+      "check": "Figure_S8_source_hashes",
+      "status": "pass",
+      "records": 7
+    },
+    {
+      "check": "Figure_S9_source_hashes",
+      "status": "pass",
+      "records": 7
+    },
+    {
+      "check": "Figure_S10_source_hashes",
+      "status": "pass",
+      "records": 7
+    },
+    {
+      "check": "Figure_S11_source_hashes",
+      "status": "pass",
+      "records": 7
+    },
+    {
+      "check": "Figure_S12_source_hashes",
+      "status": "pass",
+      "records": 7
+    },
+    {
+      "check": "Figure_S13_source_hashes",
+      "status": "pass",
+      "records": 7
+    },
+    {
+      "check": "Figure_S14_source_hashes",
+      "status": "pass",
+      "records": 6
+    },
+    {
+      "check": "Figure_S15_source_hashes",
+      "status": "pass",
+      "records": 7
+    },
+    {
+      "check": "Figure_S16_source_hashes",
+      "status": "pass",
+      "records": 7
+    },
+    {
+      "check": "Figure_S17_source_hashes",
+      "status": "pass",
+      "records": 6
+    },
+    {
+      "check": "Figure_S18_source_hashes",
+      "status": "pass",
+      "records": 3
+    },
+    {
+      "check": "Figure_S19_source_hashes",
+      "status": "pass",
+      "records": 6
+    },
+    {
+      "check": "Figure_S20_source_hashes",
+      "status": "pass",
+      "records": 12
+    },
+    {
+      "check": "Figure_S21_source_hashes",
+      "status": "pass",
+      "records": 4
+    },
+    {
+      "check": "training_repeat_ratios",
+      "status": "pass",
+      "rows": 9676
+    },
+    {
+      "check": "ti_matched_pairs",
+      "status": "pass",
+      "rows": 2244
+    },
+    {
+      "check": "confidence_density_assignments",
+      "status": "pass",
+      "sample_rows": 46155,
+      "split_memberships": 64288
+    },
+    {
+      "check": "nrmse_denominators",
+      "status": "pass",
+      "rows": 1440,
+      "precision_note": "Published database aggregates and original prediction CSVs kept separately"
+    },
+    {
+      "check": "original_identity_strings",
+      "status": "pass",
+      "rows": 325500,
+      "source_files": 3952
+    },
+    {
+      "check": "normalized_evaluation_keys",
+      "status": "pass",
+      "tables": 20
+    }
+  ],
+  "missing": [],
+  "source_files": 5154
+}

@@ -1,0 +1,208 @@
+figure: Figure_S17
+figure_id: Figure_S17
+
+canvas:
+  width_mm: 165
+  height_mm: 118
+  dpi: 600
+  facecolor: white
+
+font:
+  family: Times New Roman
+  mathtext: stix
+  size: 12.0
+
+# --------------------------------------------------------------------------- #
+# Everything the derivation script needs. Block order is the nested entry order
+# used by the plotted decomposition: task identity, then model identity, then
+# the evaluation protocol, then the four continuous shift descriptors.
+# --------------------------------------------------------------------------- #
+derivation:
+  upstream: ../Figure_2/source_data/model_runs_raw_nrmse.csv
+  response: nrmse
+  reference_protocol: random_cv
+  bootstrap:
+    seed: 20240710
+    resamples: 4000
+  scopes:
+    ood: [random_cv]
+    all: []
+  blocks:
+    - name: Task
+      role: structure
+      kind: category
+      column: task_id
+    - name: Model
+      role: structure
+      kind: category
+      column: model_id
+    - name: Protocol
+      role: protocol
+      kind: category
+      column: base_strategy
+    - name: Covariate shift
+      role: covariate
+      kind: numeric
+      column: z_Rx
+    - name: Target shift
+      role: covariate
+      kind: numeric
+      column: z_Ry
+    - name: Interaction
+      role: covariate
+      kind: numeric
+      column: interaction_raw
+    - name: WaX pattern
+      role: covariate
+      kind: numeric
+      column: pattern_distance
+
+plot:
+  # Top -> bottom. Residual is pinned last by convention; everything else is in
+  # descending order of the out-of-distribution share.
+  order:
+    - Protocol
+    - Task
+    - Model
+    - Target shift
+    - Covariate shift
+    - WaX pattern
+    - Interaction
+    - Residual
+  xlim: [0, 56]
+  xticks: [0, 10, 20, 30, 40, 50]
+  xlabel: 'Share of total NRMSE variance (%)'
+  xlabel_pad: 6.0
+  bar_height: 0.34
+  bar_offset: 0.19
+  edgecolor: white
+  edgewidth: 0.9
+  # The protocol bar is a sum over the six (seven with Random-CV) protocols. Each
+  # child bar is the exact Shapley share of that protocol inside the block, so the
+  # children add up to the parent instead of re-partitioning the whole variance.
+  protocol_split:
+    enabled: true
+    parent: Protocol
+    # The children split the out-of-distribution protocol block only: that is the
+    # block Figure 2d is built on, and Random-CV is the reference protocol of the
+    # ladder rather than one of its stress protocols.
+    scopes: [ood]
+    indent: ''
+    label_style: italic
+    order:
+      - target_extrapolation
+      - sparse_x_cluster
+      - loco
+      - sparse_x_single
+      - sparse_y_single
+      - sparse_y_cluster
+    labels:
+      target_extrapolation: Target extrapolation
+      sparse_x_cluster: Sparse X (cluster)
+      sparse_x_single: Sparse X (single)
+      sparse_y_cluster: Sparse Y (cluster)
+      sparse_y_single: Sparse Y (single)
+      loco: LOCO
+    color: '#2E9B75'
+    label_color: '#4A4A4A'
+    bar_height: 0.26
+    group_gap: 0.5
+    label_fontsize: 10.0
+    value_fontsize: 9.0
+  grid:
+    color: '#D9D9D9'
+    linewidth: 0.5
+    alpha: 0.9
+  highlight:
+    block: Protocol
+    edgecolor: '#1F1F1F'
+    edgewidth: 1.1
+  series:
+    - key: ood
+      label: 'OOD protocols ($n$ = 960)'
+      alpha: 1.0
+    - key: all
+      label: 'All protocols ($n$ = 1,440)'
+      alpha: 0.34
+  segments:
+    Task:
+      color: '#9AA0A6'
+      label: Task
+    Model:
+      color: '#C4C9CD'
+      label: Model
+    Protocol:
+      color: '#009E73'
+      label: Protocol
+    Covariate shift:
+      color: '#0072B2'
+      label: 'Covariate shift ($R_x$)'
+    Target shift:
+      color: '#E69F00'
+      label: 'Target shift ($R_y$)'
+    Interaction:
+      color: '#56B4E9'
+      label: 'Interaction ($R_x \times R_y$)'
+    WaX pattern:
+      color: '#CC79A7'
+      label: WaX pattern
+    Residual:
+      color: '#E5E5E5'
+      label: Residual
+  values:
+    format: '{:.1f}'
+    fontsize: 10.0
+    pad: 0.8
+    color: '#1F1F1F'
+    muted_color: '#8A8A8A'
+  tick_labels:
+    fontsize: 11.5
+    pad: 8.0
+
+annotations:
+  # The part of the protocol block that survives adjustment for the four
+  # continuous shift descriptors, printed next to the out-of-distribution bar.
+  protocol_direct:
+    scope: ood
+    block: Protocol
+    series: ood
+    template: 'direct {value:.1f}'
+    ha: right
+    dx: -1.4
+    fontsize: 9.5
+    color: white
+
+legend:
+  loc: center right
+  anchor: [0.995, 0.36]
+  fontsize: 9.8
+  frameon: false
+  labelspacing: 0.45
+  handletextpad: 0.65
+  handlelength: 1.7
+  borderaxespad: 0.0
+  swatch_color: '#7C8288'
+
+layout:
+  left: 0.255
+  right: 0.985
+  bottom: 0.165
+  top: 0.965
+
+# Guard rails: the renderer refuses to draw if the derived numbers drift, so a
+# silent change in the pooled run table cannot slip into the figure.
+assertions:
+  task_ood: [8.2, 9.7]
+  model_ood: [3.2, 4.1]
+  protocol_ood: [25.5, 28.0]
+  target_shift_ood: [10.8, 11.9]
+  residual_ood: [45.5, 48.2]
+  task_all: [6.6, 7.9]
+  model_all: [2.7, 3.6]
+  protocol_all: [33.0, 35.7]
+  protocol_split_sum_ood: [26.0, 27.4]
+  protocol_split_sum_all: [33.4, 35.4]
+  target_extrapolation_ood: [15.9, 17.3]
+  loco_ood: [2.1, 3.3]
+  direct_ood: [0.005, 0.030]
+  direct_all: [0.005, 0.030]

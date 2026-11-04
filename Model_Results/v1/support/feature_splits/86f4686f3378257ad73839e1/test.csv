@@ -1,0 +1,51 @@
+ID,reference_id,Al(wt%),Cr(wt%),Fe(wt%),Mo(wt%),Nb(wt%),Sn(wt%),Ti(wt%),V(wt%),Zr(wt%),Solution Temperature(℃),Solution Time(h),Aging Temperature(℃),Aging Time(h),Thermo-Mechanical Treatment Temperature(℃),Deformation(%),Processing_Description,UTS(MPa),El(%)
+1,23,0.0,0.0,0.0,3.16,6.2700000000000005,3.1300000000000003,81.17,0.0,6.2700000000000005,0,0.0,0,0.0,20,0.0,No processing,715.0,7.6
+2,23,0.0,0.0,0.0,2.96,11.8,2.95,76.38000000000001,0.0,5.91,0,0.0,0,0.0,20,0.0,No processing,519.0,6.4
+3,23,0.0,0.0,0.0,2.96,8.85,2.93,79.36,0.0,5.9,0,0.0,0,0.0,20,0.0,No processing,701.0,13.6
+4,23,0.0,0.0,0.0,2.95,5.9,2.95,82.3,0.0,5.9,0,0.0,0,0.0,20,0.0,No processing,715.0,12.5
+5,23,0.0,0.0,0.0,2.94,5.9,2.94,85.25,0.0,2.97,0,0.0,0,0.0,20,0.0,No processing,762.0,13.8
+6,23,0.0,0.0,0.0,3.16,9.36,3.1300000000000003,81.22,0.0,3.1300000000000003,0,0.0,0,0.0,20,0.0,No processing,692.0,14.2
+22,37,0.0,0.0,0.0,3.89,0.0,0.0,96.11,0.0,0.0,0,0.0,0,0.0,20,0.0,No processing,1019.0,16.0
+23,37,0.0,0.0,0.0,8.09,0.0,0.0,91.91,0.0,0.0,0,0.0,0,0.0,20,0.0,No processing,921.0,25.0
+24,37,10.2,0.0,0.0,0.0,0.0,0.0,86.2,3.6,0.0,0,0.0,0,0.0,20,0.0,No processing,1173.0,6.0
+45,55,0.0,0.0,0.0,4.16,0.0,0.0,95.84,0.0,0.0,900,0.5,0,0.0,20,94.0,the first heat treatment is Solution treatment at 900.0℃ for 0.5 hours. the second heat treatment is Cold rolling at 20℃ with 94.0% reduction,743.0,31.71
+46,55,0.0,0.0,0.0,4.24,0.0,1.28,94.48,0.0,0.0,900,0.5,0,0.0,20,94.0,the first heat treatment is Solution treatment at 900.0℃ for 0.5 hours. the second heat treatment is Cold rolling at 20℃ with 94.0% reduction,768.0,30.29
+47,55,0.0,0.0,0.0,4.29,0.0,2.17,93.54,0.0,0.0,900,0.5,0,0.0,20,94.0,the first heat treatment is Solution treatment at 900.0℃ for 0.5 hours. the second heat treatment is Cold rolling at 20℃ with 94.0% reduction,743.0,29.44
+48,55,0.0,0.0,0.0,4.35,0.0,3.0700000000000003,92.58,0.0,0.0,900,0.5,0,0.0,20,94.0,the first heat treatment is Solution treatment at 900.0℃ for 0.5 hours. the second heat treatment is Cold rolling at 20℃ with 94.0% reduction,738.0,24.527
+49,55,0.0,0.0,0.0,4.4,0.0,4.01,91.59,0.0,0.0,900,0.5,0,0.0,20,94.0,the first heat treatment is Solution treatment at 900.0℃ for 0.5 hours. the second heat treatment is Cold rolling at 20℃ with 94.0% reduction,813.0,10.81
+50,55,0.0,0.0,0.0,4.46,0.0,4.96,90.58,0.0,0.0,900,0.5,0,0.0,20,94.0,the first heat treatment is Solution treatment at 900.0℃ for 0.5 hours. the second heat treatment is Cold rolling at 20℃ with 94.0% reduction,827.0,6.44
+51,55,0.0,0.0,0.0,4.52,0.0,5.94,89.53999999999999,0.0,0.0,900,0.5,0,0.0,20,94.0,the first heat treatment is Solution treatment at 900.0℃ for 0.5 hours. the second heat treatment is Cold rolling at 20℃ with 94.0% reduction,899.0,11.11
+52,55,0.0,0.0,0.0,4.58,0.0,6.950000000000001,88.47,0.0,0.0,900,0.5,0,0.0,20,94.0,the first heat treatment is Solution treatment at 900.0℃ for 0.5 hours. the second heat treatment is Cold rolling at 20℃ with 94.0% reduction,801.0,19.74
+63,73,0.0,0.0,0.0,0.0,7.15,0.0,92.85,0.0,0.0,0,0.0,0,0.0,20,0.0,No processing,799.98,5.11
+64,73,0.0,0.0,0.0,0.0,16.689999999999998,0.0,83.31,0.0,0.0,0,0.0,0,0.0,20,0.0,No processing,778.33,3.03
+65,89,8.84,1.87,0.8099999999999999,2.04,0.0,0.8200000000000001,83.28999999999999,0.0,2.33,920,0.25,0,0.0,20,0.0,the first heat treatment is Solution treatment at 920.0℃ for 0.25 hours followed by water quenching,1025.0,10.96
+66,89,8.84,1.87,0.8099999999999999,2.04,0.0,0.8200000000000001,83.28999999999999,0.0,2.33,920,1.0,0,0.0,20,0.0,the first heat treatment is Solution treatment at 920.0℃ for 1.0 hours,1010.0,10.42
+67,89,8.84,1.87,0.8099999999999999,2.04,0.0,0.8200000000000001,83.28999999999999,0.0,2.33,850,0.25,0,0.0,20,0.0,the first heat treatment is Solution treatment at 850.0℃ for 0.25 hours,1115.0,14.38
+68,89,8.84,1.87,0.8099999999999999,2.04,0.0,0.8200000000000001,83.28999999999999,0.0,2.33,850,1.0,0,0.0,20,0.0,the first heat treatment is Solution treatment at 850.0℃ for 1.0 hours,1070.0,14.2
+69,99,0.0,0.0,0.0,0.0,7.649999999999999,0.0,84.55,0.0,7.79,0,0.0,0,0.0,20,0.0,No processing,849.0,21.0
+71,99,0.0,0.0,0.0,0.0,7.649999999999999,0.0,84.55,0.0,7.79,660,1.0,0,0.0,20,0.0,the first heat treatment is Solution treatment at 660.0℃ for 1.0 hours,763.0,36.0
+75,107,8.57,0.0,2.07,0.0,0.0,0.0,89.36,0.0,0.0,0,0.0,0,0.0,20,0.0,No processing,1020.0,15.0
+76,107,10.51,0.0,0.0,0.0,3.56,0.0,85.92999999999999,0.0,0.0,0,0.0,0,0.0,20,0.0,No processing,933.0,7.1
+104,129,0.0,0.0,0.0,3.1300000000000003,20.06,0.0,72.85000000000001,0.0,3.96,0,0.0,0,0.0,600,75.0,the first heat treatment is Hot rolling at 600.0℃ with 75.0% reduction,672.0,26.7
+116,139,0.0,0.0,0.0,5.26,0.0,0.0,94.74,0.0,0.0,0,0.0,0,0.0,20,0.0,No processing,662.99,0.71
+117,139,0.0,0.0,0.0,5.71,0.0,0.0,94.29,0.0,0.0,0,0.0,0,0.0,20,0.0,No processing,885.45,0.35
+118,139,0.0,0.0,0.0,6.87,0.0,0.0,93.13,0.0,0.0,0,0.0,0,0.0,20,0.0,No processing,643.1,0.09
+119,139,0.0,0.0,0.0,8.38,0.0,0.0,91.62,0.0,0.0,0,0.0,0,0.0,20,0.0,No processing,593.48,0.14
+139,159,0.0,0.0,0.0,8.09,0.0,0.0,91.91,0.0,0.0,850,1.0,0,0.0,1000,70.0,the first heat treatment is Solution treatment at 850.0℃ for 1.0 hours. the second heat treatment is Hot rolling at 1000.0℃ with 70.0% reduction,669.0,45.57
+140,159,0.0,0.0,0.0,8.68,0.0,0.0,91.32,0.0,0.0,850,1.0,0,0.0,1000,70.0,the first heat treatment is Solution treatment at 850.0℃ for 1.0 hours. the second heat treatment is Hot rolling at 1000.0℃ with 70.0% reduction,687.0,38.55
+141,159,0.0,0.0,0.0,9.27,0.0,0.0,90.73,0.0,0.0,850,1.0,0,0.0,1000,70.0,the first heat treatment is Solution treatment at 850.0℃ for 1.0 hours. the second heat treatment is Hot rolling at 1000.0℃ with 70.0% reduction,722.0,23.82
+142,159,0.0,0.0,0.0,9.87,0.0,0.0,90.13,0.0,0.0,850,1.0,0,0.0,1000,70.0,the first heat treatment is Solution treatment at 850.0℃ for 1.0 hours. the second heat treatment is Hot rolling at 1000.0℃ with 70.0% reduction,778.0,15.54
+195,Mechanical properties and corrosion resistance improvement of TiAlSnMo alloys via Mo addition - ScienceDirect,8.66,0.0,0.0,0.0,0.0,0.98,90.35,0.0,0.0,1000,1.0,0,0.0,20,0.0,the first heat treatment is Solution treatment at 1000.0℃ for 1.0 hours followed by furnace cooling,769.0,10.6
+196,Mechanical properties and corrosion resistance improvement of TiAlSnMo alloys via Mo addition - ScienceDirect,8.88,0.0,0.0,2.5,0.0,1.01,87.61,0.0,0.0,1000,1.0,0,0.0,20,0.0,the first heat treatment is Solution treatment at 1000.0℃ for 1.0 hours,1016.0,5.8
+197,Mechanical properties and corrosion resistance improvement of TiAlSnMo alloys via Mo addition - ScienceDirect,9.11,0.0,0.0,5.12,0.0,1.04,84.73,0.0,0.0,1000,1.0,0,0.0,20,0.0,the first heat treatment is Solution treatment at 1000.0℃ for 1.0 hours,1260.0,8.4
+198,Mechanical properties and corrosion resistance improvement of TiAlSnMo alloys via Mo addition - ScienceDirect,9.35,0.0,0.0,7.89,0.0,1.06,81.69999999999999,0.0,0.0,1000,1.0,0,0.0,20,0.0,the first heat treatment is Solution treatment at 1000.0℃ for 1.0 hours,724.0,9.3
+204,High-strength Ti-Al-V-Zr cast alloys designed using α and β cluster formulas | China Foundry (springer.com),12.03,0.0,0.0,0.0,0.0,0.0,86.09,1.08,0.8,0,0.0,0,0.0,20,0.0,No processing,787.75,14.0
+205,High-strength Ti-Al-V-Zr cast alloys designed using α and β cluster formulas | China Foundry (springer.com),11.63,0.0,0.0,0.0,0.0,0.0,84.73,2.17,1.47,0,0.0,0,0.0,20,0.0,No processing,840.86,10.44
+206,High-strength Ti-Al-V-Zr cast alloys designed using α and β cluster formulas | China Foundry (springer.com),11.21,0.0,0.0,0.0,0.0,0.0,83.44,3.2,2.14,0,0.0,0,0.0,20,0.0,No processing,963.77,7.2
+207,High-strength Ti-Al-V-Zr cast alloys designed using α and β cluster formulas | China Foundry (springer.com),10.8,0.0,0.0,0.0,0.0,0.0,82.07,4.24,2.88,0,0.0,0,0.0,20,0.0,No processing,1070.49,5.24
+208,High-strength Ti-Al-V-Zr cast alloys designed using α and β cluster formulas | China Foundry (springer.com),10.36,0.0,0.0,0.0,0.0,0.0,80.80000000000001,5.3,3.53,0,0.0,0,0.0,20,0.0,No processing,1193.4,1.81
+209,High-strength Ti-Al-V-Zr cast alloys designed using α and β cluster formulas | China Foundry (springer.com),9.92,0.0,0.0,0.0,0.0,0.0,79.44,6.38,4.25,0,0.0,0,0.0,20,0.0,No processing,1293.0,2.0
+210,High-strength Ti-Al-V-Zr cast alloys designed using α and β cluster formulas | China Foundry (springer.com),9.48,0.0,0.0,0.0,0.0,0.0,78.22,7.39,4.92,0,0.0,0,0.0,20,0.0,No processing,1253.07,4.63
+224,不同尺寸的α相对亚稳β钛合金Ti-5.5Cr-5Al-4Mo-3Nb-4Zr拉伸性能的影响（英文） - 中国知网 (xjtu.edu.cn),8.959999999999999,5.11,0.0,2.01,1.5599999999999998,0.0,81.28999999999999,0.0,1.06,800,0.5,0,0.0,20,0.0,the first heat treatment is Solution treatment at 800.0℃ for 0.5 hours,1224.3,5.2
+225,冷却速率对TB17钛合金显微组织和力学性能的影响 - 中国知网 (xjtu.edu.cn),7.249999999999999,2.35,0.0,3.31,1.05,0.8200000000000001,82.75,1.92,0.54,823,0.5,0,0.0,20,0.0,the first heat treatment is Solution treatment at 823.0℃ for 0.5 hours followed by water quenching,843.0,13.6
+230,Spinodal decomposition-mediated multi-architectured α precipitates making a metastable β-Ti alloy ultra-strong and ductile-All Databases,7.99,1.38,0.0,2.25,0.0,0.0,81.02000000000001,6.58,0.79,0,0.0,0,0.0,780,80.0,the first heat treatment is Hot rolling at 780.0℃ with 80.0% reduction,907.3,12.89

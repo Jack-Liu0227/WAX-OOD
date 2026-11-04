@@ -4,26 +4,28 @@
 
 - This repository is a Python 3.10+ research codebase for explainable Wasserstein
   (WaX/U-WaX) analysis of alloy and materials dataset shifts, OOD severity mapping,
-  and offline acquisition experiments.
+  and publication-result reproduction.
 - Preserve scientific meaning and reproducibility. Do not silently change sample
   identities, train/evaluation boundaries, preprocessing fit scopes, random seeds,
   feature roles, task ordering, or metric definitions.
-- Treat source datasets, imported result archives, trained model artifacts, and
+- Treat source datasets, imported result bundles, trained model artifacts, and
   manuscript/source-paper files as user data. Never delete or overwrite them unless
   the task explicitly requires it.
 
 ## Repository Layout
 
-- `src/wax/`: reusable WaX, U-WaX, optimal-transport, preprocessing, plotting, and
-  acquisition library code.
-- `src/data_processing/`: OOD split and representation utilities.
-- `src/severity_map/`: severity-map configuration, computation, plotting, summaries,
-  and workflow code.
-- `scripts/`: executable research workflows. Keep entry points thin and place shared
-  behavior in importable modules.
-- `configs/`: YAML experiment configurations. Prefer configuration changes over
-  hard-coded experiment parameters.
-- `tests/`: pytest coverage, including acquisition-analysis tests.
+- `src/wax/`: reusable WaX, U-WaX, transport, preprocessing, decomposition, and plot APIs.
+- `scripts/data_processing/`: input preparation, OOD strategies, representations,
+  coordinates, prediction alignment, and model-result summaries.
+- `scripts/analysis/`: scientific calculations and paper adapters.
+- `scripts/plotting/`: PNG renderers; `scripts/reproduce/`: release and reproduction CLIs.
+- `scripts/_shared/`: validated input specifications, contracts, and atomic I/O.
+- `configs/datasets.yaml`, `wax.yaml`, `paper.yaml`, and `figures/`: active settings.
+- `tests/`: core, data-processing, analysis, and reproduction tests.
+- `Model_Results/v1/`: immutable released inputs; put new prepared inputs and summaries
+  elsewhere under `Model_Results/`. Fixed paper outputs go to `output/reproduction/`.
+- Retired implementation area: retired code and restore manifests. Active workflows
+  must never load or execute retired implementations.
 - `datasets/`, `models/`, and result/output directories: research inputs and generated
   artifacts. Avoid broad rewrites or cleanup in these directories.
 
@@ -51,14 +53,14 @@
 
 - Install only the optional dependency groups needed by the workflow, such as
   `ood-tools`, `hea-tools`, `materials-representations`, `explorer`, or
-  `acquisition-models`.
+  `reproduction`.
 - Invoke workflow entry points as modules so package imports remain stable, for
   example:
 
   ```powershell
-  python -B -m scripts.acquisition_analysis.run_acquisition --config configs/acquisition_example.yaml
-  python -B -m scripts.severity_map.build_severity_map --help
-  python -B -m scripts.ood_wax_analysis.analyze_ood_wax_error --help
+  python -B -m scripts.data_processing.prepare --help
+  python -B -m scripts.analysis.run --help
+  python -B -m scripts.reproduce.paper --config configs/paper.yaml
   ```
 
 ## Coding Conventions

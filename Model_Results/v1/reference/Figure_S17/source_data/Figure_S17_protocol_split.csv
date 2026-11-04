@@ -1,0 +1,14 @@
+scope,n_runs,protocol,share_pct,alone_pct,env_cells,n_rows
+ood,960,target_extrapolation,16.6231,22.7406,8,96
+ood,960,sparse_x_cluster,2.8427,2.6006,8,96
+ood,960,loco,2.7003,2.04,40,480
+ood,960,sparse_x_single,2.4275,2.0702,8,96
+ood,960,sparse_y_single,1.2666,0.9928,8,96
+ood,960,sparse_y_cluster,0.8235,0.111,8,96
+all,1440,target_extrapolation,18.4362,24.336,8,96
+all,1440,random_cv,8.805,12.1084,40,480
+all,1440,sparse_y_single,2.1578,2.4054,8,96
+all,1440,loco,1.8738,0.3727,40,480
+all,1440,sparse_x_cluster,1.3127,0.6214,8,96
+all,1440,sparse_x_single,1.1043,0.4,8,96
+all,1440,sparse_y_cluster,0.6631,0.1288,8,96

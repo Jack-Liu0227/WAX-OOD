@@ -1,0 +1,135 @@
+figure_id: Figure_S21
+
+# -----------------------------------------------------------------------------
+# Data Sources
+# -----------------------------------------------------------------------------
+data:
+  panel_a_specifications: source_data/Figure_S21a_specifications.csv
+  panel_b_contrasts: source_data/Figure_S21b_contrasts.csv
+  panel_c_observed_vs_model: source_data/Figure_S21c_observed_vs_model.csv
+  panel_d_protocol_observed: source_data/Figure_S21d_protocol_observed.csv
+
+# -----------------------------------------------------------------------------
+# Canvas & Resolution
+# -----------------------------------------------------------------------------
+canvas:
+  width_inches: 14.0
+  height_inches: 11.2
+  dpi: 600
+  facecolor: "#FFFFFF"
+
+# -----------------------------------------------------------------------------
+# Global Typography (Extra-Large, Publication Grade)
+# -----------------------------------------------------------------------------
+typography:
+  font_family: "Times New Roman"
+  mathtext_fontset: "stix"
+  base_size: 16.0
+  title_size: 21.0
+  title_weight: "bold"
+  title_pad: 14.0
+  axis_label_size: 18.5
+  axis_label_weight: "bold"
+  tick_label_size: 16.0
+  legend_size: 15.0
+  annotation_size: 15.0
+  badge_size: 14.5
+  panel_tag_size: 34.0
+  panel_tag_weight: "bold"
+
+# -----------------------------------------------------------------------------
+# Color Palette
+# -----------------------------------------------------------------------------
+palette:
+  target_primary: "#D95F02"         # Vibrant orange-red for Target severity
+  covariate_primary: "#2CA02C"      # Vibrant green for Covariate severity
+  target_extreme: "#7570B3"         # Royal purple for extreme Target contrast (Ry = 22.9)
+  observed_primary: "#1F4E79"       # Deep navy for non-parametric observed values
+  model_primary: "#D95F02"          # Orange-red for model predictions
+  neutral_gray: "#888888"           # Reference zero / baseline lines
+  light_gray: "#E0E0E0"             # Subtle dividers
+  shaded_bg: "#EDF2F7"              # Highlight backgrounds
+  badge_bg: "#F8F9FA"               # Info badge background
+  badge_edge: "#BDC3C7"             # Info badge border
+  spine_color: "#111111"            # Axis spines & ticks color
+  text_dark: "#222222"              # Dark text for annotations
+
+# -----------------------------------------------------------------------------
+# Axes & Line Styles
+# -----------------------------------------------------------------------------
+axes_style:
+  spine_width: 1.5
+  tick_length: 6.5
+  tick_width: 1.5
+  errorbar_linewidth: 2.8
+  errorbar_capsize: 5.0
+  marker_size_primary: 9.5
+  marker_size_secondary: 9.0
+
+# -----------------------------------------------------------------------------
+# Layout Gridspecs & Margins
+# -----------------------------------------------------------------------------
+layout:
+  gs_top:
+    left: 0.220
+    right: 0.965
+    top: 0.92
+    bottom: 0.54
+    wspace: 0.38
+    width_ratios: [1.02, 0.98]
+  gs_bot:
+    left: 0.220
+    right: 0.965
+    top: 0.44
+    bottom: 0.08
+    wspace: 0.38
+    width_ratios: [1.02, 0.98]
+  panel_tags:
+    a:
+      text: "a"
+      x: 0.015
+      y: 0.955
+    b:
+      text: "b"
+      x: 0.575
+      y: 0.955
+    c:
+      text: "c"
+      x: 0.015
+      y: 0.475
+    d:
+      text: "d"
+      x: 0.575
+      y: 0.475
+
+# -----------------------------------------------------------------------------
+# Subplot Configurations
+# -----------------------------------------------------------------------------
+panels:
+  panel_a:
+    title: "Alternative model specifications"
+    xlabel: "Standardized coefficient estimate (95% CI)"
+    xlim: [-0.35, 1.45]
+    xticks: [-0.2, 0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2]
+
+  panel_b:
+    title: "Predicted error contrast by specification"
+    xlabel: "Ratio to random-split reference (95% CI)"
+    xlim: [0.0, 7.6]
+    xticks: [0, 1, 2, 3, 4, 5, 6, 7]
+
+  panel_c:
+    title: "Observed vs. model-based error ratio"
+    xlabel: "Error metric (value or ratio to reference)"
+    xlim: [0.0, 4.9]
+    xticks: [0, 1, 2, 3, 4]
+
+  panel_d:
+    title: "Observed error ratio by protocol"
+    xlabel: "Observed error ratio (median and range)"
+    xlim: [0.0, 7.8]
+    xticks: [0, 1, 2, 3, 4, 5, 6, 7]
+    badge:
+      text: "Spearman rank correlation:\nwith $R_y$: $\\rho = +0.69$ ($P < 0.001$)\nwith $R_x$: $\\rho = -0.10$ ($P = 0.36$)"
+      x: 0.96
+      y: 0.06

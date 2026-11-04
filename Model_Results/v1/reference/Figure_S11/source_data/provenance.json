@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.1",
+  "manuscript_figure": "Supplementary Figure 11",
+  "figure_file": "manuscript/paper/supplementary_figures/Figure_11.png",
+  "figure_sha256": "ee01c3f1b66b60efa5d5bbbd7436f3a5e478209e18fd20ec3a0ad6e12533966d",
+  "source_files": [
+    {
+      "path": "D:/XJTU/ImportantFile/auto-design-alloy/BERT_ML/output/top_tail_loco_proximity/xspace/csv/cluster_proximity_top20.csv",
+      "bundle_file": "Figure_11a.csv",
+      "sha256": "dc1109190180e33d859b69d824cff732fb0fb761c8baa2e0b7e8c5be9dbfddfa",
+      "rows": 50,
+      "columns": 23
+    },
+    {
+      "path": "D:/XJTU/ImportantFile/auto-design-alloy/BERT_ML/output/top_tail_loco_proximity/xspace/csv/cluster_proximity_top20_sample_level.csv",
+      "bundle_file": "Figure_11b.csv",
+      "sha256": "78568ed7dc42a64313cfa9ba926b87acc439fe7a49763209ba8ade62bbdeaca2",
+      "rows": 5105,
+      "columns": 15
+    },
+    {
+      "path": "D:/XJTU/ImportantFile/auto-design-alloy/BERT_ML/output/top_tail_loco_proximity/xspace/csv/analysis_manifest.csv",
+      "bundle_file": "analysis_manifest.csv",
+      "sha256": "9a6d1e954a46d73345e74b2ff0937b40dae0d460ace8332eb1fe0e21dfb40df3",
+      "rows": 10,
+      "columns": 15
+    },
+    {
+      "path": "D:/XJTU/ImportantFile/auto-design-alloy/BERT_ML/output/top_tail_loco_proximity/xspace/csv/analysis_config_resolved.json",
+      "bundle_file": "analysis_config_resolved.json",
+      "sha256": "6587c2da9cf959744110f490938ffb4234925f0834564fe2da2b5b71bcb4e700"
+    },
+    {
+      "path": "D:/XJTU/ImportantFile/auto-design-alloy/BERT_ML/output/top_tail_loco_proximity/xspace/csv/outlier_handling_manifest.csv",
+      "bundle_file": "outlier_handling_manifest.csv",
+      "sha256": "6480920359fc89ab9c4682b41b45b95c6ec1b4fffe6764ce5b4d5028966aa441",
+      "rows": 0,
+      "columns": 10
+    }
+  ],
+  "plotting_scripts": [
+    {
+      "source": "D:/XJTU/ImportantFile/auto-design-alloy/BERT_ML/Scripts/analysis/analyze_top_tail_loco_proximity.py",
+      "snapshot": "plot/plot_figure_S11.py",
+      "sha256": "99e4fb16ff106b7df3230a660401c2d593106a835933ce7c15f0fe1cefe194ba"
+    }
+  ],
+  "note": "LOCO-cluster proximity to the top-20% target tail across eight tasks. Canonical data retain the plotted cluster summary and all sample-level distances.",
+  "support_scripts": [
+    {
+      "source": "D:/XJTU/ImportantFile/auto-design-alloy/BERT_ML/Scripts/analysis/analyze_top_tail_loco_proximity.py",
+      "snapshot": "plot/_support/analyze_top_tail_loco_proximity.py",
+      "sha256": "99e4fb16ff106b7df3230a660401c2d593106a835933ce7c15f0fe1cefe194ba"
+    },
+    {
+      "source": "D:/XJTU/ImportantFile/auto-design-alloy/BERT_ML/Scripts/analysis/export_three_space_w_ood_report.py",
+      "snapshot": "plot/_support/export_three_space_w_ood_report.py",
+      "sha256": "2df15ac8e3bf6d2939644f39226228c05f409d56e44245a4e58b84d356a0c701"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+figure_id: Figure_S11
+canvas: {width_mm: 210, height_mm: 118, dpi: 600, facecolor: white}
+font: {family: [Times New Roman], mathtext_family: stix, base_size: 13, axis_label_size: 15, colorbar_label_size: 15, tick_size: 13, title_size: 14, legend_size: 12, legend_title_size: 12, annotation_size: 13, panel_label_size: 18, panel_label_weight: bold}
+layout: {left: 0.12, right: 0.98, bottom: 0.20, top: 0.90, wspace: 0.32}
+data: {panel_a: source_data/Figure_S11a.csv, panel_b: source_data/Figure_S11b.csv}
+panels:
+  a: {label: {text: a, x: -0.14, y: 1.04, fontsize: 18, fontweight: bold}, xlabel: Mean distance to top tail, ylabel: Cluster}
+  b: {label: {text: b, x: -0.14, y: 1.04, fontsize: 18, fontweight: bold}, xlabel: Distance rank, ylabel: Distance to centroid, legend_title: Cluster}

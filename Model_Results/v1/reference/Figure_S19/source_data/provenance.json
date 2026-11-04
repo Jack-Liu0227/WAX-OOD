@@ -1,0 +1,67 @@
+{
+  "generated_utc": "2026-10-23T15:20:21+00:00",
+  "upstream": "Figure_2/source_data/model_runs_raw_nrmse.csv",
+  "upstream_sha256": "66c8a582595ac9bf283823a65b3da6d9eb4d7da1dba747ec9214409612a2fb9d",
+  "upstream_rows": 1440,
+  "analysis_unit": "environment_id",
+  "n_environments": 120,
+  "n_cells": 56,
+  "responses": {
+    "rx": "Rx",
+    "ry": "Ry"
+  },
+  "reference_protocol": "random_cv",
+  "protocols": [
+    "target_extrapolation",
+    "sparse_y_single",
+    "sparse_y_cluster",
+    "sparse_x_single",
+    "sparse_x_cluster",
+    "loco"
+  ],
+  "designs": [
+    {
+      "key": "log_env",
+      "scale": "log",
+      "weight": "env"
+    },
+    {
+      "key": "raw_env",
+      "scale": "raw",
+      "weight": "env"
+    },
+    {
+      "key": "log_cell",
+      "scale": "log",
+      "weight": "cell"
+    },
+    {
+      "key": "raw_cell",
+      "scale": "raw",
+      "weight": "cell"
+    }
+  ],
+  "primary_design": "log_env",
+  "estimator": "weighted OLS with intercept; R^2 = 1 - SS_res / SS_tot with the weighted mean. Task and protocol enter as two blocks, so the reported shares are the two-block Shapley values and Task + Protocol + Residual = 100 % by construction.",
+  "protocol_split": {
+    "allocator": "exact Shapley within the protocol block, task prefix always present",
+    "sums_to_parent": true,
+    "subsets": 64
+  },
+  "bootstrap": {
+    "seed": 20240710,
+    "resamples": 2000,
+    "cluster": "task_id"
+  },
+  "permutation": {
+    "resamples": 2000,
+    "scheme": "protocol labels permuted within each task, ladder design preserved"
+  },
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.1.2",
+    "pandas": "2.3.2",
+    "matplotlib": "3.10.6"
+  },
+  "git_revision": "1bf6fac"
+}

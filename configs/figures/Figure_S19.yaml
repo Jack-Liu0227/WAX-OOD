@@ -1,0 +1,228 @@
+figure: Figure_S19
+figure_id: Figure_S19
+
+canvas:
+  width_mm: 165
+  height_mm: 84
+  dpi: 600
+  facecolor: white
+
+font:
+  family: Times New Roman
+  mathtext: stix
+  size: 10.0
+
+# --------------------------------------------------------------------------- #
+# Everything the derivation script needs. The response here is the *severity*
+# of a shift, not an error: R_x and R_y are properties of the evaluation
+# environment alone (they are identical across all twelve models), so the
+# analysis unit is the environment, n = 120, not the run.
+# --------------------------------------------------------------------------- #
+derivation:
+  upstream: ../Figure_2/source_data/model_runs_raw_nrmse.csv
+  unit: environment_id
+  reference_protocol: random_cv
+  responses:
+    rx: Rx
+    ry: Ry
+  # The reference protocol is absorbed into the intercept, exactly as in
+  # Figure S17: seven protocol indicators plus an intercept are not jointly
+  # identifiable. Children therefore sum to the protocol block for the six
+  # stress protocols, and Random-CV has no bar of its own.
+  designs:
+    - key: log_env
+      scale: log
+      weight: env
+    - key: raw_env
+      scale: raw
+      weight: env
+    - key: log_cell
+      scale: log
+      weight: cell
+    - key: raw_cell
+      scale: raw
+      weight: cell
+  primary: log_env
+  protocols:
+    - target_extrapolation
+    - sparse_y_single
+    - sparse_y_cluster
+    - sparse_x_single
+    - sparse_x_cluster
+    - loco
+  descriptors:
+    - pattern_distance
+    - hhi
+    - top1_share
+    - composition_share
+  bootstrap:
+    seed: 20240710
+    resamples: 2000
+    cluster: task_id
+  permutation:
+    seed: 20240710
+    resamples: 2000
+
+plot:
+  design: log_env
+  panel_a:
+    # Top -> bottom. The protocol children sit directly under their parent; the
+    # nesting is carried by the geometry and the italic label, not by a glyph.
+    order:
+      - Task
+      - Protocol
+      - Residual
+    xlim: [0, 82]
+    xticks: [0, 20, 40, 60, 80]
+    xlabel: 'Share of severity variance (%)'
+    xlabel_pad: 5.0
+    bar_height: 0.30
+    bar_offset: 0.185
+    # Colour encodes the response axis, because that is the comparison panel a
+    # exists to make. The block identity is carried by the row labels, and the
+    # nesting of the protocol children by their indent and italic label.
+    color_by: series
+    edgecolor: '#8C8C8C'
+    edgewidth: 0.45
+    alphas:
+      block: 1.0
+      child: 0.58
+      residual: 0.30
+    protocol_split:
+      enabled: true
+      parent: Protocol
+      order:
+        - loco
+        - sparse_x_single
+        - sparse_x_cluster
+        - target_extrapolation
+        - sparse_y_single
+        - sparse_y_cluster
+      labels:
+        target_extrapolation: Target extrapolation
+        sparse_x_cluster: Sparse X (cluster)
+        sparse_x_single: Sparse X (single)
+        sparse_y_cluster: Sparse Y (cluster)
+        sparse_y_single: Sparse Y (single)
+        loco: LOCO
+      label_color: '#4A4A4A'
+      bar_height: 0.22
+      child_step: 0.86
+      group_gap: 0.42
+      label_fontsize: 9.2
+      value_fontsize: 8.4
+    segments:
+      Task:
+        label: Task
+      Protocol:
+        label: Protocol
+      Residual:
+        label: Residual
+    series:
+      - key: rx
+        label: 'Covariate shift ($R_x$)'
+        color: '#0072B2'
+      - key: ry
+        label: 'Target shift ($R_y$)'
+        color: '#E69F00'
+    highlight:
+      block: Protocol
+      edgecolor: '#1F1F1F'
+      edgewidth: 1.1
+    grid:
+      color: '#D9D9D9'
+      linewidth: 0.5
+      alpha: 0.9
+    values:
+      format: '{:.1f}'
+      fontsize: 8.6
+      pad: 0.9
+      color: '#1F1F1F'
+      muted_color: '#8A8A8A'
+    tick_labels:
+      fontsize: 9.4
+      pad: 6.0
+  panel_b:
+    # Direction of each protocol's push in the (log R_x, log R_y) plane, with
+    # task-cluster bootstrap intervals. The diagonal is "both axes equally".
+    x: delta_log_rx
+    y: delta_log_ry
+    xlabel: 'Covariate severity, $\Delta\log R_x$'
+    ylabel: 'Target severity, $\Delta\log R_y$'
+    xlim: [0.05, 2.40]
+    ylim: [0.10, 3.45]
+    xticks: [0.5, 1.0, 1.5, 2.0]
+    yticks: [0.5, 1.0, 1.5, 2.0, 2.5, 3.0]
+    marker_size: 34
+    marker_color: '#1F1F1F'
+    marker_edge: white
+    marker_edgewidth: 0.8
+    ci_color: '#5A5A5A'
+    ci_linewidth: 0.9
+    ci_capsize: 1.6
+    diagonal_color: '#B0B0B0'
+    diagonal_linewidth: 0.8
+    diagonal_style: dashed
+    diagonal_label: 'equal shift'
+    diagonal_label_xy: [0.44, 0.44]
+    zone_fontsize: 8.4
+    zone_color: '#7A7A7A'
+    zones:
+      - {text: 'Y-dominated', xy: [2.33, 3.34], ha: right}
+      - {text: 'X-dominated', xy: [2.33, 0.26], ha: right}
+    label_fontsize: 8.6
+    label_color: '#3A3A3A'
+    label_offsets:
+      target_extrapolation: [12.0, 0.0, left]
+      sparse_y_single: [10.0, 0.0, left]
+      sparse_y_cluster: [10.0, 0.0, left]
+      loco: [6.0, -16.0, left]
+      sparse_x_single: [-22.0, 0.0, right]
+      sparse_x_cluster: [10.0, 0.0, left]
+    tick_labels:
+      fontsize: 8.6
+    axis_labels:
+      fontsize: 9.0
+
+legend:
+  loc: upper right
+  anchor: [0.995, 1.02]
+  fontsize: 8.6
+  frameon: false
+  labelspacing: 0.35
+  handletextpad: 0.55
+  handlelength: 1.5
+  borderaxespad: 0.0
+
+panel_labels:
+  fontsize: 11.0
+  weight: bold
+  a: {text: a, dx: -0.245, dy: 0.965}
+  b: {text: b, dx: -0.150, dy: 0.965}
+
+layout:
+  panel_a: {left: 0.245, bottom: 0.150, right: 0.600, top: 0.955}
+  panel_b: {left: 0.688, bottom: 0.150, right: 0.985, top: 0.955}
+
+# Guard rails: the renderer refuses to draw if the derived numbers drift, so a
+# silent change in the pooled run table cannot slip into the figure. Keys are
+# <metric>_<scale>_<weight>_<response>.
+assertions:
+  task_log_env_rx: [5.6, 7.4]
+  protocol_log_env_rx: [62.5, 66.2]
+  residual_log_env_rx: [27.6, 31.5]
+  task_log_env_ry: [6.1, 7.9]
+  protocol_log_env_ry: [69.0, 72.6]
+  residual_log_env_ry: [20.4, 24.0]
+  loco_log_env_rx: [47.4, 50.6]
+  sparse_x_single_log_env_rx: [5.2, 6.5]
+  sparse_x_cluster_log_env_rx: [4.6, 5.7]
+  target_extrapolation_log_env_ry: [28.0, 30.2]
+  sparse_y_single_log_env_ry: [17.2, 19.0]
+  split_sum_log_env_rx: [62.4, 66.3]
+  split_sum_log_env_ry: [68.9, 72.7]
+  permutation_p_log_env_rx: [0.0, 0.02]
+  permutation_p_log_env_ry: [0.0, 0.02]
+  descriptor_composition_share_log_env: [1.0, 4.5]
+  descriptor_pattern_distance_log_env: [53.0, 61.5]
+  descriptor_task_composition_share_log_env: [60.0, 68.5]

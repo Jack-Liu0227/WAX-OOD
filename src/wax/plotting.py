@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
 
 
 def _axes(ax=None):
@@ -41,7 +41,9 @@ def plot_sample_relevance(
     if side not in {"source", "target"}:
         raise ValueError("side must be source or target")
     figure, axes = _axes(ax)
-    values = (result.source_relevance if side == "source" else result.target_relevance).sort_values(ascending=False)
+    values = (result.source_relevance if side == "source" else result.target_relevance).sort_values(
+        ascending=False
+    )
     if top_k is not None:
         values = values.head(top_k)
     axes.barh(values.index.astype(str), values.to_numpy(), **kwargs)
@@ -92,4 +94,3 @@ def plot_subspace_projection(result, subspace: str, *, ax=None, **kwargs: Any):
     axes.legend()
     figure.tight_layout()
     return figure, axes
-

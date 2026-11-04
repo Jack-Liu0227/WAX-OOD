@@ -1,0 +1,478 @@
+figure_id: Figure_2
+data:
+  # The active release contains the immutable non-legacy tables. The renderer
+  # layout and labels are synchronized from the current manuscript plot source.
+  panel_a: source_data/Figure_2a.csv
+  panel_b: source_data/Figure_2b_q005.csv
+  panel_c: source_data/Figure_2c.csv
+  panel_c_coefficients: source_data/Figure_2c_coefficients.csv
+  panel_d: source_data/Figure_2d.csv
+canvas:
+  width_mm: 183
+  height_mm: 170
+  dpi: 600
+  facecolor: white
+font:
+  family:
+  - Times New Roman
+  mathtext_family: stix
+  weight: bold
+  base_size: 13
+  axis_label_size: 14.5
+  colorbar_label_size: 13.5
+  tick_size: 12.5
+  title_size: 14.5
+  legend_size: 11
+  legend_title_size: 11
+  annotation_size: 11.5
+  panel_label_size: 18
+  panel_label_weight: bold
+layout:
+  rows: 2
+  columns: 2
+  left: 0.12
+  right: 0.98
+  bottom: 0.28
+  top: 0.965
+  wspace: 0.4
+  hspace: 0.48
+panels:
+  a:
+    grid_position:
+    - 0
+    - 0
+    label:
+      text: a
+      x: -0.15
+      y: 1.05
+      fontsize: 18
+      fontweight: bold
+  b:
+    grid_position:
+    - 0
+    - 1
+    label:
+      text: b
+      x: -0.15
+      y: 1.05
+      fontsize: 18
+      fontweight: bold
+  c:
+    grid_position:
+    - 1
+    - 0
+    label:
+      text: c
+      x: -0.15
+      y: 1.05
+      fontsize: 18
+      fontweight: bold
+  d:
+    left_inset: 0.035
+    grid_position:
+    - 1
+    - 1
+    label:
+      text: d
+      x: -0.275
+      y: 1.05
+      fontsize: 18
+      fontweight: bold
+texts:
+  panel_a_xlabel:
+    panel: a
+    target: xlabel
+    text: Covariate severity, $R_x$
+    fontsize: 14.5
+  panel_a_ylabel:
+    panel: a
+    target: ylabel
+    text: Target severity, $R_y$
+    fontsize: 14.5
+  panel_b_xlabel:
+    panel: b
+    target: xlabel
+    text: Quantile, $q$
+    fontsize: 14.5
+  panel_b_ylabel:
+    panel: b
+    target: ylabel
+    text: Joint-high count
+    fontsize: 14.5
+  panel_c_xlabel:
+    panel: c
+    target: xlabel
+    text: Severity ratio
+    fontsize: 14.5
+  panel_c_ylabel:
+    panel: c
+    target: ylabel
+    text: Predicted NRMSE
+    fontsize: 14.5
+  panel_d_xlabel:
+    panel: d
+    target: xlabel
+    text: Share of total variance (%)
+    fontsize: 11.5
+plot:
+  panel_facecolor: '#F8F9FA'
+  threshold_quantile: 0.8
+  axis_padding: 1.08
+  point_alpha: 0.9
+  point_edgecolor: white
+  point_linewidth: 0.5
+  joint_zone_color: '#F4ECE6'
+  threshold_color: '#888888'
+  threshold_linewidth: 0.8
+  grid_alpha: 0.15
+  grid_linewidth: 0.5
+  task_order:
+  - al_uts
+  - hea_el
+  - hea_uts
+  - matbench_steel_ys
+  - steel_el
+  - steel_uts
+  - ti_el
+  - ti_uts
+  task_items:
+    al_uts:
+      label: Al-UTS
+      legend_label: Al
+      marker: o
+      size: 34
+      legend_size: 10.5
+    hea_el:
+      label: HEA-El
+      legend_label: HEA-El
+      marker: s
+      size: 34
+      legend_size: 10.5
+    hea_uts:
+      label: HEA-UTS
+      legend_label: HEA-UTS
+      marker: ^
+      size: 34
+      legend_size: 10.5
+    matbench_steel_ys:
+      label: Matbench Steel-YS
+      legend_label: St-YS
+      marker: D
+      size: 34
+      legend_size: 10.5
+    steel_el:
+      label: Steel-El
+      legend_label: St-El
+      marker: v
+      size: 34
+      legend_size: 10.5
+    steel_uts:
+      label: Steel-UTS
+      legend_label: St-UTS
+      marker: P
+      size: 34
+      legend_size: 10.5
+    ti_el:
+      label: Ti-El
+      legend_label: Ti-El
+      marker: X
+      size: 34
+      legend_size: 10.5
+    ti_uts:
+      label: Ti-UTS
+      legend_label: Ti-UTS
+      marker: '*'
+      size: 46
+      legend_size: 12.0
+  protocol_items:
+    target_extrapolation:
+      label: Extra.
+      color: '#E69F00'
+      marker: o
+      legend_size: 10.5
+    loco:
+      label: LOCO
+      color: '#56B4E9'
+      marker: o
+      legend_size: 10.5
+    sparse_x_single:
+      label: SX-sgl
+      color: '#009E73'
+      marker: o
+      legend_size: 10.5
+    sparse_x_cluster:
+      label: SX-cls
+      color: '#0072B2'
+      marker: o
+      legend_size: 10.5
+    sparse_y_single:
+      label: SY-sgl
+      color: '#D55E00'
+      marker: o
+      legend_size: 10.5
+    sparse_y_cluster:
+      label: SY-cls
+      color: '#CC79A7'
+      marker: o
+      legend_size: 10.5
+  occupancy:
+    band_color: '#EAF0F5'
+    band_alpha: 0.8
+    limit_color: '#9AA0A6'
+    limit_style: ':'
+    limit_linewidth: 0.7
+    expected_color: '#333333'
+    expected_style: --
+    expected_linewidth: 1.2
+    observed_color: '#C0392B'
+    observed_linewidth: 1.5
+    point_size: 4
+    point_alpha: 0.6
+    sweep_start: 0.5
+    sweep_stop: 0.95
+    sweep_step: 0.05
+    point_step: 0.05
+    threshold_color: '#999999'
+    threshold_linewidth: 0.6
+    threshold_point_size: 20
+    grid_alpha: 0.08
+    grid_linewidth: 0.4
+    xlim:
+    - 0.5
+    - 0.95
+    ylim_bottom: 0
+    xtick_pad: 7.0
+    xticks:
+    - 0.5
+    - 0.96
+    - 0.1
+  effect_items:
+    z_Rx:
+      label: $R_x$
+      coefficient_label: $\beta_x$
+      color: '#0072B2'
+      band_alpha: 0.12
+      linewidth: 1.3
+    z_Ry:
+      label: $R_y$
+      coefficient_label: $\beta_y$
+      color: '#D55E00'
+      band_alpha: 0.12
+      linewidth: 1.3
+  effects:
+    grid_alpha: 0.08
+    grid_linewidth: 0.4
+    ylim_top: 3.7
+  variance:
+    bar_height: 0.42
+    edgecolor: white
+    edgewidth: 0.5
+    label_min_width: 15
+    percent_template: '{value:.1f}%'
+    percent_fontsize: 10.5
+    category_fontsize: 9.0
+    labels:
+      Covariate shift: "Covariate shift\n($R_x$)"
+      Interaction: "$R_x\\times R_y$\ninteraction"
+      WaX pattern: WaX pattern
+      Task + model: Task + model
+      Target shift: "Target shift\n($R_y$)"
+      Residual: Residual
+    xlim:
+    - 0
+    - 100
+    ylim:
+    - -0.35
+    - 1.85
+    legend_ncols: 1
+    legend_x0: 0.03
+    legend_dx: 0.0
+    legend_y0: 0.95
+    legend_dy: 0.095
+    legend_text_dx: 0.055
+    items:
+      Task + model:
+        label: Task + model (12.6%)
+        color: '#9AA0A6'
+        text_color: white
+        marker: s
+        marker_size: 3
+        fontsize: 8.5
+      Covariate shift:
+        label: Covariate shift (0.9%)
+        color: '#0072B2'
+        text_color: white
+        marker: s
+        marker_size: 3
+        fontsize: 8.5
+      Target shift:
+        label: Target shift (36.3%)
+        color: '#E69F00'
+        text_color: white
+        marker: s
+        marker_size: 3
+        fontsize: 8.5
+      WaX pattern:
+        label: WaX pattern (1.2%)
+        color: '#CC79A7'
+        text_color: white
+        marker: s
+        marker_size: 3
+        fontsize: 8.5
+      Interaction:
+        label: Interaction (1.1%)
+        color: '#56B4E9'
+        text_color: white
+        marker: s
+        marker_size: 3
+        fontsize: 8.5
+      Residual:
+        label: Residual (48.0%)
+        color: '#E5E5E5'
+        text_color: '#333333'
+        marker: s
+        marker_size: 3
+        fontsize: 8.5
+legends:
+  figure_bottom:
+    task:
+      title: Task (marker)
+      markerfacecolor: '#767676'
+      markeredgecolor: white
+      fontsize: 10.5
+      title_fontsize: 11.5
+      loc: center
+      anchor:
+      - 0.5
+      - 0.035
+      columns: 4
+      columnspacing: 1.6
+      handletextpad: 0.8
+      labelspacing: 0.55
+      frameon: false
+    protocol:
+      title: Protocol (colour)
+      markeredgecolor: white
+      fontsize: 10.5
+      title_fontsize: 11.5
+      loc: center
+      anchor:
+      - 0.5
+      - 0.135
+      columns: 6
+      columnspacing: 1.8
+      handletextpad: 0.8
+      frameon: false
+  task:
+    title: ''
+    markerfacecolor: '#767676'
+    markeredgecolor: white
+    fontsize: 10.5
+    title_fontsize: 10.5
+    loc: upper left
+    anchor:
+    - 0.0
+    - -0.19
+    columns: 4
+    columnspacing: 1.6
+    handletextpad: 0.8
+    labelspacing: 0.5
+    frameon: false
+  protocol:
+    title: ''
+    markeredgecolor: white
+    fontsize: 10.5
+    title_fontsize: 10.5
+    loc: upper left
+    anchor:
+    - 0.0
+    - -0.36
+    columns: 6
+    columnspacing: 1.1
+    handletextpad: 0.8
+    frameon: false
+  occupancy:
+    fontsize: 9.5
+    labelspacing: 0.7
+    handletextpad: 0.9
+    handlelength: 2.2
+    loc: upper right
+    frameon: false
+    items:
+      observed: Observed
+      expected: Independent expected
+      limits: 95% limits
+  effects:
+    fontsize: 11.0
+    loc: upper left
+    frameon: false
+    labelspacing: 0.3
+    handletextpad: 0.8
+    handlelength: 2.2
+    borderpad: 0.15
+    borderaxespad: 0.45
+annotations:
+  effects_slope:
+    template: '{label} = {estimate:.2f} [95% CI {ci_low}, {ci_high}]'
+    x: 0.05
+    y:
+      z_Rx: 0.71
+      z_Ry: 0.595
+    fontsize: 9.5
+    ha: left
+    va: top
+    bbox_facecolor: white
+    bbox_alpha: 0.0
+    bbox_pad: 0.35
+  joint_high:
+    text: joint-high
+    offset_points:
+    - -18
+    - 12
+    fontsize: 12
+    color: '#7D2633'
+    edgecolor: '#C0392B'
+    ha: right
+    va: bottom
+  severity_quantile:
+    template: 'q={q:.2f}: Rx={Rx:.2f}, Ry={Ry:.2f}'
+    x: 0.03
+    y: 0.95
+    fontsize: 11.5
+    color: '#333333'
+    ha: left
+    va: top
+    bbox_facecolor: white
+    bbox_alpha: 0.0
+    bbox_pad: 1.2
+  occupancy_quantile:
+    template: 'q=0.80
+
+      Observed: {observed:.2f}
+
+      Expected: {expected:.2f}'
+    x: 0.985
+    y: 0.57
+    fontsize: 8.5
+    ha: right
+    va: top
+    bbox_facecolor: white
+    bbox_alpha: 0.0
+    bbox_pad: 0.8
+panel_outputs:
+  a:
+    filename: Figure_2a.png
+    width_mm: 178
+    height_mm: 145
+  b:
+    filename: Figure_2b.png
+    width_mm: 178
+    height_mm: 145
+  c:
+    filename: Figure_2c.png
+    width_mm: 178
+    height_mm: 145
+  d:
+    filename: Figure_2d.png
+    width_mm: 178
+    height_mm: 145

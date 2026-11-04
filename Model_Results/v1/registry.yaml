@@ -1,0 +1,59 @@
+schema_version: 1
+figures:
+- Figure_2
+- Figure_3
+- Figure_5
+- Figure_6
+- Figure_7
+- Figure_S2
+- Figure_S3
+- Figure_S4
+- Figure_S5
+- Figure_S6
+- Figure_S7
+- Figure_S8
+- Figure_S9
+- Figure_S10
+- Figure_S11
+- Figure_S12
+- Figure_S13
+- Figure_S14
+- Figure_S15
+- Figure_S16
+- Figure_S17
+- Figure_S18
+- Figure_S19
+- Figure_S20
+- Figure_S21
+model_families:
+  CatBoost: traditional_ml
+  LightGBM: traditional_ml
+  MLP: traditional_ml
+  RF: traditional_ml
+  XGB: traditional_ml
+  MatSciBERT: bert
+  SciBERT: bert
+  SteelBERT: bert
+  LLM-Prop: llmprop
+  TabPFN-2.5-Plus-Numeric: tabpfn
+  TabPFN-2.5-Plus-Text: tabpfn
+  GPT-5.4: gpt54
+aluminum_snapshots:
+  scatter: al_clean_785
+  regression: al_legacy_831
+  ranking: al_legacy_831
+  training: al_legacy_831
+reference_role: Numeric comparison only; do not label frozen tables as recomputed
+raw_training_required: false
+matched_metric_precision:
+  xgboost: float32
+  mlp: float32
+  scibert: float32
+  steelbert: float32
+  matscibert: float32
+  catboost: target_float32
+  lightgbm: target_float32
+  sklearn_rf: target_float32
+  llmprop-t5: float64
+  TabPFN-2.5-Plus-Numeric: float64
+  TabPFN-2.5-Plus-Text: float64

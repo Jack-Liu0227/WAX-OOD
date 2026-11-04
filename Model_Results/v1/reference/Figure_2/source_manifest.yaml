@@ -1,0 +1,51 @@
+figure_id: Figure_2
+source_data:
+- path: source_data/Figure_2.png
+  sha256: dbf21861a6cc4114650b062b904521227bcb55bde07d0dc8e31f32fcbe48c075
+- path: source_data/Figure_2_source_data.xlsx
+  sha256: 5fd161870774476c25f9b5fd2ee02665ad30e0e52ca213e9a0ee33a79ac673a1
+- path: source_data/Figure_2a.csv
+  sha256: 23dd42a65534341b684c09e2d89f51e445593ed9508bcdafd5d26126ef8c12d9
+- path: source_data/Figure_2a_relationship_statistics.csv
+  sha256: bf4e3c742fb64ef6cb3278705314bc51bd852c66cef5498df7f660633be7b2d8
+- path: source_data/Figure_2a_task_protocol_summaries.csv
+  sha256: fd4b951a971bf23e8de3100144f27f4c137507a2357909ea12b65c6cee8710a9
+- path: source_data/Figure_2b.csv
+  sha256: b674b18bd749729a0e81f6fe9708009d2dca708c8d081ff1f6b859cc97ccddbd
+- path: source_data/Figure_2c.csv
+  sha256: a16a89834418ee75b57d4f414fe770817a4162944edb5d4e23ecb56416f6e020
+- path: source_data/Figure_2c_coefficients.csv
+  sha256: 6f4174a0df69e0b55a6a94fe951729ce8e748b69a373a87f204c3871731558ef
+- path: source_data/Figure_2d.csv
+  sha256: 795ef17dbc720a5781a3e55f7b1d7556b997a49ca3ba050c1d452b92c63dd46c
+- path: source_data/model_runs_raw_nrmse.csv
+  sha256: 66c8a582595ac9bf283823a65b3da6d9eb4d7da1dba747ec9214409612a2fb9d
+- path: source_data/provenance.json
+  sha256: d778852008869fe835d23913256d0d80b247f604b2d8ebac6c4f7a966b2e05e8
+- path: source_data/Figure_2b_q005.csv
+  sha256: 293650f90911b4dc3349ab70ff63c2f391d3631b61d2dcf682afaf94fd1d2b8c
+- path: source_data/occupancy_q005_provenance.json
+  sha256: dd111e8678250002ea072bc6e8076dc50b5f38a5371161788601e473c8ed97cc
+schema_version: 2
+active_render_q005:
+  figure: reproduced/Figure_2.png
+  figure_sha256: 8d16e06c4413b3842b547282e114a996d74a4710bfe6421564723f527685c611
+  dpi: 600
+  dimensions:
+  - 4287
+  - 4270
+  configuration: Figure_2.yaml
+  configuration_sha256: c3a44cd8e1ec86d369e1a8c42f42d1f7c1963ffb8ee07af9cb6cd23b2c198474
+  renderer: plot_figure_2.py
+  renderer_sha256: c4816792830a847368a2357404bd356fccfa7da0f9e85985c5ba981be2452309
+  occupancy_panel: b
+  occupancy_source: source_data/Figure_2b_q005.csv
+  occupancy_source_sha256: 293650f90911b4dc3349ab70ff63c2f391d3631b61d2dcf682afaf94fd1d2b8c
+  quantile_start: 0.5
+  quantile_stop: 0.95
+  quantile_step: 0.05
+  quantile_count: 10
+  preserved_archives:
+  - source_data/Figure_2b.csv
+  - source_data/Figure_2.png
+  - source_data/Figure_2_source_data.xlsx

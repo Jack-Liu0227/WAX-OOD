@@ -1,0 +1,21 @@
+figure_id: Figure_S3
+canvas: {width_mm: 220, height_mm: 115, dpi: 600, facecolor: white}
+font: {family: [Times New Roman], mathtext_family: stix, base_size: 13, axis_label_size: 14, colorbar_label_size: 14, tick_size: 13, title_size: 14, legend_size: 12, legend_title_size: 12, annotation_size: 12, panel_label_size: 18, panel_label_weight: bold}
+layout: {rows: 1, columns: 2, left: 0.12, right: 0.98, bottom: 0.28, top: 0.88, wspace: 0.58, hspace: 0.2}
+data: {panel_a: source_data/Figure_S3a.csv, panel_b: source_data/Figure_S3b.csv}
+panels:
+  a: {label: {text: a, x: -0.14, y: 1.04, fontsize: 18, fontweight: bold}}
+  b: {label: {text: b, x: -0.14, y: 1.04, fontsize: 18, fontweight: bold}}
+s3:
+  task_order: [al_uts, hea_el, hea_uts, matbench_steel_ys, steel_el, steel_uts, ti_el, ti_uts]
+  task_labels: {al_uts: Al-UTS, hea_el: HEA-El, hea_uts: HEA-UTS, matbench_steel_ys: 'Matbench Steel-YS', steel_el: Steel-El, steel_uts: Steel-UTS, ti_el: Ti-El, ti_uts: Ti-UTS}
+  factor_order: [Model fixed effects, Covariate shift, Target shift, WaX pattern, Interaction, Residual]
+  factor_labels: {Model fixed effects: Model fixed effects, Covariate shift: Covariate shift, Target shift: Target shift, WaX pattern: WaX pattern, Interaction: Interaction, Residual: Residual}
+  factor_colors: {Model fixed effects: '#8C929D', Covariate shift: '#00558A', Target shift: '#E58A1F', WaX pattern: '#D9534F', Interaction: '#2A9D8F', Residual: '#E9ECEF'}
+  descriptor_order: [task_z_pattern_distance, task_z_hhi, task_z_top1_share, task_z_composition_share]
+  descriptor_labels: {task_z_pattern_distance: Pattern distance, task_z_hhi: HHI, task_z_top1_share: Top1 share, task_z_composition_share: Composition share}
+  descriptor_colors: {task_z_pattern_distance: '#1F5A99', task_z_hhi: '#3F8F95', task_z_top1_share: '#E58A1F', task_z_composition_share: '#98478F'}
+  xlabels: {a: 'Independent task R² allocation (%)', b: 'Share of task variance (%)'}
+  titles: {a: 'Task-wise variance decomposition', b: 'WaX pattern detail'}
+  legend_titles: {a: Factors, b: WaX descriptors}
+  annotation_threshold: 8

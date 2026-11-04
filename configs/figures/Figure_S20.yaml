@@ -1,0 +1,202 @@
+figure_id: Figure_S20
+
+# -----------------------------------------------------------------------------
+# Data Sources
+# -----------------------------------------------------------------------------
+data:
+  panel_a_specifications: source_data/Figure_S20_specifications.csv
+  panel_b_observed_validation: source_data/Figure_S20_observed_validation.csv
+  panel_c_curves: source_data/Figure_S20a_curves.csv
+  panel_e_loo: source_data/Figure_S20c_leave_one_out.csv
+  panel_f_within: source_data/Figure_S20d_within_protocol_correlations.csv
+
+# -----------------------------------------------------------------------------
+# Canvas & Resolution
+# -----------------------------------------------------------------------------
+canvas:
+  width_inches: 14.2
+  height_inches: 16.2
+  dpi: 600
+  facecolor: "#FFFFFF"
+
+# -----------------------------------------------------------------------------
+# Global Typography (Extra-Large, Publication Grade)
+# -----------------------------------------------------------------------------
+typography:
+  font_family: "Times New Roman"
+  mathtext_fontset: "stix"
+  base_size: 15.0
+  title_size: 19.5
+  title_weight: "bold"
+  title_pad: 14.0
+  axis_label_size: 17.5
+  axis_label_weight: "bold"
+  tick_label_size: 14.5
+  legend_size: 13.5
+  annotation_size: 13.5
+  badge_size: 13.0
+  panel_tag_size: 32.0
+  panel_tag_weight: "bold"
+
+# -----------------------------------------------------------------------------
+# Color Palette
+# -----------------------------------------------------------------------------
+palette:
+  target_unadj: "#D95F02"           # Vibrant orange-red for Target unadjusted
+  target_prot: "#1F4E79"            # Deep navy for Target protocol-adjusted
+  covariate_unadj: "#2CA02C"        # Vibrant green for Covariate unadjusted
+  covariate_prot: "#6A3D9A"         # Deep purple for Covariate protocol-adjusted
+  target_extreme: "#7570B3"         # Royal purple for extreme Target contrast (Ry = 22.9)
+  observed_primary: "#1F4E79"       # Deep navy for observed benchmarks
+  model_primary: "#D95F02"          # Orange-red for model predictions
+  neutral_gray: "#888888"           # Reference zero / baseline lines
+  light_gray: "#E0E0E0"             # Subtle dividers
+  shaded_bg: "#EDF2F7"              # Highlight backgrounds
+  badge_bg: "#F8F9FA"               # Info badge background
+  badge_edge: "#BDC3C7"             # Info badge border
+  spine_color: "#111111"            # Axis spines & ticks color
+  text_dark: "#222222"              # Dark text for annotations
+
+# -----------------------------------------------------------------------------
+# Axes & Line Styles
+# -----------------------------------------------------------------------------
+axes_style:
+  spine_width: 1.5
+  tick_length: 6.5
+  tick_width: 1.5
+  curve_linewidth: 3.2
+  errorbar_linewidth: 2.6
+  errorbar_capsize: 4.8
+  marker_size_primary: 9.0
+  marker_size_secondary: 8.5
+  band_alpha: 0.18
+
+# -----------------------------------------------------------------------------
+# Layout Gridspecs & Margins (3 Rows, 2 Columns per Row)
+# -----------------------------------------------------------------------------
+layout:
+  # Row 1: Model Robustness & Empirical Validation (Tables 0, 1, 2)
+  gs_row1:
+    left: 0.220
+    right: 0.965
+    top: 0.95
+    bottom: 0.72
+    width_ratios: [1.02, 0.98]
+    wspace: 0.48
+
+  # Row 2: Protocol Fixed Effects Adjustment & Precision (Tables 3, 4)
+  gs_row2_left:
+    left: 0.075
+    right: 0.585
+    top: 0.64
+    bottom: 0.39
+    wspace: 0.32
+  gs_row2_right:
+    left: 0.710
+    right: 0.965
+    top: 0.64
+    bottom: 0.39
+
+  # Row 3: Protocol Sensitivity & Within-Protocol Correlations (Tables 5, 6)
+  gs_row3:
+    left: 0.220
+    right: 0.965
+    top: 0.31
+    bottom: 0.06
+    width_ratios: [1.02, 0.98]
+    wspace: 0.48
+
+  # Panel tags positions
+  panel_tags:
+    a:
+      text: "a"
+      x: 0.015
+      y: 0.975
+    b:
+      text: "b"
+      x: 0.535
+      y: 0.975
+    c:
+      text: "c"
+      x: 0.015
+      y: 0.665
+    d:
+      text: "d"
+      x: 0.665
+      y: 0.665
+    e:
+      text: "e"
+      x: 0.015
+      y: 0.335
+    f:
+      text: "f"
+      x: 0.535
+      y: 0.335
+
+# -----------------------------------------------------------------------------
+# Subplot Configurations
+# -----------------------------------------------------------------------------
+panels:
+  panel_a:
+    title: "Alternative model specifications"
+    xlabel: "Standardized coefficient estimate (95% CI)"
+    xlim: [-0.35, 1.30]
+    xticks: [-0.2, 0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2]
+    ylim: [-1.3, 5.6]
+
+  panel_b:
+    title: "Observed validation & protocol error ratios"
+    xlabel: "Error ratio (observed or predicted)"
+    xlim: [0.0, 9.2]
+    xticks: [0, 2, 4, 6, 8]
+    ylim: [-0.6, 9.8]
+    badge:
+      text: "Spearman rank correlation:\nwith $R_y$: $\\rho = +0.69$ ($P < 0.001$)\nwith $R_x$: $\\rho = -0.10$ ($P = 0.36$)"
+      x: 0.96
+      y: 0.04
+
+  panel_c1:
+    title: "Unadjusted model"
+    xlabel: "Shift severity ratio ($R_x$ or $R_y$)"
+    ylabel: "Predicted error (NRMSE)"
+    xlim: [0, 24]
+    xticks: [0, 5, 10, 15, 20]
+    ylim: [0.5, 2.75]
+    badge:
+      text: "$R^2 = 51.7\\%$"
+      x: 0.06
+      y: 0.92
+
+  panel_c2:
+    title: "Protocol-adjusted"
+    xlabel: "Shift severity ratio ($R_x$ or $R_y$)"
+    ylabel: "Predicted error (NRMSE)"
+    xlim: [0, 24]
+    xticks: [0, 5, 10, 15, 20]
+    ylim: [0.5, 2.75]
+    badge:
+      text: "$R^2 = 52.6\\%$ ($\\Delta R^2 = +0.9\\%$)\nProtocol variance: $R_y\\ 56\\%,\\ R_x\\ 14\\%$"
+      x: 0.06
+      y: 0.92
+
+  panel_d:
+    title: "Precision & contrast"
+    xlabel: "Estimate (95% bootstrap CI)"
+    xlim: [-0.4, 9.8]
+    xticks: [0, 2, 4, 6, 8]
+    ylim: [-0.55, 3.65]
+
+  panel_e:
+    title: "Sensitivity: leave-one-protocol-out"
+    xlabel: "Coefficient estimate (95% CI)"
+    xlim: [-1.65, 1.45]
+
+  panel_f:
+    title: "Within-protocol rank correlation"
+    xlabel: "Spearman rank correlation ($\\rho$)"
+    xlim: [-1.05, 1.82]
+    xticks: [-1.0, -0.5, 0.0, 0.5, 1.0, 1.5]
+    ylim: [-0.6, 8.7]
+    annotation_x: 1.25
+    shaded_bottom: -0.5
+    shaded_top: 2.5

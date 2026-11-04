@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.1",
+  "manuscript_figure": "Supplementary Figure 14",
+  "figure_file": "manuscript/paper/supplementary_figures/Figure_14.png",
+  "figure_sha256": "fe09db626990e0080f4890cd6e390d817e34915403cef4d39af544957ad79144",
+  "source_files": [
+    {
+      "path": "output/training_size_ood/figures/random_cv_mae/random_cv_mae_all_tasks.csv",
+      "bundle_file": "Figure_14a.csv",
+      "sha256": "61183e4b800035312aa2fdeb8b8337a15917f72346de8a5c8d65dd2f0b1fc3a5",
+      "rows": 240,
+      "columns": 7
+    },
+    {
+      "path": "output/training_size_ood/csv/degradation_ratio_by_repeat.csv",
+      "bundle_file": "Figure_14b.csv",
+      "sha256": "f5965a3b3df1d5c8fa21d53ddd2356382516de6a2d8cfa84ba055e9a8ba2c916",
+      "rows": 9020,
+      "columns": 23
+    },
+    {
+      "path": "output/training_size_ood/figures/data/gpt54_degradation_ratio_by_repeat.csv",
+      "bundle_file": "Figure_14c.csv",
+      "sha256": "d5cf650a48ee8d859b237db1bc33cd940cf9dd514a881bf3ae6874515e866094",
+      "rows": 656,
+      "columns": 18
+    },
+    {
+      "path": "output/training_size_ood/csv/run_inventory.csv",
+      "bundle_file": "run_inventory.csv",
+      "sha256": "0a3a64aed06f07f8cf62879d2d02ac381595dec75f3cba486d62bec093303df1",
+      "rows": 4510,
+      "columns": 18
+    }
+  ],
+  "plotting_scripts": [
+    {
+      "source": "D:/XJTU/ImportantFile/auto-design-alloy/BERT_ML/Scripts/figures/ood_figures_3_4/training_size_task_figures.py",
+      "snapshot": "plot/plot_figure_S14.py",
+      "sha256": "71fabc52b9695b094d1ddbee21d145a4dd0910ad5437f8810620be0eebfc9c98"
+    }
+  ],
+  "note": "Random-CV MAE across training-set sizes for the eight common tasks. The figure-specific summary, full training-size run table, and GPT-5.4 auxiliary rows are all retained.",
+  "support_scripts": [
+    {
+      "source": "D:/XJTU/ImportantFile/auto-design-alloy/BERT_ML/Scripts/figures/ood_figures_3_4/build_training_size_task_figures.py",
+      "snapshot": "plot/_support/build_training_size_task_figures.py",
+      "sha256": "f7e7bc2f7dc66dd3346c1497c101ad69ded02c2c74dfbe052a05b7959e104b95"
+    },
+    {
+      "source": "D:/XJTU/ImportantFile/auto-design-alloy/BERT_ML/Scripts/figures/ood_figures_3_4/training_size_task_figures.py",
+      "snapshot": "plot/_support/training_size_task_figures.py",
+      "sha256": "71fabc52b9695b094d1ddbee21d145a4dd0910ad5437f8810620be0eebfc9c98"
+    },
+    {
+      "source": "D:/XJTU/ImportantFile/auto-design-alloy/BERT_ML/Scripts/figures/ood_figures_3_4/training_size_gpt54_adapter.py",
+      "snapshot": "plot/_support/training_size_gpt54_adapter.py",
+      "sha256": "7e66d2897edf038ddd3c56ac50d52fa29ffd8137e80c213da6c7dfd098582911"
+    }
+  ]
+}

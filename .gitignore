@@ -114,3 +114,28 @@ datasets/HEA_data/hea.2023-04-06.csv
 datasets/HEA_data/hea.2023-04-06.csv.bak
 datasets/HEA_data/Pitting_potential_data_xiongjie.csv
 datasets/matbench/*
+
+OOD_Figure/*
+
+# The paper reproduction release contains portable inputs, code and regression tests.
+/Model_Results/planning/
+/Model_Results/releases/
+!/scripts/reproduce/figures/
+!/scripts/reproduce/figures/*.py
+!/configs/reproduction/figures/
+!/configs/reproduction/figures/*.yaml
+!/tests/reproduction/
+!/tests/reproduction/**
+!/models/README.md
+
+# Active code and tests after the WaX core cleanup.
+!/scripts/plotting/figures/
+!/scripts/plotting/figures/*.py
+!/configs/figures/
+!/configs/figures/*.yaml
+!/tests/
+!/tests/**
+**/__pycache__/
+**/*.py[cod]
+/Model_Results/processed/
+/Model_Results/validation/

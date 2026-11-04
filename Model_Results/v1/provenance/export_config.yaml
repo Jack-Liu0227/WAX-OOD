@@ -1,0 +1,5 @@
+collector: original published 12-model selection
+importer: scripts.reproduce.export_inputs
+numeric_precision: CSV double precision; calibration read with round_trip
+ood_access: read-only
+schema_version: 1

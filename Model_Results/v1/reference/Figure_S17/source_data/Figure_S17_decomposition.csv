@@ -1,0 +1,17 @@
+scope,n_runs,block,role,share_pct,r2_cumulative
+ood,960,Task,structure,8.9169,0.0892
+ood,960,Model,structure,3.6443,0.1256
+ood,960,Protocol,protocol,26.6837,0.3924
+ood,960,Covariate shift,covariate,1.7172,0.4096
+ood,960,Target shift,covariate,11.3242,0.5229
+ood,960,Interaction,covariate,0.3527,0.5264
+ood,960,WaX pattern,covariate,0.496,0.5313
+ood,960,Residual,residual,46.8651,1.0
+all,1440,Task,structure,7.232,0.0723
+all,1440,Model,structure,3.1042,0.1034
+all,1440,Protocol,protocol,34.3529,0.4469
+all,1440,Covariate shift,covariate,1.9529,0.4664
+all,1440,Target shift,covariate,9.2329,0.5587
+all,1440,Interaction,covariate,0.2752,0.5615
+all,1440,WaX pattern,covariate,0.5435,0.5669
+all,1440,Residual,residual,43.3064,1.0

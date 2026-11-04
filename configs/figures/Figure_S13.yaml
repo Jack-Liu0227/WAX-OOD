@@ -1,0 +1,77 @@
+figure_id: Figure_S13
+canvas: {width_mm: 240, height_mm: 135, dpi: 600, facecolor: white}
+font: {family: [Times New Roman], mathtext_family: stix, base_size: 16, axis_label_size: 17, colorbar_label_size: 17, tick_size: 16, title_size: 19, legend_size: 16, legend_title_size: 16, annotation_size: 16, panel_label_size: 18, panel_label_weight: bold}
+layout: {left: 0.035, right: 0.985, bottom: 0.02, top: 0.94}
+data: {diagram: source_data/figure4_panel_a_source.drawio, analysis_config: source_data/figure4_config.yaml}
+schematic:
+  title: Data Partition and Training-Size Sweep Strategy
+  title_y: 0.94
+  nodes:
+    - id: full
+      title: "Full Dataset"
+      subtitle: "All candidate samples"
+      x: 0.03
+      y: 0.52
+      w: 0.20
+      h: 0.16
+      facecolor: "#EBF3FB"
+      edgecolor: "#2C5D88"
+      textcolor: "#1A365D"
+    - id: extreme
+      title: "Top-20 property extreme"
+      title_fontsize: 13.5
+      subtitle: "Fixed target-tail test set"
+      x: 0.38
+      y: 0.72
+      w: 0.23
+      h: 0.16
+      facecolor: "#FEF6EC"
+      edgecolor: "#D97706"
+      textcolor: "#92400E"
+    - id: rem80
+      title: "Remaining ~80%"
+      subtitle: "Candidate bulk data"
+      x: 0.38
+      y: 0.34
+      w: 0.23
+      h: 0.16
+      facecolor: "#F3F4F6"
+      edgecolor: "#6B7280"
+      textcolor: "#1F2937"
+    - id: loco
+      title: "Farthest LOCO"
+      subtitle: "Held-out covariate cluster"
+      x: 0.73
+      y: 0.72
+      w: 0.24
+      h: 0.16
+      facecolor: "#F5F3FF"
+      edgecolor: "#7C3AED"
+      textcolor: "#5B21B6"
+    - id: cv_test
+      title: "Random-CV Test"
+      subtitle: "In-distribution held-out"
+      x: 0.73
+      y: 0.44
+      w: 0.24
+      h: 0.16
+      facecolor: "#ECFDF5"
+      edgecolor: "#059669"
+      textcolor: "#065F46"
+    - id: train_pool
+      title: "Training Pool"
+      subtitle: "Sizes: 20 / 40 / 60 / 80 / 100%"
+      subtitle_fontsize: 12.5
+      x: 0.73
+      y: 0.16
+      w: 0.24
+      h: 0.16
+      facecolor: "#EFF6FF"
+      edgecolor: "#2563EB"
+      textcolor: "#1E40AF"
+  edges:
+    - {start: [0.23, 0.62], end: [0.38, 0.78], color: "#D97706", label: "Property split", label_offset: [-0.01, 0.035]}
+    - {start: [0.23, 0.58], end: [0.38, 0.44], color: "#4B5563", label: "Bulk pool", label_offset: [-0.01, -0.035]}
+    - {start: [0.61, 0.47], end: [0.73, 0.78], color: "#7C3AED", label: "Cluster split", label_offset: [-0.015, 0.04]}
+    - {start: [0.61, 0.42], end: [0.73, 0.52], color: "#059669", label: "5-fold CV", label_offset: [-0.07, 0.03]}
+    - {start: [0.61, 0.37], end: [0.73, 0.26], color: "#2563EB", label: "Nested prefixes", label_offset: [-0.08, -0.04]}

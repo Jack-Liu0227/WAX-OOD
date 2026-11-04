@@ -1,0 +1,15 @@
+figure_id: Figure_S12
+canvas: {width_mm: 183, height_mm: 180, dpi: 600, facecolor: white}
+font: {family: [Times New Roman], mathtext_family: stix, base_size: 9.5, axis_label_size: 10.5, tick_size: 9, title_size: 10, legend_size: 9, legend_title_size: 9, panel_label_size: 14, panel_label_weight: bold}
+layout: {left: 0.09, right: 0.98, bottom: 0.09, top: 0.93, wspace: 0.34, hspace: 0.42}
+data: {panel_a: source_data/Figure_S12a.csv}
+axes: {xlabel: 'Top-tail fraction (%)'}
+tasks:
+  - {panel_label: a, alloy_family: Al, property: 'UTS(MPa)', label: 'Al | UTS'}
+  - {panel_label: b, alloy_family: MatbenchSteels, property: 'yield strength', label: 'Matbench | YS'}
+  - {panel_label: c, alloy_family: Steel, property: 'UTS(MPa)', label: 'Steel | UTS'}
+  - {panel_label: d, alloy_family: Steel, property: 'El(%)', label: 'Steel | El'}
+  - {panel_label: e, alloy_family: HEA, property: 'UTS(MPa)', label: 'HEA | UTS'}
+  - {panel_label: f, alloy_family: HEA, property: 'El(%)', label: 'HEA | El'}
+  - {panel_label: g, alloy_family: Ti, property: 'UTS(MPa)', label: 'Ti | UTS'}
+  - {panel_label: h, alloy_family: Ti, property: 'El(%)', label: 'Ti | El'}
