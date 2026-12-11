@@ -121,6 +121,33 @@ Configured in `parameters` (see [configs/models/ry_weighted_ensemble.yaml](../..
 - `fit_model(specification: dict, x: pd.DataFrame, y: np.ndarray, *, sample_ids: list[str], seed: int) -> RegressionModel`
 - `load_model(path: str | Path) -> RegressionModel` — restores `.joblib` artifact and verifies sidecar `.json` SHA-256 hash and feature schema.
 
+### Benchmark CLI for `ry_weighted_ensemble`
+
+```powershell
+python -B -m scripts.analysis.benchmark_ry_ensemble `
+  --data path/to/observations.csv `
+  --specification configs/models/ry_weighted_ensemble.yaml `
+  --target response `
+  --id-column specimen `
+  --features signal_a signal_b `
+  --seeds 1 2 3 `
+  [--jobs 10] [--resume]
+```
+
+And multi-model OOD benchmark CLI (reproduces `output/benchmarks/matbench_set_ry_comparison` when `models-boosting` is installed):
+
+```powershell
+python -B -m scripts.benchmarks.model_comparison.runner `
+  --config configs/benchmarks/model_comparison/matbench_benchmark.yaml `
+  --jobs 10 [--resume]
+```
+
+Regenerate report and 600 dpi figures from completed standalone Ry benchmark tables without refitting models:
+
+```powershell
+python -B -m scripts.analysis.report_ry_ensemble --results output/ry_ensemble_benchmark/observations
+```
+
 ## Inputs, Configuration, and Outputs
 
 - **Feature/target validation**: `X_train` and `X_test` must be DataFrames with matching column order and finite numeric values; `sample_ids` must be unique strings; `seed` must be passed via `fit_model(..., seed=...)` rather than inside `parameters` (`random_state`, `n_jobs`, etc. are rejected).
@@ -128,6 +155,9 @@ Configured in `parameters` (see [configs/models/ry_weighted_ensemble.yaml](../..
 - **Configuration templates**:
   - [configs/models/few_shot.yaml](../../configs/models/few_shot.yaml)
   - [configs/models/ry_weighted_ensemble.yaml](../../configs/models/ry_weighted_ensemble.yaml)
+  - [configs/benchmarks/model_comparison/matbench_benchmark.yaml](../../configs/benchmarks/model_comparison/matbench_benchmark.yaml) & [matbench_models.yaml](../../configs/benchmarks/model_comparison/matbench_models.yaml)
+- **`benchmark_ry_ensemble` outputs** (under `output/ry_ensemble_benchmark/<dataset-stem>/` or empty `--output`): `ID_random_holdout`, `OOD_low_to_high`, and `OOD_high_to_low` evaluation tables, `report_zh.md`, two 600 dpi PNG comparison plots, run manifest, and raw source tables.
+- **`model_comparison.runner` outputs** (under configured `output` or `--output`): `checkpoint.sqlite`, `run_status.csv`, `raw_seed_metrics.csv`, `summary_metrics.csv`, `cross_task_summary.csv`, `paired_comparisons.csv`, `approach_b_ry_profile.csv`, `approach_b_weights.csv`, `raw/<task_id>/`, `manifest.json`, and 600 dpi PNG plots under `figures/`.
 
 ## End-to-End Workflows
 
@@ -160,6 +190,8 @@ print(model.predict_distribution(X_te).mean)
 - **`UncertaintyUnavailableError`**: Point models (`ridge`, `mlp`, `gradient_boosting`, `xgboost`, `lightgbm`, `catboost`, `llmprop`) set `std=None`. Switch to `rf`, `extra_trees`, `gp`, `catboost_ensemble`, `tabpfn_*`, `few_shot`, or `ry_weighted_ensemble` when an acquisition rule requires `require_std()`.
 - **`ValueError: Specify seed through the model API`**: Remove `random_state`, `random_seed`, `seed`, `n_jobs`, or `thread_count` from `specification["parameters"]`.
 - **`ValueError: Ry ensemble calibration needs at least 10 development rows`**: Provide at least 10 training samples (with `validation_fraction * n >= 2`) when fitting `ry_weighted_ensemble`.
+- **`ValueError: Output directory must be empty` / `Output directory is not empty`**: Pass a new/empty `--output` directory (or `--resume` for checkpointed runs) so previous benchmark artifacts are never overwritten.
+- **Skipped boosting models (`lightgbm`, `xgboost`, `ensemble_*`)**: Install the `models-boosting` optional dependency group (`uv sync --extra models-boosting` or `pip install -e ".[models-boosting]"`) or pass `--strict-backends` to fail fast instead of skipping unavailable backends.
 
 ## Related Documentation
 

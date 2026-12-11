@@ -1,0 +1,271 @@
+models:
+- id: rf
+  family: numeric
+  modality: numeric
+  specification:
+    name: rf
+    parameters:
+      n_estimators: 100
+      min_samples_leaf: 2
+- id: rf_set_ry
+  family: approach_b
+  modality: numeric
+  specification:
+    name: ry_weighted_ensemble
+    parameters:
+      members:
+      - name: rf
+        parameters:
+          n_estimators: 100
+          min_samples_leaf: 2
+      partition_mode: none
+      validation_fraction: 0.2
+      train_fractions:
+      - 1.0
+      ood_tail_fractions:
+      - 0.2
+      - 0.4
+      - 0.6
+      - 0.8
+      - 1.0
+      repeats: 1
+      bias_correction: isotonic_signed
+      bias_scope: ensemble
+- id: extra_trees
+  family: numeric
+  modality: numeric
+  specification:
+    name: extra_trees
+    parameters:
+      n_estimators: 100
+      min_samples_leaf: 2
+- id: extra_trees_set_ry
+  family: approach_b
+  modality: numeric
+  specification:
+    name: ry_weighted_ensemble
+    parameters:
+      members:
+      - name: extra_trees
+        parameters:
+          n_estimators: 100
+          min_samples_leaf: 2
+      partition_mode: none
+      validation_fraction: 0.2
+      train_fractions:
+      - 1.0
+      ood_tail_fractions:
+      - 0.2
+      - 0.4
+      - 0.6
+      - 0.8
+      - 1.0
+      repeats: 1
+      bias_correction: isotonic_signed
+      bias_scope: ensemble
+- id: lightgbm
+  family: numeric
+  modality: numeric
+  specification:
+    name: lightgbm
+    parameters:
+      n_estimators: 100
+      learning_rate: 0.08
+- id: lightgbm_set_ry
+  family: approach_b
+  modality: numeric
+  specification:
+    name: ry_weighted_ensemble
+    parameters:
+      members:
+      - name: lightgbm
+        parameters:
+          n_estimators: 100
+          learning_rate: 0.08
+      partition_mode: none
+      validation_fraction: 0.2
+      train_fractions:
+      - 1.0
+      ood_tail_fractions:
+      - 0.2
+      - 0.4
+      - 0.6
+      - 0.8
+      - 1.0
+      repeats: 1
+      bias_correction: isotonic_signed
+      bias_scope: ensemble
+- id: xgboost
+  family: numeric
+  modality: numeric
+  specification:
+    name: xgboost
+    parameters:
+      n_estimators: 100
+      max_depth: 4
+      learning_rate: 0.08
+- id: xgboost_set_ry
+  family: approach_b
+  modality: numeric
+  specification:
+    name: ry_weighted_ensemble
+    parameters:
+      members:
+      - name: xgboost
+        parameters:
+          n_estimators: 100
+          max_depth: 4
+          learning_rate: 0.08
+      partition_mode: none
+      validation_fraction: 0.2
+      train_fractions:
+      - 1.0
+      ood_tail_fractions:
+      - 0.2
+      - 0.4
+      - 0.6
+      - 0.8
+      - 1.0
+      repeats: 1
+      bias_correction: isotonic_signed
+      bias_scope: ensemble
+- id: ensemble_trees_raw
+  family: numeric
+  modality: numeric
+  specification:
+    name: ry_weighted_ensemble
+    parameters:
+      members:
+      - name: rf
+        parameters:
+          n_estimators: 100
+          min_samples_leaf: 2
+      - name: extra_trees
+        parameters:
+          n_estimators: 100
+          min_samples_leaf: 2
+      - name: lightgbm
+        parameters:
+          n_estimators: 100
+          learning_rate: 0.08
+      partition_mode: none
+      validation_fraction: 0.2
+      train_fractions:
+      - 1.0
+      ood_tail_fractions:
+      - 0.2
+      - 0.4
+      - 0.6
+      - 0.8
+      - 1.0
+      repeats: 1
+      weight_floor: 1.0e-12
+      weight_cap: 10.0
+      bias_correction: none
+- id: ensemble_trees_set_ry
+  family: approach_b
+  modality: numeric
+  specification:
+    name: ry_weighted_ensemble
+    parameters:
+      members:
+      - name: rf
+        parameters:
+          n_estimators: 100
+          min_samples_leaf: 2
+      - name: extra_trees
+        parameters:
+          n_estimators: 100
+          min_samples_leaf: 2
+      - name: lightgbm
+        parameters:
+          n_estimators: 100
+          learning_rate: 0.08
+      partition_mode: none
+      validation_fraction: 0.2
+      train_fractions:
+      - 1.0
+      ood_tail_fractions:
+      - 0.2
+      - 0.4
+      - 0.6
+      - 0.8
+      - 1.0
+      repeats: 1
+      weight_floor: 1.0e-12
+      weight_cap: 10.0
+      bias_correction: isotonic_signed
+      bias_scope: ensemble
+- id: ensemble_mixed_raw
+  family: numeric
+  modality: numeric
+  specification:
+    name: ry_weighted_ensemble
+    parameters:
+      members:
+      - name: rf
+        parameters:
+          n_estimators: 100
+          min_samples_leaf: 2
+      - name: ridge
+        parameters:
+          alpha: 100.0
+      - name: extra_trees
+        parameters:
+          n_estimators: 100
+          min_samples_leaf: 2
+      - name: lightgbm
+        parameters:
+          n_estimators: 100
+          learning_rate: 0.08
+      partition_mode: none
+      validation_fraction: 0.2
+      train_fractions:
+      - 1.0
+      ood_tail_fractions:
+      - 0.2
+      - 0.4
+      - 0.6
+      - 0.8
+      - 1.0
+      repeats: 1
+      weight_floor: 1.0e-12
+      weight_cap: 10.0
+      bias_correction: none
+- id: ensemble_mixed_set_ry
+  family: approach_b
+  modality: numeric
+  specification:
+    name: ry_weighted_ensemble
+    parameters:
+      members:
+      - name: rf
+        parameters:
+          n_estimators: 100
+          min_samples_leaf: 2
+      - name: ridge
+        parameters:
+          alpha: 100.0
+      - name: extra_trees
+        parameters:
+          n_estimators: 100
+          min_samples_leaf: 2
+      - name: lightgbm
+        parameters:
+          n_estimators: 100
+          learning_rate: 0.08
+      partition_mode: none
+      validation_fraction: 0.2
+      train_fractions:
+      - 1.0
+      ood_tail_fractions:
+      - 0.2
+      - 0.4
+      - 0.6
+      - 0.8
+      - 1.0
+      repeats: 1
+      weight_floor: 1.0e-12
+      weight_cap: 10.0
+      bias_correction: isotonic_signed
+      bias_scope: ensemble
