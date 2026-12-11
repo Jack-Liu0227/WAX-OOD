@@ -1,0 +1,78 @@
+schema_version: 4
+output: output/campaign/strategy_comparison
+protocol: set_sa_bo
+task_configs:
+  - configs/campaign/tasks/ti_uts.yaml
+  - configs/campaign/tasks/steel_uts.yaml
+  - configs/campaign/tasks/al_uts.yaml
+  - configs/campaign/tasks/ti_el.yaml
+  - configs/campaign/tasks/steel_el.yaml
+  - configs/campaign/tasks/matbench_steel_ys.yaml
+  - configs/campaign/tasks/matbench_mp_gap_ofm.yaml
+  - configs/campaign/tasks/matbench_expt_gap_comp.yaml
+  - configs/campaign/tasks/matbench_jdft2d_ofm.yaml
+  - configs/campaign/tasks/matbench_phonons_ofm.yaml
+  - configs/campaign/tasks/matbench_dielectric_ofm.yaml
+  - configs/campaign/tasks/matbench_log_gvrh_ofm.yaml
+  - configs/campaign/tasks/matbench_log_kvrh_ofm.yaml
+  - configs/campaign/tasks/matbench_perovskites_ofm.yaml
+  - configs/campaign/tasks/matbench_mp_e_form_ofm.yaml
+models:
+  - id: rf
+    specification:
+      name: rf
+      parameters:
+        n_estimators: 100
+        max_depth: 3
+        max_features: sqrt
+        min_samples_split: 3
+        min_samples_leaf: 4
+  - id: catboost_ensemble
+    specification:
+      name: catboost_ensemble
+      parameters:
+        members: 5
+        iterations: 100
+        depth: 4
+        learning_rate: 0.05
+        loss_function: RMSE
+seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+scenarios: [random, S1, S2, S3]
+policies:
+  - random
+  - greedy
+  - ei
+  - ucb
+  - ei_global
+  - set_ry_grid
+  - set_ry
+  - set_ry_bidir
+  - set_rx
+  - set_rx_fixed
+  - set_sa_bo
+acquisitions: [ei]
+uncertainty:
+  calibration:
+    frontier_fractions: [0.1, 0.2, 0.3]
+    cluster_count: 5
+    random_folds: 5
+    level: 0.9
+    fit_fraction: 0.5
+    sigma_floor_fraction: 0.000001
+    min_fit_samples: 9
+    quantile_unit: sample_max
+    lambda_grid: [0.0, 0.1, 0.25, 0.5, 1.0, 2.0, 5.0]
+    tuning_folds: 3
+    scale_fit_mode: oof_huber
+    lambda_max: 10.0
+    lambda_prior_strength: 0.0001
+  set_level:
+    prototype_count: 64
+    baseline_repeats: 5
+    baseline_test_fraction: 0.2
+    rho_max: 0.35
+    tau_low: 1.15
+    tau_high: 2.5
+    fixed_weight: 0.25
+storage:
+  candidate_scores_first_seed: true

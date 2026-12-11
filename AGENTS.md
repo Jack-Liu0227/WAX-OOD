@@ -29,6 +29,65 @@
 - `datasets/`, `models/`, and result/output directories: research inputs and generated
   artifacts. Avoid broad rewrites or cleanup in these directories.
 
+## Documentation Management
+
+- Use `.claude/skills/manage-docs/` whenever creating, splitting, updating, naming, moving,
+  archiving, or auditing project documentation. Read its `SKILL.md`,
+  `references/classification_matrix.md`, and `references/usage_doc_standard.md` before writing
+  or reorganizing documents.
+- Keep the master index at `docs/README.md` and the open-source user guide index at
+  `docs/usage/README.md`. Classify general documents as:
+  - `docs/usage/`: open-source external user documentation—**strictly separated by feature or
+    strategy family** (one independent module, CLI, or strategy family per file; never combine
+    unrelated features into one guide, and never leave end-user usage docs solely inside
+    `docs/development/` or `src/*/README.md`);
+  - `docs/development/`: contributor architecture, implementation plans, internal scientific
+    protocols, workflows, and data-curation procedures;
+  - `docs/theory/`: mathematical foundations, scientific methods, and conceptual explanations;
+  - `docs/other/`: terminology and reference translations;
+  - `docs/reported/`: manually maintained summary reports.
+- Every feature guide under `docs/usage/` (excluding `docs/usage/README.md`, compatibility hubs,
+  and explicitly marked runtime templates such as `docs/usage/campaign_report_template.md`) must
+  meet the open-source documentation standard in
+  `.claude/skills/manage-docs/references/usage_doc_standard.md`: scope summary, prerequisites and
+  optional extras, minimal runnable Quickstart, concepts/strategy comparison, verified API/CLI
+  reference, inputs/configuration/outputs schema, end-to-end workflows, troubleshooting, and
+  cross-links. Verify every cited module path, symbol, CLI flag, and config key against the
+  actual codebase.
+- Code-documentation synchronization: when adding or modifying a user-facing `src/` package,
+  `scripts/` CLI entry point, strategy family, model backend, or public configuration schema,
+  create or update the corresponding `docs/usage/<feature>.md` and update `docs/usage/README.md`
+  and `docs/README.md` in the same change.
+- Use stable, descriptive document filenames. Do not include version prefixes, revision
+  numbers, draft/final/latest/updated-style labels, or timestamps used to distinguish
+  revisions or reporting periods. Do not evade this rule by inserting markers into filenames;
+  stable scientific and task identities such as `original8` and `nine_strategies` remain
+  semantic names, not document versions. Git retains revision history; record document
+  status, evidence dates and supersession in the body or index.
+- Update a report of the same topic in place; never create dated or versioned copies.
+  Keep generated reports and their tables, figures, and provenance in their scientific
+  result directories, such as `output/` and `Model_Results/`; do not move them into
+  `docs/reported/` or `docs/usage/`.
+- Move only documents explicitly marked obsolete or superseded, or verified duplicates,
+  to `docs/archive/`. Preserve their contents and keep this directory out of Git. Never
+  infer archival status from age or untracked status alone. Archived documents are local
+  history, not active navigation.
+- Keep root `README.md`, `README.zh-CN.md`, and `AGENTS.md` at the root. Keep module-local
+  guides, methods, and provenance beside their owning code unless their relocation is
+  explicitly required; link them from the documentation index as appropriate. Keep a
+  Skill's own `SKILL.md` and resources inside that Skill.
+- When moving or splitting documentation, update relative Markdown links and anchors, active
+  runtime and provenance path dependencies, navigation, and affected tests together. Do not
+  rewrite historical result archives or restore user-deleted files just to repair old links.
+- Preserve existing edits, encoding, scientific claims, and historical report evidence.
+  Documentation cleanup excludes datasets, models, result/output trees, manuscript/source
+  papers, and retired implementations; their artifact names are not document names.
+- Validate all documentation changes before finishing by running:
+
+  ```powershell
+  python -B .claude/skills/manage-docs/scripts/validate_docs.py --repo-root .
+  ```
+
 ## Dataset-Agnostic Analysis Modules
 
 - Reusable packages under `src/` must not hard-code alloy families, dataset
@@ -45,23 +104,39 @@
 ## Environment And Commands
 
 - Run commands from the repository root.
-- Install the base development environment with:
+- The development environment is managed by `uv` (`>=0.10`). `.python-version` pins
+  the interpreter (`3.11`); the tracked `uv.lock` pins every resolved version.
+  PyTorch resolves from the CUDA 13.0 index on Windows and from the default index
+  elsewhere, and `[tool.uv] constraint-dependencies` keeps both builds on
+  `torch==2.13.0` so CPU and GPU runs stay comparable.
+- Create or refresh the development environment. This extra set is the minimum
+  needed to collect and run the whole test suite:
 
   ```powershell
-  python -m pip install -e ".[dev]"
+  uv sync --extra dev --extra reproduction --extra hea-tools --extra ood-tools --extra models-tabpfn
   ```
 
-- Install only the optional dependency groups needed by the workflow, such as
-  `ood-tools`, `hea-tools`, `materials-representations`, `explorer`, or
-  `reproduction`.
-- Invoke workflow entry points as modules so package imports remain stable, for
-  example:
+- Add further workflow extras on demand, such as `models-boosting`,
+  `materials-representations`, or `explorer`:
 
   ```powershell
-  python -B -m scripts.data_processing.prepare --help
-  python -B -m scripts.analysis.run --help
-  python -B -m scripts.reproduce.paper --config configs/paper.yaml
+  uv sync --extra dev --extra materials-representations
   ```
+
+- Run every command through the locked environment instead of activating it:
+
+  ```powershell
+  uv run python -B -m scripts.data_processing.prepare --help
+  uv run python -B -m scripts.analysis.run --help
+  uv run python -B -m scripts.reproduce.paper --config configs/paper.yaml
+  ```
+
+- After changing dependencies or extras in `pyproject.toml`, run `uv lock` and
+  commit `uv.lock` in the same change. Do not run `uv lock --upgrade` for
+  unrelated work; upstream version jumps change scientific results.
+- `pip` stays supported for downstream users (`python -m pip install -e ".[dev]"`),
+  but never `pip install` into the `uv`-managed `.venv`: the environment would
+  drift from `uv.lock`.
 
 ## Coding Conventions
 
@@ -121,5 +196,8 @@
 - Preserve user changes in a dirty worktree and do not revert unrelated files.
 - Update tests when changing scientific calculations, cache identity, schemas,
   configuration parsing, artifact naming, or command-line behavior.
-- In summaries, state the commands run, tests passed or skipped, and any outputs that
-  were not regenerated.
+- Update the corresponding `docs/usage/<feature>.md`, `docs/usage/README.md`, and
+  `docs/README.md` when adding or changing user-facing APIs, CLI flags, configuration
+  schemas, model backends, or acquisition/OOD strategies.
+- In summaries, state the commands run, tests passed or skipped, documentation
+  validation status, and any outputs that were not regenerated.

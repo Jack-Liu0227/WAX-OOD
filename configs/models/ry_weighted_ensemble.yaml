@@ -1,0 +1,28 @@
+name: ry_weighted_ensemble
+parameters:
+  members:
+    - name: rf
+      parameters:
+        n_estimators: 100
+        min_samples_leaf: 2
+    - name: ridge
+      parameters:
+        alpha: 1.0
+    - name: extra_trees
+      parameters:
+        n_estimators: 100
+        min_samples_leaf: 2
+    - name: gradient_boosting
+      parameters:
+        n_estimators: 100
+        max_depth: 2
+  validation_fraction: 0.2
+  train_fractions: [0.6, 0.8, 1.0]
+  ood_tail_fractions: [0.2, 0.4, 0.6, 0.8, 1.0]
+  repeats: 5
+  ry_bin_edges: [0.0, 1.0, 2.0, 4.0, 8.0]
+  weight_floor: 1.0e-12
+  weight_cap: 10.0
+  bias_correction: isotonic_signed
+  bias_scope: ensemble
+  calibrate_uncertainty: false

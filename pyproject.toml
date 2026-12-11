@@ -22,6 +22,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+models-boosting = ["xgboost>=2.0", "lightgbm>=4.0", "catboost>=1.2"]
+models-tabpfn = ["tabpfn-client>=0.10.0"]
 reproduction = [
   "PyYAML>=6.0",
   "Pillow>=10.0",
@@ -54,10 +56,9 @@ explorer = [
 
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/wax", "src/training_size_ood"]
+packages = ["src/wax", "src/regression", "src/training_size_ood", "src/model", "src/campaign"]
 
 [tool.hatch.build.targets.wheel.force-include]
-"src/regression.py" = "regression.py"
 "src/density_confidence.py" = "density_confidence.py"
 
 [tool.pytest.ini_options]
@@ -72,3 +73,19 @@ markers = [
 [tool.ruff]
 line-length = 100
 target-version = "py310"
+
+[tool.uv]
+required-version = ">=0.10"
+# Keep every platform on one PyTorch version so CPU and CUDA runs stay comparable.
+constraint-dependencies = ["torch==2.13.0"]
+
+# PyPI ships CPU-only PyTorch wheels for Windows; the CUDA 13.0 build is only
+# published on the PyTorch download index. The source is scoped to Windows so
+# other platforms keep resolving torch from the default index.
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu130", marker = "sys_platform == 'win32'" }

@@ -1,1 +1,1 @@
-"""Importable research workflow implementations."""
+"""Analysis workflows for WaX materials-shift studies."""

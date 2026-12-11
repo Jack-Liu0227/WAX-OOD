@@ -1,0 +1,92 @@
+task_id: Al-UTS
+raw_data: datasets/cleaned/al_clean.csv
+data:
+  id_column: clean_id
+  target: UTS(MPa)
+  property_columns: [UTS(MPa)]
+  feature_roles:
+    Ag(wt%): composition
+    Al(wt%): composition
+    Be(wt%): composition
+    Ce(wt%): composition
+    Cr(wt%): composition
+    Cu(wt%): composition
+    Fe(wt%): composition
+    Li(wt%): composition
+    Mg(wt%): composition
+    Mn(wt%): composition
+    Ni(wt%): composition
+    Re(wt%): composition
+    Si(wt%): composition
+    Sn(wt%): composition
+    Ti(wt%): composition
+    V(wt%): composition
+    Zn(wt%): composition
+    Zr(wt%): composition
+    ST1: processing
+    TIME1: processing
+    ST2: processing
+    TIME2: processing
+    ST3: processing
+    TIME3: processing
+    Cold_Deformation_percent: processing
+    First_Aging_Temp_C: processing
+    First_Aging_Time_h: processing
+    Second_Aging_Temp_C: processing
+    Second_Aging_Time_h: processing
+    Third_Aging_Temp_C: processing
+    Third_Aging_Time_h: processing
+  identity_columns:
+    - Ag(wt%)
+    - Al(wt%)
+    - Be(wt%)
+    - Ce(wt%)
+    - Cr(wt%)
+    - Cu(wt%)
+    - Fe(wt%)
+    - Li(wt%)
+    - Mg(wt%)
+    - Mn(wt%)
+    - Ni(wt%)
+    - Re(wt%)
+    - Si(wt%)
+    - Sn(wt%)
+    - Ti(wt%)
+    - V(wt%)
+    - Zn(wt%)
+    - Zr(wt%)
+    - ST1
+    - TIME1
+    - ST2
+    - TIME2
+    - ST3
+    - TIME3
+    - Cold_Deformation_percent
+    - First_Aging_Temp_C
+    - First_Aging_Time_h
+    - Second_Aging_Temp_C
+    - Second_Aging_Time_h
+    - Third_Aging_Temp_C
+    - Third_Aging_Time_h
+    - Processing_Description
+  top_fraction: 0.05
+  high_quantile: 0.80
+  clusters: {count: 5, seed: 42, n_init: 10}
+model:
+  name: rf
+  parameters:
+    n_estimators: 100
+    max_depth: 3
+    max_features: sqrt
+    min_samples_split: 3
+    min_samples_leaf: 4
+campaign:
+  batch_size: 5
+  rounds: 15
+  initial_fraction: 0.30
+  pool_budget_fraction: 0.50
+  neighbors: 5
+  coverage_quantile: 0.95
+  exploration_fraction: 0.25
+  kappa: 1.0
+  max_per_cluster: 1

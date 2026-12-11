@@ -39,5 +39,5 @@ def test_matbench_yaml_cluster_mapping_and_alloy_defaults() -> None:
     for name in ("Ti", "Al", "Al2", "HEA", "Steel"):
         assert datasets[name]["sparse"]["sparse_cluster_count"] == 5
         assert datasets[name]["loco"]["loco_cluster_count"] == 5
-    assert datasets["Al2"]["raw_data"] == "datasets/Al_Alloys/aluminum_clean_final.csv"
+    assert datasets["Al2"]["raw_data"] == "datasets/Al_Alloys/aluminum_clean.csv"
     assert datasets["Al2"]["task_id"] == "Al2-UTS"

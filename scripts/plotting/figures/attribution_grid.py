@@ -22,6 +22,15 @@ PREDICTOR_LABELS = {
     "z_pattern_distance": "Pattern dist. d(Wx, Wx0)",
     "interaction": "Shift interaction",
 }
+TARGET_INFO = {
+    "Figure_S4": "UTS (MPa)",
+    "Figure_S5": "El (%)",
+    "Figure_S6": "UTS (MPa)",
+    "Figure_S7": "YS (MPa)",
+    "Figure_S8": "El (%)",
+    "Figure_S9": "UTS (MPa)",
+    "Figure_S10": "El (%)",
+}
 ENV_LABELS = [
     "RandCV-0",
     "RandCV-1",
@@ -79,7 +88,8 @@ def modernize_axes(axis: plt.Axes) -> None:
 
 
 def build_figure(figure_id: str) -> plt.Figure:
-    target_unit = yaml.safe_load(DEFAULT_CONFIG.read_text(encoding="utf-8"))["task"]["target"]
+    cfg = yaml.safe_load(DEFAULT_CONFIG.read_text(encoding="utf-8"))
+    target_unit = cfg.get("task", {}).get("target", TARGET_INFO.get(figure_id, "Target Value"))
     raw_a = pd.read_csv(FIGURE_DIR / f"source_data/{figure_id}a.csv", header=None)
     df_b = pd.read_csv(FIGURE_DIR / f"source_data/{figure_id}b.csv")
     df_d = pd.read_csv(FIGURE_DIR / f"source_data/{figure_id}d.csv")

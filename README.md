@@ -30,7 +30,18 @@ kept in the retired asset area for audit and recovery.
 
 ## Install
 
-Run the commands from the repository root.
+Run the commands from the repository root. The development environment is
+managed by `uv`: [`.python-version`](.python-version) pins Python 3.11, the
+tracked [`uv.lock`](uv.lock) pins every resolved version, and PyTorch resolves
+to the CUDA 13.0 build on Windows (see
+[installation](docs/usage/installation.md)).
+
+```powershell
+uv sync --extra dev --extra reproduction --extra hea-tools --extra ood-tools --extra models-tabpfn
+uv run python -m pytest -q
+```
+
+`pip` remains supported for downstream consumers:
 
 ```powershell
 python -m pip install -e ".[dev]"
@@ -89,7 +100,7 @@ print(tables.checks)
 
 Use `pipeline.analyze_group_pairs(...)` for named source and target subset
 pairs. Use `merge_group_results(...)` to create a merged group/set table.
-See [`docs/library_usage.md`](docs/library_usage.md) for the full API guide.
+See [`docs/usage/library.md`](docs/usage/library.md) for the full API guide.
 
 ## Core modules
 
@@ -200,11 +211,25 @@ The LLM environment currently reports 204 passed tests. Tests that require
 unavailable historical validation fixtures remain skipped. The matminer
 representation tests pass in the LLM environment.
 
-## More documentation
+## Documentation
 
-- [Library usage](docs/library_usage.md)
-- [Workflow commands](docs/workflows.md)
-- [Repository layout](docs/repository_layout.md)
+Start with the [usage documentation index](docs/usage/README.md) for feature-by-feature
+open-source user guides, or browse the full [documentation index](docs/README.md).
+Development, usage, theory and reference documents have separate categories.
+`docs/reported/` contains manually maintained summaries with stable subject-based filenames;
+workflow-generated reports remain in their scientific output directories.
+
+- [Installation and environment setup](docs/usage/installation.md)
+- [WaX and U-WaX analysis](docs/usage/wax_analysis.md)
+- [Regression models and attribution](docs/usage/regression_models.md)
+- [OOD splits, representations, and curation](docs/usage/ood_splits_and_representations.md)
+- [Density confidence and OOD severity](docs/usage/confidence_and_severity.md)
+- [Acquisition strategies and design campaigns](docs/usage/acquisition_strategies_and_campaigns.md),
+  including grid/continuous/bidirectional Set-Ry comparisons, resumable updates and provenance checks
+- [Attribution-guided reverse design](docs/usage/reverse_design.md)
+- [Paper reproduction and plotting](docs/usage/paper_reproduction_and_plotting.md)
+- [Workflow commands](docs/development/workflows.md)
+- [Repository layout](docs/development/repository_layout.md)
 - [Scripts reference](scripts/README.md)
 - [Configuration reference](configs/README.md)
 

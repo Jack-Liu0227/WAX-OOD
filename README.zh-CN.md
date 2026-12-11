@@ -29,6 +29,17 @@ confidence、training-size OOD、数据处理和论文图复现工作流�?
 
 ```powershell
 python -m pip install -e ".[dev]"
+
+If this checkout is managed by `uv` (recommended), the pinned environment is
+`uv.lock` + `.python-version` (Python 3.11; PyTorch resolves to the CUDA 13.0
+build `torch==2.13.0+cu130` on Windows). Sync it and run through it instead:
+
+```powershell
+uv sync --extra dev --extra reproduction --extra hea-tools --extra ood-tools --extra models-tabpfn
+uv run python -m pytest -q
+```
+
+Details: docs/usage/installation.md.
 ```
 
 如果需�?OFM 或文本表示，安装材料表示依赖�?
@@ -84,7 +95,7 @@ print(tables.checks)
 如果已经有命名的 source/target 子集对，使用
 `pipeline.analyze_group_pairs(...)`。使�?`merge_group_results(...)` 生成
 合并后的 group/set 表。完整示例见
-[`docs/library_usage.md`](docs/library_usage.md)�?
+[`docs/usage/library.md`](docs/usage/library.md)�?
 ## 核心模块
 
 `src/wax/` 提供 `WaxPipeline`、`WaxResult`、`DecompositionTables`�?`UWaXResult`，以及预处理、传输、归因和子空间学习配置�?
@@ -171,9 +182,9 @@ python -m ruff check src scripts tests
 �?LLM 环境中，matminer 表示测试可以正常运行�?
 ## 更多文档
 
-- [English library usage](docs/library_usage.md)
-- [工作流命令](docs/workflows.md)
-- [仓库结构](docs/repository_layout.md)
+- [English library usage](docs/usage/library.md)
+- [工作流命令](docs/development/workflows.md)
+- [仓库结构](docs/development/repository_layout.md)
 - [脚本说明](scripts/README.md)
 - [配置说明](configs/README.md)
 

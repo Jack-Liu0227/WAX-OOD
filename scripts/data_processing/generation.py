@@ -5,7 +5,9 @@ from pathlib import Path
 from typing import Any
 
 import pandas as pd
+from joblib import delayed
 
+from scripts._shared.parallel import DEFAULT_JOBS, add_jobs_argument, run_parallel, validate_jobs
 from scripts.data_processing import get_supported_split_strategies, split_ood
 from scripts.data_processing.artifacts import build_split_output_dir, write_split_bundle
 from scripts.data_processing.config import (
@@ -16,7 +18,73 @@ from scripts.data_processing.config import (
 )
 
 
+def _generate_one(
+    *,
+    frame: pd.DataFrame,
+    alloy_type: str,
+    data_file: str,
+    dataset: dict[str, Any],
+    processing_cols: list[str],
+    target_col: str,
+    representation: dict[str, Any],
+    strategy: str,
+    random_state: int,
+    output_root: Path,
+    skip_existing: bool,
+) -> dict[str, Any]:
+    method_params = dict(METHOD_PARAMS[strategy])
+    config = build_split_config(
+        strategy,
+        target_col,
+        processing_cols,
+        random_state,
+        dataset_config=dataset,
+        representation=representation,
+    )
+    effective_params = config.processor_kwargs()
+    for key in tuple(method_params):
+        if key in effective_params:
+            method_params[key] = effective_params[key]
+    if str(representation.get("id", "native")) != "native":
+        method_params["representation"] = representation
+    result = split_ood(frame, config)
+    representation_id = str(representation.get("id", "native"))
+    output_dir = build_split_output_dir(
+        output_root,
+        alloy_type,
+        data_file,
+        target_col,
+        strategy,
+        representation_id=representation_id,
+    )
+    embedding_model = dict(representation.get("params", {})).get("text_model")
+    manifest = write_split_bundle(
+        output_dir,
+        result,
+        alloy_type=alloy_type,
+        data_file=data_file,
+        target_column=target_col,
+        method_name=strategy,
+        method_params=method_params,
+        random_state=random_state,
+        skip_existing=skip_existing,
+        representation_id=representation_id,
+        representation_kind=str(representation.get("backend", "native")),
+        embedding_model=None if embedding_model is None else str(embedding_model),
+        task_id=None if dataset.get("task_id") is None else str(dataset["task_id"]),
+    )
+    return {
+        "alloy_type": alloy_type,
+        "target_column": target_col,
+        "split_strategy": strategy,
+        "representation_id": representation_id,
+        "output_dir": manifest["output_dir"],
+        "is_multi_fold": manifest["is_multi_fold"],
+    }
+
+
 def generate(args: argparse.Namespace, *, project_root: Path) -> list[dict[str, Any]]:
+    jobs = validate_jobs(getattr(args, "jobs", DEFAULT_JOBS))
     catalog_path = Path(args.config)
     if not catalog_path.is_absolute():
         catalog_path = project_root / catalog_path
@@ -37,7 +105,7 @@ def generate(args: argparse.Namespace, *, project_root: Path) -> list[dict[str, 
     if unknown_strategies:
         raise ValueError(f"unsupported strategies: {', '.join(unknown_strategies)}")
     output_root = Path(args.output_root)
-    summaries: list[dict[str, Any]] = []
+    scheduled = []
     for alloy_type in selected_alloys:
         dataset = catalog[alloy_type]
         data_file = str(dataset["raw_data"])
@@ -82,58 +150,22 @@ def generate(args: argparse.Namespace, *, project_root: Path) -> list[dict[str, 
                         "text_model": args.embedding_model[0],
                     }
                 for strategy in strategies:
-                    method_params = dict(METHOD_PARAMS[strategy])
-                    config = build_split_config(
-                        strategy,
-                        target_col,
-                        processing_cols,
-                        args.random_state,
-                        dataset_config=dataset,
-                        representation=representation,
+                    scheduled.append(
+                        delayed(_generate_one)(
+                            frame=frame,
+                            alloy_type=alloy_type,
+                            data_file=data_file,
+                            dataset=dataset,
+                            processing_cols=processing_cols,
+                            target_col=target_col,
+                            representation=representation,
+                            strategy=strategy,
+                            random_state=args.random_state,
+                            output_root=output_root,
+                            skip_existing=args.skip_existing,
+                        )
                     )
-                    effective_params = config.processor_kwargs()
-                    for key in tuple(method_params):
-                        if key in effective_params:
-                            method_params[key] = effective_params[key]
-                    if str(representation.get("id", "native")) != "native":
-                        method_params["representation"] = representation
-                    result = split_ood(frame, config)
-                    representation_id = str(representation.get("id", "native"))
-                    output_dir = build_split_output_dir(
-                        output_root,
-                        alloy_type,
-                        data_file,
-                        target_col,
-                        strategy,
-                        representation_id=representation_id,
-                    )
-                    embedding_model = dict(representation.get("params", {})).get("text_model")
-                    manifest = write_split_bundle(
-                        output_dir,
-                        result,
-                        alloy_type=alloy_type,
-                        data_file=data_file,
-                        target_column=target_col,
-                        method_name=strategy,
-                        method_params=method_params,
-                        random_state=args.random_state,
-                        skip_existing=args.skip_existing,
-                        representation_id=representation_id,
-                        representation_kind=str(representation.get("backend", "native")),
-                        embedding_model=None if embedding_model is None else str(embedding_model),
-                        task_id=None if dataset.get("task_id") is None else str(dataset["task_id"]),
-                    )
-                    summaries.append(
-                        {
-                            "alloy_type": alloy_type,
-                            "target_column": target_col,
-                            "split_strategy": strategy,
-                            "representation_id": representation_id,
-                            "output_dir": manifest["output_dir"],
-                            "is_multi_fold": manifest["is_multi_fold"],
-                        }
-                    )
-    return summaries
+    return run_parallel(scheduled, jobs=jobs)
 
 
 def build_argument_parser() -> argparse.ArgumentParser:
@@ -158,4 +190,5 @@ def build_argument_parser() -> argparse.ArgumentParser:
     parser.add_argument("--embedding-model", action="append")
     parser.add_argument("--random-state", type=int, default=42)
     parser.add_argument("--skip-existing", action="store_true")
+    add_jobs_argument(parser, default=DEFAULT_JOBS)
     return parser

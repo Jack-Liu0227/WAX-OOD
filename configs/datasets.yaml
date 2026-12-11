@@ -35,7 +35,7 @@ datasets:
     loco: {loco_cluster_count: 5}
 
   Al2:
-    raw_data: datasets/Al_Alloys/aluminum_clean_final.csv
+    raw_data: datasets/Al_Alloys/aluminum_clean.csv
     task_id: Al2-UTS
     targets: [UTS(MPa)]
     processing_cols:

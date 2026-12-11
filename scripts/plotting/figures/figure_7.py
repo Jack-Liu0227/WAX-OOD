@@ -7,6 +7,7 @@ from pathlib import Path
 import matplotlib as mpl
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
 import yaml
 from PIL import Image
 
@@ -131,6 +132,7 @@ METHOD_COLORS = {
     "TabPFN Numeric": "#E45756",
     "TabPFN Text": "#756BB1",
     "GPT-5.4": "#111111",
+    "GPT-5.5": "#111111",
 }
 METHOD_MARKERS = {
     "Traditional-best": "o",
@@ -139,6 +141,7 @@ METHOD_MARKERS = {
     "TabPFN Numeric": "D",
     "TabPFN Text": "v",
     "GPT-5.4": "P",
+    "GPT-5.5": "P",
 }
 PANEL_METRICS = {
     "a": "mean_degradation_ratio",
@@ -146,6 +149,17 @@ PANEL_METRICS = {
     "c": "mean_task_normalized_nmae",
     "d": "mean_task_normalized_nmae",
 }
+
+def get_method_order(frame: pd.DataFrame) -> tuple[str, ...]:
+    gpt_name = "GPT-5.5" if "GPT-5.5" in frame["source_method"].values else "GPT-5.4"
+    return (
+        "Traditional-best",
+        "BERT-best",
+        "LLM-Prop",
+        "TabPFN Numeric",
+        "TabPFN Text",
+        gpt_name,
+    )
 
 
 def _plot_panel(axis: plt.Axes, panel: str, config: dict) -> list[plt.Line2D]:
@@ -167,13 +181,14 @@ def _plot_panel(axis: plt.Axes, panel: str, config: dict) -> list[plt.Line2D]:
         finite=("training_fraction", metric, "ci95_low", "ci95_high"),
         expected_rows=30,
     )
-    if set(frame["source_method"]) != set(METHOD_ORDER):
+    method_order = get_method_order(frame)
+    if set(frame["source_method"]) != set(method_order):
         raise ValueError(f"Figure 7{panel} methods do not match the plotting contract")
     handles: list[plt.Line2D] = []
     series: list[tuple[str, np.ndarray, np.ndarray, np.ndarray, np.ndarray]] = []
     curve_style = config.get("curve_style", {})
     color_map = config.get("method_colors", METHOD_COLORS)
-    for method in METHOD_ORDER:
+    for method in method_order:
         rows = frame[frame["source_method"].eq(method)].sort_values("training_fraction")
         if len(rows) != 5:
             raise ValueError(f"Figure 7{panel} method {method!r} does not have five points")

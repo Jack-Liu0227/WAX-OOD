@@ -1,0 +1,26 @@
+schema_version: 3
+output: output/simulation/tabpfn
+protocol: simulation
+task_configs:
+  - configs/simulation/tasks/ti_uts.yaml
+  - configs/simulation/tasks/steel_uts.yaml
+  - configs/simulation/tasks/hea_uts.yaml
+  - configs/simulation/tasks/al_uts.yaml
+models:
+  - id: tabpfn_numeric
+    specification:
+      name: tabpfn_numeric
+      parameters: {allow_remote: true, standardize: true}
+  - id: tabpfn_text
+    specification:
+      name: tabpfn_text
+      parameters:
+        allow_remote: true
+        standardize: true
+        text_columns: [Processing_Description]
+seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+scenarios: [S1, S2, S3]
+policies: [random, greedy, ucb, ei, regime_aware]
+acquisitions: [ei]
+severity_reference: Model_Results/v1/support/severity_distances.csv
+storage: {candidate_scores_first_seed: true}

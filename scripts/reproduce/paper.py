@@ -11,6 +11,7 @@ import yaml
 
 from scripts._shared.contracts import InputBundle
 from scripts._shared.io import atomic_json
+from scripts._shared.parallel import DEFAULT_JOBS, add_jobs_argument
 from scripts.analysis.paper import ROOT, PaperAnalysis
 from scripts.reproduce._pipeline import reproduce, validate_png
 
@@ -32,6 +33,7 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Diagnostic: fresh R resampling instead of exact replay of published draws",
     )
+    add_jobs_argument(parser, default=DEFAULT_JOBS)
     args = parser.parse_args(argv)
     config = yaml.safe_load(args.config.read_text(encoding="utf-8-sig"))
     if config.get("schema_version") != 2:
@@ -77,11 +79,13 @@ def main(argv: list[str] | None = None) -> int:
                 for figure in figures
             },
             configurations={
-                figure: ROOT / "configs/figures" / f"{figure}.yaml" for figure in figures
+                figure: ROOT / config.get("figures_dir", "configs/figures") / f"{figure}.yaml"
+                for figure in figures
             },
             derive=adapter,
             table_specs={figure: config["registry"][figure]["tables"] for figure in figures},
             dpi=config["dpi"],
+            jobs=args.jobs,
         )
     except Exception as error:
         atomic_json(
@@ -94,9 +98,9 @@ def main(argv: list[str] | None = None) -> int:
         result["status"] = "running"
         atomic_json(output / "validation_report.json", result)
         try:
-            shutil.copy2(
-                ROOT / "docs/reproduction/Figure_S20_caption.md", output / "Figure_S20/caption.md"
-            )
+            caption_src = ROOT / "docs/reproduction/Figure_S20_caption.md"
+            if caption_src.exists():
+                shutil.copy2(caption_src, output / "Figure_S20/caption.md")
             print("Rendering complete S20 pages and the additional protocol figure", flush=True)
             directory = output / "Figure_S20/complete"
             directory.mkdir(parents=True, exist_ok=True)

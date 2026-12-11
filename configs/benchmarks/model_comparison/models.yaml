@@ -1,0 +1,166 @@
+models:
+  - id: approach_b_rf
+    family: approach_b
+    modality: numeric
+    specification:
+      name: ry_weighted_ensemble
+      parameters:
+        members:
+          - name: rf
+            parameters: {n_estimators: 100, min_samples_leaf: 2}
+        partition_mode: quantile_gradient
+        subset_fraction: 0.10
+        include_random_partition: true
+        min_subset_samples: 4
+        validation_fraction: 0.2
+        train_fractions: [1.0]
+        ood_tail_fractions: [0.2, 0.4, 0.6, 0.8, 1.0]
+        repeats: 1
+        ry_bin_edges: [0.0, 1.0, 2.0, 4.0, 8.0]
+
+  - id: approach_b_ridge
+    family: approach_b
+    modality: numeric
+    specification:
+      name: ry_weighted_ensemble
+      parameters:
+        members:
+          - name: ridge
+            parameters: {alpha: 1.0}
+        partition_mode: quantile_gradient
+        subset_fraction: 0.10
+        include_random_partition: true
+        min_subset_samples: 4
+        validation_fraction: 0.2
+        train_fractions: [1.0]
+        ood_tail_fractions: [0.2, 0.4, 0.6, 0.8, 1.0]
+        repeats: 1
+        ry_bin_edges: [0.0, 1.0, 2.0, 4.0, 8.0]
+
+  - id: approach_b_gp
+    family: approach_b
+    modality: numeric
+    specification:
+      name: ry_weighted_ensemble
+      parameters:
+        members:
+          - name: gp
+            parameters: {optimizer: null, normalize_y: true, alpha: 1.0e-6}
+        partition_mode: quantile_gradient
+        subset_fraction: 0.10
+        include_random_partition: true
+        min_subset_samples: 4
+        validation_fraction: 0.2
+        train_fractions: [1.0]
+        ood_tail_fractions: [0.2, 0.4, 0.6, 0.8, 1.0]
+        repeats: 1
+        ry_bin_edges: [0.0, 1.0, 2.0, 4.0, 8.0]
+
+  - id: rf
+    family: numeric
+    modality: numeric
+    specification:
+      name: rf
+      parameters: {n_estimators: 100, min_samples_leaf: 2}
+
+  - id: ridge
+    family: numeric
+    modality: numeric
+    specification:
+      name: ridge
+      parameters: {alpha: 1.0}
+
+  - id: gp
+    family: numeric
+    modality: numeric
+    specification:
+      name: gp
+      parameters: {optimizer: null, normalize_y: true, alpha: 1.0e-6}
+
+  - id: extra_trees
+    family: numeric
+    modality: numeric
+    specification:
+      name: extra_trees
+      parameters: {n_estimators: 100, min_samples_leaf: 2}
+
+  - id: gradient_boosting
+    family: numeric
+    modality: numeric
+    specification:
+      name: gradient_boosting
+      parameters: {n_estimators: 100, max_depth: 3}
+
+  - id: mlp
+    family: numeric
+    modality: numeric
+    specification:
+      name: mlp
+      parameters: {hidden_layer_sizes: [128, 64], max_iter: 500}
+
+  - id: xgboost
+    family: numeric
+    modality: numeric
+    specification:
+      name: xgboost
+      parameters: {n_estimators: 100, max_depth: 4, learning_rate: 0.08}
+
+  - id: lightgbm
+    family: numeric
+    modality: numeric
+    specification:
+      name: lightgbm
+      parameters: {n_estimators: 100, learning_rate: 0.08}
+
+  - id: catboost
+    family: numeric
+    modality: numeric
+    specification:
+      name: catboost
+      parameters: {iterations: 200, depth: 4}
+
+  - id: tabpfn_local
+    family: tabpfn
+    modality: numeric
+    specification:
+      name: tabpfn_local
+      parameters:
+        device: auto
+        n_estimators: 8
+        standardize: false
+        ignore_pretraining_limits: true
+
+  # Remote TabPFN 2.5 API backends (requires valid TABPFN_API_KEY)
+  # - id: tabpfn_numeric
+  #   family: tabpfn
+  #   modality: numeric
+  #   specification:
+  #     name: tabpfn_numeric
+  #     parameters:
+  #       allow_remote: true
+  #       standardize: true
+
+  # - id: tabpfn_text
+  #   family: tabpfn
+  #   modality: numeric_plus_text
+  #   specification:
+  #     name: tabpfn_text
+  #     parameters:
+  #       allow_remote: true
+  #       standardize: true
+  #       text_columns: [Processing_Description]
+
+  - id: llmprop_t5
+    family: llmprop
+    modality: text_only
+    specification:
+      name: llmprop
+      parameters:
+        pretrained_model_name: google/t5-v1_1-small
+        text_columns: [Processing_Description]
+        pooling: mean
+        epochs: 15
+        batch_size: 16
+        learning_rate: 3.0e-4
+        max_length: 256
+        device: auto

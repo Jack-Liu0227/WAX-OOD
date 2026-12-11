@@ -10,10 +10,12 @@ from pathlib import Path
 from typing import Any
 
 import matplotlib as mpl
+from joblib import delayed
 from PIL import Image
 
 from scripts._shared.contracts import InputBundle
 from scripts._shared.io import atomic_json, sha256
+from scripts._shared.parallel import DEFAULT_JOBS, run_parallel, validate_jobs
 
 
 def compare_csv(
@@ -84,6 +86,19 @@ def validate_png(path: Path, dpi: int) -> dict[str, Any]:
     }
 
 
+def _render_figure_png(figure: str, directory: Path, dpi: int) -> dict[str, Any]:
+    with mpl.rc_context():
+        namespace = runpy.run_path(str(directory / "plot.py"))
+        if not callable(namespace.get("render")):
+            raise TypeError(f"Missing render() function: {figure}")
+        target = directory / f"{figure}.png"
+        temporary = directory / f".{figure}.pending.png"
+        namespace["render"](output=temporary, dpi=dpi)
+        png_info = validate_png(temporary, dpi)
+        temporary.replace(target)
+    return png_info
+
+
 def reproduce(
     *,
     bundle: InputBundle,
@@ -94,7 +109,9 @@ def reproduce(
     derive: Callable[[str, Path], Mapping[str, str]],
     table_specs: Mapping[str, Mapping[str, Any]],
     dpi: int = 600,
+    jobs: int = DEFAULT_JOBS,
 ) -> dict[str, Any]:
+    jobs = validate_jobs(jobs)
     if dpi != 600:
         raise ValueError("Publication reproduction requires 600 dpi")
     if len(set(figures)) != len(figures) or not figures:
@@ -139,6 +156,7 @@ def reproduce(
                     shutil.copy2(source, target)
             shutil.copy2(configurations[figure], directory / f"{figure}.yaml")
             shutil.copy2(renderers[figure], directory / "plot.py")
+        derived_entries: list[tuple[str, Path, dict[str, Any], list[dict[str, Any]]]] = []
         for figure in figures:
             print(f"Deriving {figure}", flush=True)
             directory = output / figure
@@ -174,16 +192,19 @@ def reproduce(
                     raise ValueError(f"Unregistered derivation: {figure}/{path.name}")
                 check["origin"] = origins.get(path.name, "frozen_input_record")
                 tables.append(check)
-            print(f"Rendering {figure} (600 dpi)", flush=True)
-            with mpl.rc_context():
-                namespace = runpy.run_path(str(directory / "plot.py"))
-                if not callable(namespace.get("render")):
-                    raise TypeError(f"Missing render() function: {figure}")
-                target = directory / f"{figure}.png"
-                temporary = directory / f".{figure}.pending.png"
-                namespace["render"](output=temporary, dpi=dpi)
-                validate_png(temporary, dpi)
-                temporary.replace(target)
+            derived_entries.append((figure, directory, state, tables))
+
+        print(f"Rendering {len(derived_entries)} figure(s) (600 dpi, {jobs} worker(s))", flush=True)
+        run_parallel(
+            [
+                delayed(_render_figure_png)(figure, directory, dpi)
+                for figure, directory, _, _ in derived_entries
+            ],
+            jobs=jobs,
+        )
+
+        for figure, directory, state, tables in derived_entries:
+            target = directory / f"{figure}.png"
             forbidden = [
                 p.name
                 for p in directory.rglob("*")

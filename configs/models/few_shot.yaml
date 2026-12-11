@@ -1,0 +1,51 @@
+# Unified Few-Shot Model Specification
+name: few_shot
+parameters:
+  # Retrieval similarity space and distance metric
+  similarity:
+    # Available spaces: numeric, sparse (TF-IDF), reduced (PCA), dense (embedding), hybrid
+    space: numeric
+    # Distance metric for numeric/reduced: euclidean, cosine, manhattan
+    metric: euclidean
+    top_k: 5
+    pca_components: null
+    embedding_model: null
+    hybrid_weights:
+      numeric: 0.6
+      sparse: 0.4
+
+  # LLM execution backend and generation settings
+  llm:
+    provider: openai_compatible
+    model: gpt-4o-mini
+    api_base: null  # falls back to OPENAI_BASE_URL env var if null
+    api_key_env: OPENAI_API_KEY
+    temperature: 0.0
+    timeout_seconds: 30.0
+    max_retries: 3
+    concurrency: 4
+    mock: false
+
+  # Optional lightweight numeric baseline prior
+  prior:
+    enabled: false
+    model_name: ridge
+    parameters:
+      alpha: 1.0
+
+  # Prompt templates with strict structured prediction contract
+  prompt:
+    template_name: structured_prediction
+    template_path: null
+    system_prompt: null
+
+  # Explicit column roles (prevents alloy or dataset hardcoding)
+  data_roles:
+    composition_columns: []
+    text_columns: []
+    feature_columns: []
+
+  # Audit trail and intermediate trace persistence
+  tracking:
+    enabled: false
+    output_dir: null

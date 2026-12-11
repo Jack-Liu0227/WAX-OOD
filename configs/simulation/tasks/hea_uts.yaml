@@ -1,0 +1,82 @@
+task_id: HEA-UTS
+raw_data: datasets/HEA_data/hea.csv
+data:
+  id_column: ID
+  target: UTS(MPa)
+  property_columns:
+  - YS(MPa)
+  - UTS(MPa)
+  - El(%)
+  feature_roles:
+    Al(at%): composition
+    C(at%): composition
+    Co(at%): composition
+    Cr(at%): composition
+    Cu(at%): composition
+    Fe(at%): composition
+    Mn(at%): composition
+    Mo(at%): composition
+    Nb(at%): composition
+    Ni(at%): composition
+    Ta(at%): composition
+    Ti(at%): composition
+    V(at%): composition
+    W(at%): composition
+    Hom_Temp(K): processing
+    CR(%): processing
+    recrystalize temperature/K: processing
+    recrystalize time/mins: processing
+    Anneal_Temp(K): processing
+    Anneal_Time(h): processing
+    aging temperature/K: processing
+    aging time/hours: processing
+  identity_columns:
+  - Al(at%)
+  - C(at%)
+  - Co(at%)
+  - Cr(at%)
+  - Cu(at%)
+  - Fe(at%)
+  - Mn(at%)
+  - Mo(at%)
+  - Nb(at%)
+  - Ni(at%)
+  - Ta(at%)
+  - Ti(at%)
+  - V(at%)
+  - W(at%)
+  - Hom_Temp(K)
+  - CR(%)
+  - recrystalize temperature/K
+  - recrystalize time/mins
+  - Anneal_Temp(K)
+  - Anneal_Time(h)
+  - aging temperature/K
+  - aging time/hours
+  top_fraction: 0.05
+  high_quantile: 0.8
+  clusters:
+    count: 5
+    seed: 42
+    n_init: 10
+  identity_decimals: 6
+  text_columns:
+  - Processing_Description
+model:
+  name: rf
+  parameters:
+    n_estimators: 100
+    max_depth: 3
+    max_features: sqrt
+    min_samples_split: 3
+    min_samples_leaf: 4
+campaign:
+  rounds: 15
+  initial_fraction: 0.3
+  pool_budget_fraction: 0.5
+  neighbors: 5
+  coverage_quantile: 0.95
+  exploration_fraction: 0.25
+  kappa: 1.0
+  max_per_cluster: 1
+feature_reference: Model_Results/v1/support/coordinates/HEA-UTS/manifest.json

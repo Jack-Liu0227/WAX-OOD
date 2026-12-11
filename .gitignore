@@ -13,8 +13,13 @@ dist/
 .venv/
 
 # Repository-local agent, editor, and automation state
+.env
 /.aionrs/
-/.claude/
+/.claude/*
+!/.claude/skills/
+/.claude/skills/*
+!/.claude/skills/manage-docs/
+!/.claude/skills/manage-docs/**
 /.codex/
 /.codex_docx_tmp/
 /.codex-tasks/
@@ -78,11 +83,14 @@ archive/
 /revised_submission_package_20260805/
 /draft-*/
 
+# Local, superseded documentation remains available without a tracked archive.
+/docs/archive/
+
 # Root-level temporary and review files
 /AI4Materials WeChat Digest TO DO list.csv
 /NUL
 /visual_qa_demo.png
-/WAX_latest_results_review.md
+# Local agent and editor state is not repository documentation.
 .agents/
 /models/wax_causal_discovery/
 
@@ -139,3 +147,16 @@ OOD_Figure/*
 **/*.py[cod]
 /Model_Results/processed/
 /Model_Results/validation/
+
+datasets/cleaned/
+datasets/curated/
+datasets/prepared/
+
+datasets/HEA_data/hea_new.csv
+datasets/HEA_data/hea_new.meta.json
+
+
+docs/development
+docs/other
+docs/reported
+docs/theory

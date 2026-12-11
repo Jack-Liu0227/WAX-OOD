@@ -1,3 +1,6 @@
+# Historical environment record for the reproduction workflow.
+# Superseded by the tracked uv.lock (uv-managed, Python 3.11 + torch 2.13.0+cu130).
+# Kept only as provenance for the environment that produced the released tables.
 # Tested scientific runtime; install the project with -e . separately.
 # Python 3.13.5, Windows 11; R 4.6.1 for the task-wise QR point estimates.
 numpy==2.1.2

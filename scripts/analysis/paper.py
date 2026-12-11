@@ -12,7 +12,14 @@ import numpy as np
 import pandas as pd
 from scipy.stats import false_discovery_control, spearmanr
 
-from regression import cluster_bootstrap, design, fit, shapley, standardize
+from regression import (
+    cluster_bootstrap,
+    design,
+    fit,
+    predict_partial_response,
+    shapley,
+    standardize,
+)
 from scripts._shared.contracts import InputBundle
 from scripts._shared.io import atomic_csv
 from scripts.analysis.calibration import prepare_integrated_tables
@@ -161,18 +168,22 @@ class PaperAnalysis:
             "OLS and 2000 fresh environment-cluster resamples",
         )
         partial = self.reference(figure, "Figure_2c.csv")
-        for index, row in partial.iterrows():
-            vector = matrix.mean(axis=0)
-            vector[["z_Rx", "z_Ry", "interaction_raw"]] = 0
-            raw = "Rx" if row.predictor == "z_Rx" else "Ry"
-            vector[row.predictor] = (row.severity_ratio - scaling[raw]["mean"]) / scaling[raw][
-                "population_sd"
-            ]
-            values = draws.to_numpy() @ vector.to_numpy()
-            partial.loc[index, ["estimate", "ci_low", "ci_high"]] = [
-                float(vector @ result.coefficients),
-                *np.quantile(values, [0.025, 0.975]),
-            ]
+        for predictor, mask in partial.groupby("predictor", sort=False).groups.items():
+            raw = "Rx" if predictor == "z_Rx" else "Ry"
+            grid = (
+                partial.loc[mask, "severity_ratio"] - scaling[raw]["mean"]
+            ) / scaling[raw]["population_sd"]
+            curve = predict_partial_response(
+                result,
+                matrix,
+                vary_predictor=str(predictor),
+                grid=grid.to_numpy(dtype=float),
+                zero_predictors=("z_Rx", "z_Ry", "interaction_raw"),
+                draws=draws,
+            )
+            partial.loc[mask, ["estimate", "ci_low", "ci_high"]] = curve[
+                ["estimate", "ci_low", "ci_high"]
+            ].to_numpy()
         self.emit(
             figure,
             "Figure_2c.csv",
@@ -192,6 +203,20 @@ class PaperAnalysis:
         )
 
     def ranking(self) -> None:
+        if self.config.get("freeze_figure_3", False):
+            for panel in ["a", "b", "c"]:
+                result = self.reference("Figure_3", f"Figure_3{panel}.csv")
+                self.emit(
+                    "Figure_3",
+                    f"Figure_3{panel}.csv",
+                    result,
+                    "frozen published baseline ranks",
+                    keys=["task", "method"],
+                )
+            frozen_canonical = ROOT / "output/reproduction/Figure_3/canonical_comparisons.csv"
+            if frozen_canonical.exists():
+                shutil.copy2(frozen_canonical, self.output / "Figure_3/canonical_comparisons.csv")
+            return
         frames = []
         for category in ["pure_ood", "hybrid_ood/k5"]:
             for path in sorted((self.bundle.root / "predictions" / category).glob("*.csv")):
@@ -385,12 +410,13 @@ class PaperAnalysis:
         density = self.bundle.table(
             "support/confidence_density.csv", dtype={"sample_id": str}, numeric=["density"]
         )
+        gpt_method = self.config.get("calibration", {}).get("gpt_method", "GPT-5.4")
         keys = ["task_id", "protocol", "method", "sample_id"]
-        matched = sample[sample.method.ne("GPT-5.4")].merge(
+        matched = sample[sample.method.ne(gpt_method)].merge(
             density[keys + ["density"]], on=keys, validate="one_to_one"
         )
         counts = (
-            sample[sample.method.eq("GPT-5.4")]
+            sample[sample.method.eq(gpt_method)]
             .groupby(["task_id", "protocol", "confidence_tier"])
             .size()
         )
@@ -407,7 +433,8 @@ class PaperAnalysis:
             ]
             if labels != ordered.confidence_tier.tolist():
                 raise ValueError("Confidence density order no longer matches the frozen GPT counts")
-        tables = prepare_integrated_tables(sample, **self.config["calibration"])
+        cal_cfg = {k: v for k, v in self.config["calibration"].items() if k != "gpt_method"}
+        tables = prepare_integrated_tables(sample, **cal_cfg)
         for panel, table_name, keys in [
             ("a", "method_tier_summary", ["protocol", "method", "confidence_tier"]),
             ("b", "method_protocol_summary", ["method", "protocol"]),

@@ -1,0 +1,26 @@
+schema_version: 3
+output: output/simulation/properties
+protocol: simulation
+task_configs:
+  - configs/simulation/tasks/ti_uts.yaml
+  - configs/simulation/tasks/steel_uts.yaml
+  - configs/simulation/tasks/al_uts.yaml
+  - configs/simulation/tasks/hea_uts.yaml
+  - configs/simulation/tasks/ti_el.yaml
+  - configs/simulation/tasks/steel_el.yaml
+  - configs/simulation/tasks/hea_el.yaml
+models:
+  - id: rf
+    specification: null
+seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+scenarios: [S1, S2, S3]
+policies: [random, greedy, ucb, ei, regime_aware]
+acquisitions: [ei]
+severity_reference: Model_Results/v1/support/severity_distances.csv
+rf_cv_grid:
+  max_depth: [3, 6, null]
+  min_samples_leaf: [2, 4]
+campaign_overrides:
+  pool_budget_fraction: 0.50
+storage:
+  candidate_scores_first_seed: true

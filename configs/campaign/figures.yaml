@@ -1,0 +1,50 @@
+schema_version: 1
+campaign_config: configs/campaign/matrix.yaml
+campaign_output: output/campaign/strategy_comparison
+diagnostic_bundle: output/campaign/fixed_pool
+figure_root: output/paper/set_sa_bo/figures
+seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+models:
+  rf:
+    name: rf
+    parameters:
+      n_estimators: 100
+      max_depth: 3
+      max_features: sqrt
+      min_samples_split: 3
+      min_samples_leaf: 4
+  catboost_ensemble:
+    name: catboost_ensemble
+    parameters:
+      members: 5
+      iterations: 100
+      depth: 4
+      learning_rate: 0.05
+      loss_function: RMSE
+  gp:
+    name: gp
+    parameters:
+      optimizer: null
+      normalize_y: true
+      alpha: 0.000001
+  ry_weighted_ensemble:
+    name: ry_weighted_ensemble
+    parameters:
+      members:
+        - name: rf
+          parameters: {n_estimators: 100, max_depth: 3, min_samples_leaf: 4}
+        - name: ridge
+          parameters: {alpha: 1.0}
+        - name: gp
+          parameters: {optimizer: null, normalize_y: true, alpha: 0.000001}
+      partition_mode: quantile_gradient
+      subset_fraction: 0.10
+      include_random_partition: true
+      min_subset_samples: 4
+      validation_fraction: 0.2
+      train_fractions: [1.0]
+      ood_tail_fractions: [0.2, 0.5, 1.0]
+      repeats: 1
+      ry_bin_edges: [0.0, 1.0, 2.0, 4.0, 8.0]
+      weight_floor: 0.000000000001
+      weight_cap: 10.0

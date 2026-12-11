@@ -6,13 +6,17 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from joblib import delayed
 
+from scripts._shared.parallel import DEFAULT_JOBS, run_parallel, validate_jobs
 from scripts.analysis.severity import (
     SPLIT_COLUMNS,
     WSettings,
     split_distances,
 )
 from scripts.data_processing.severity_splits import SeveritySplit, load_frames
+
+_DEFAULT_SPLIT_DISTANCES = split_distances
 
 CACHE_SCHEMA_VERSION = 6
 YX_SUMMARY_COLUMNS: tuple[str, ...] = (
@@ -82,83 +86,39 @@ def _cache_rows(path: Path) -> list[dict[str, object]] | None:
     return rows if isinstance(rows, list) and rows else None
 
 
-def compute_split_table(
-    splits: list[SeveritySplit],
+def _compute_single_split(
+    split: SeveritySplit,
     settings: WSettings,
     *,
-    cache_dir: Path | None = None,
-    force: bool = False,
-    attribution_dir: Path | None = None,
-    top_pair_count: int = 100,
-    continue_on_error: bool = False,
-) -> pd.DataFrame:
-    """Compute X/Y severity for every split, reusing safe caches."""
-    records: list[dict[str, object]] = []
-    feature_records: list[dict[str, object]] = []
-    train_records: list[dict[str, object]] = []
-    test_records: list[dict[str, object]] = []
-    pair_records: list[dict[str, object]] = []
-    preprocessing_records: list[dict[str, object]] = []
-    failure_records: list[dict[str, object]] = []
-    for split in splits:
-        cache_path = None
-        if cache_dir is not None:
-            cache_path = cache_dir / f"{cache_key(split, settings)}.json"
-            if not force and attribution_dir is None:
-                cached = _cache_rows(cache_path)
-                if cached is not None:
-                    records.extend(cached)
-                    continue
-        try:
-            train, test = load_frames(split)
-            distances = split_distances(
-                train,
-                test,
-                feature_columns=split.feature_columns,
-                target_column=split.target,
-                settings=settings,
-                keep_feature_relevance=attribution_dir is not None,
-            )
-        except Exception as exc:
-            if not continue_on_error:
-                raise
-            expected_spaces = ["X-space", "Y-space"]
-            error_text = f"{type(exc).__name__}: {exc}"
-            failure_records.append(
-                {
-                    "split_key": split.key,
-                    "task_id": split.task_id,
-                    "strategy": split.strategy,
-                    "fold": split.fold,
-                    "representation_id": split.representation_id,
-                    "embedding_model": split.embedding_model or "none",
-                    "error": error_text,
-                }
-            )
-            for space in expected_spaces:
-                records.append(
-                    {
-                        "task_key": split.task_key,
-                        "task_id": split.task_id,
-                        "alloy": split.alloy,
-                        "dataset": split.dataset,
-                        "target": split.target,
-                        "strategy": split.strategy,
-                        "method_short": split.method_short,
-                        "fold": split.fold,
-                        "space": space,
-                        "split_w": np.nan,
-                        "train_n": 0,
-                        "test_n": 0,
-                        "dimension": len(split.feature_columns) if space == "X-space" else 1,
-                        "representation_id": split.representation_id,
-                        "representation_kind": split.representation_kind,
-                        "embedding_model": split.embedding_model or "none",
-                        "status": "failed",
-                        "error": error_text,
-                    }
-                )
-            continue
+    cache_path: Path | None,
+    keep_feature_relevance: bool,
+    top_pair_count: int,
+    continue_on_error: bool,
+) -> dict[str, object]:
+    try:
+        train, test = load_frames(split)
+        distances = split_distances(
+            train,
+            test,
+            feature_columns=split.feature_columns,
+            target_column=split.target,
+            settings=settings,
+            keep_feature_relevance=keep_feature_relevance,
+        )
+    except Exception as exc:
+        if not continue_on_error:
+            raise
+        expected_spaces = ["X-space", "Y-space"]
+        error_text = f"{type(exc).__name__}: {exc}"
+        failure = {
+            "split_key": split.key,
+            "task_id": split.task_id,
+            "strategy": split.strategy,
+            "fold": split.fold,
+            "representation_id": split.representation_id,
+            "embedding_model": split.embedding_model or "none",
+            "error": error_text,
+        }
         rows = [
             {
                 "task_key": split.task_key,
@@ -170,44 +130,147 @@ def compute_split_table(
                 "method_short": split.method_short,
                 "fold": split.fold,
                 "space": space,
-                "split_w": distance.distance,
-                "train_n": distance.train_n,
-                "test_n": distance.test_n,
-                "dimension": distance.dimension,
+                "split_w": np.nan,
+                "train_n": 0,
+                "test_n": 0,
+                "dimension": len(split.feature_columns) if space == "X-space" else 1,
                 "representation_id": split.representation_id,
                 "representation_kind": split.representation_kind,
                 "embedding_model": split.embedding_model or "none",
-                "status": "ok",
-                "error": None,
+                "status": "failed",
+                "error": error_text,
             }
-            for space, distance in distances.items()
+            for space in expected_spaces
         ]
-        records.extend(rows)
-        if attribution_dir is not None and "X-space" in distances:
-            _collect_attribution_records(
-                split,
-                train,
-                test,
-                distances["X-space"],
-                feature_records=feature_records,
-                train_records=train_records,
-                test_records=test_records,
-                pair_records=pair_records,
-                preprocessing_records=preprocessing_records,
-                top_pair_count=top_pair_count,
-            )
-        if cache_path is not None:
-            cache_path.parent.mkdir(parents=True, exist_ok=True)
-            cache_path.write_text(
-                json.dumps(
-                    {
-                        "schema_version": CACHE_SCHEMA_VERSION,
-                        "rows": rows,
-                    },
-                    indent=2,
+        return {"rows": rows, "failure": failure, "attribution": None}
+
+    rows = [
+        {
+            "task_key": split.task_key,
+            "task_id": split.task_id,
+            "alloy": split.alloy,
+            "dataset": split.dataset,
+            "target": split.target,
+            "strategy": split.strategy,
+            "method_short": split.method_short,
+            "fold": split.fold,
+            "space": space,
+            "split_w": distance.distance,
+            "train_n": distance.train_n,
+            "test_n": distance.test_n,
+            "dimension": distance.dimension,
+            "representation_id": split.representation_id,
+            "representation_kind": split.representation_kind,
+            "embedding_model": split.embedding_model or "none",
+            "status": "ok",
+            "error": None,
+        }
+        for space, distance in distances.items()
+    ]
+    attribution_bundle = None
+    if keep_feature_relevance and "X-space" in distances:
+        feature_records: list[dict[str, object]] = []
+        train_records: list[dict[str, object]] = []
+        test_records: list[dict[str, object]] = []
+        pair_records: list[dict[str, object]] = []
+        preprocessing_records: list[dict[str, object]] = []
+        _collect_attribution_records(
+            split,
+            train,
+            test,
+            distances["X-space"],
+            feature_records=feature_records,
+            train_records=train_records,
+            test_records=test_records,
+            pair_records=pair_records,
+            preprocessing_records=preprocessing_records,
+            top_pair_count=top_pair_count,
+        )
+        attribution_bundle = {
+            "feature_records": feature_records,
+            "train_records": train_records,
+            "test_records": test_records,
+            "pair_records": pair_records,
+            "preprocessing_records": preprocessing_records,
+        }
+    if cache_path is not None:
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        cache_path.write_text(
+            json.dumps(
+                {
+                    "schema_version": CACHE_SCHEMA_VERSION,
+                    "rows": rows,
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+    return {"rows": rows, "failure": None, "attribution": attribution_bundle}
+
+
+def compute_split_table(
+    splits: list[SeveritySplit],
+    settings: WSettings,
+    *,
+    cache_dir: Path | None = None,
+    force: bool = False,
+    attribution_dir: Path | None = None,
+    top_pair_count: int = 100,
+    continue_on_error: bool = False,
+    jobs: int = DEFAULT_JOBS,
+) -> pd.DataFrame:
+    """Compute X/Y severity for every split, reusing safe caches."""
+    jobs = validate_jobs(jobs)
+    ordered_results: list[dict[str, object] | None] = [None] * len(splits)
+    pending: list[tuple[int, object]] = []
+    for idx, split in enumerate(splits):
+        cache_path = None
+        if cache_dir is not None:
+            cache_path = cache_dir / f"{cache_key(split, settings)}.json"
+            if not force and attribution_dir is None:
+                cached = _cache_rows(cache_path)
+                if cached is not None:
+                    ordered_results[idx] = {"rows": cached, "failure": None, "attribution": None}
+                    continue
+        pending.append(
+            (
+                idx,
+                delayed(_compute_single_split)(
+                    split,
+                    settings,
+                    cache_path=cache_path,
+                    keep_feature_relevance=attribution_dir is not None,
+                    top_pair_count=top_pair_count,
+                    continue_on_error=continue_on_error,
                 ),
-                encoding="utf-8",
             )
+        )
+    if pending:
+        effective_jobs = 1 if split_distances is not _DEFAULT_SPLIT_DISTANCES else jobs
+        computed = run_parallel([call for _, call in pending], jobs=effective_jobs)
+        for (idx, _), item in zip(pending, computed, strict=True):
+            ordered_results[idx] = item
+
+    records: list[dict[str, object]] = []
+    feature_records: list[dict[str, object]] = []
+    train_records: list[dict[str, object]] = []
+    test_records: list[dict[str, object]] = []
+    pair_records: list[dict[str, object]] = []
+    preprocessing_records: list[dict[str, object]] = []
+    failure_records: list[dict[str, object]] = []
+    for item in ordered_results:
+        assert item is not None
+        records.extend(item["rows"])  # type: ignore[arg-type]
+        if item["failure"] is not None:
+            failure_records.append(item["failure"])  # type: ignore[arg-type]
+        if item["attribution"] is not None:
+            attr = item["attribution"]  # type: ignore[assignment]
+            feature_records.extend(attr["feature_records"])
+            train_records.extend(attr["train_records"])
+            test_records.extend(attr["test_records"])
+            pair_records.extend(attr["pair_records"])
+            preprocessing_records.extend(attr["preprocessing_records"])
+
     if attribution_dir is not None:
         _write_attribution_tables(
             Path(attribution_dir),

@@ -1,0 +1,163 @@
+schema_version: 1
+output: output/benchmarks/model_comparison/cleaned_5_datasets
+seeds: [11, 22, 33]
+test_fraction: 0.20
+extreme_tail_fraction: 0.10
+cluster_count: 5
+split_names:
+  - ID_random_holdout
+  - OOD_low_to_high
+  - OOD_high_to_low
+  - OOD_low_to_high_10pct
+  - OOD_high_to_low_10pct
+  - LOCO_cluster
+tasks:
+  - task_id: al_clean
+    data_path: datasets/cleaned/al_clean.csv
+    id_column: clean_id
+    target_column: UTS(MPa)
+    text_columns: [Processing_Description]
+    feature_columns:
+      - Ag(wt%)
+      - Al(wt%)
+      - Be(wt%)
+      - Ce(wt%)
+      - Cr(wt%)
+      - Cu(wt%)
+      - Fe(wt%)
+      - Li(wt%)
+      - Mg(wt%)
+      - Mn(wt%)
+      - Ni(wt%)
+      - Re(wt%)
+      - Si(wt%)
+      - Sn(wt%)
+      - Ti(wt%)
+      - V(wt%)
+      - Zn(wt%)
+      - Zr(wt%)
+      - ST1
+      - TIME1
+      - ST2
+      - TIME2
+      - ST3
+      - TIME3
+      - Cold_Deformation_percent
+      - First_Aging_Temp_C
+      - First_Aging_Time_h
+      - Second_Aging_Temp_C
+      - Second_Aging_Time_h
+      - Third_Aging_Temp_C
+      - Third_Aging_Time_h
+  - task_id: hea_clean
+    data_path: datasets/cleaned/hea_clean.csv
+    id_column: clean_id
+    target_column: UTS(MPa)
+    text_columns: [Processing_Description]
+    feature_columns:
+      - Al(at%)
+      - C(at%)
+      - Co(at%)
+      - Cr(at%)
+      - Cu(at%)
+      - Fe(at%)
+      - Mn(at%)
+      - Mo(at%)
+      - Nb(at%)
+      - Ni(at%)
+      - Ta(at%)
+      - Ti(at%)
+      - V(at%)
+      - W(at%)
+      - Hom_Temp(K)
+      - CR(%)
+      - recrystalize temperature/K
+      - recrystalize time/mins
+      - Anneal_Temp(K)
+      - Anneal_Time(h)
+      - aging temperature/K
+      - aging time/hours
+  - task_id: matbenchsteels_clean
+    data_path: datasets/cleaned/matbenchsteels_clean.csv
+    id_column: clean_id
+    target_column: yield strength
+    text_columns: []
+    feature_columns:
+      - Al(at%)
+      - C(at%)
+      - Co(at%)
+      - Cr(at%)
+      - Fe(at%)
+      - Mn(at%)
+      - Mo(at%)
+      - N(at%)
+      - Nb(at%)
+      - Ni(at%)
+      - Si(at%)
+      - Ti(at%)
+      - V(at%)
+      - W(at%)
+  - task_id: steel_clean
+    data_path: datasets/cleaned/steel_clean.csv
+    id_column: clean_id
+    target_column: UTS(MPa)
+    text_columns: [Processing_Description]
+    feature_columns:
+      - Al(wt%)
+      - As(wt%)
+      - B(wt%)
+      - Bi(wt%)
+      - C(wt%)
+      - Ca(wt%)
+      - Ce(wt%)
+      - Cl(wt%)
+      - Co(wt%)
+      - Cr(wt%)
+      - Cu(wt%)
+      - F(wt%)
+      - Fe(wt%)
+      - H(wt%)
+      - La(wt%)
+      - Mg(wt%)
+      - Mn(wt%)
+      - Mo(wt%)
+      - N(wt%)
+      - Na(wt%)
+      - Nb(wt%)
+      - Ni(wt%)
+      - O(wt%)
+      - P(wt%)
+      - Pb(wt%)
+      - S(wt%)
+      - Sb(wt%)
+      - Si(wt%)
+      - Sn(wt%)
+      - Ta(wt%)
+      - Ti(wt%)
+      - V(wt%)
+      - W(wt%)
+      - Y(wt%)
+      - Zn(wt%)
+      - Zr(wt%)
+  - task_id: ti_clean
+    data_path: datasets/cleaned/ti_clean.csv
+    id_column: clean_id
+    target_column: UTS(MPa)
+    text_columns: [Processing_Description]
+    feature_columns:
+      - Al(wt%)
+      - Cr(wt%)
+      - Fe(wt%)
+      - Mo(wt%)
+      - Nb(wt%)
+      - Sn(wt%)
+      - Ti(wt%)
+      - V(wt%)
+      - Zr(wt%)
+      - Solution Temperature(℃)
+      - Solution Time(h)
+      - Aging Temperature(℃)
+      - Aging Time(h)
+      - Thermo-Mechanical Treatment Temperature(℃)
+      - Deformation(%)
+models_config: configs/benchmarks/model_comparison/models.yaml

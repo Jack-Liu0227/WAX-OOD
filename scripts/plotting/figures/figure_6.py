@@ -136,6 +136,7 @@ METHOD_COLORS = {
     "TabPFN Numeric": "#CC79A7",
     "TabPFN Text": "#56B4E9",
     "GPT-5.4": "#111111",
+    "GPT-5.5": "#111111",
 }
 TIER_ORDER = ("High", "Medium", "Low")
 PROTOCOL_ORDER = (
@@ -148,6 +149,16 @@ PROTOCOL_ORDER = (
     "SparseYcluster",
 )
 
+def get_method_order(frame: pd.DataFrame) -> tuple[str, ...]:
+    gpt_name = "GPT-5.5" if "GPT-5.5" in frame["display_method"].values else "GPT-5.4"
+    return (
+        "Traditional-best",
+        "BERT-best",
+        "LLM-Prop",
+        "TabPFN Numeric",
+        "TabPFN Text",
+        gpt_name,
+    )
 
 def _plot_tier_curves(axis: plt.Axes, config: dict) -> None:
     frame = load_panel(
@@ -163,7 +174,8 @@ def _plot_tier_curves(axis: plt.Axes, config: dict) -> None:
         finite=("normalized_mae_mean", "bootstrap_ci95_low", "bootstrap_ci95_high"),
         expected_rows=18,
     )
-    if set(frame["display_method"]) != set(METHOD_ORDER):
+    method_order = get_method_order(frame)
+    if set(frame["display_method"]) != set(method_order):
         raise ValueError("Figure 6a methods do not match the plotting contract")
     style_cfg = config.get("style", {})
     color_map = style_cfg.get("method_colors", METHOD_COLORS)
@@ -181,7 +193,7 @@ def _plot_tier_curves(axis: plt.Axes, config: dict) -> None:
 
     x = np.arange(len(TIER_ORDER))
     axis.set_facecolor(style_cfg.get("panel_facecolor", "#F8F9FA"))
-    for method in METHOD_ORDER:
+    for method in method_order:
         rows = frame[frame["display_method"].eq(method)].copy()
         rows["confidence_tier"] = pd.Categorical(
             rows["confidence_tier"],
@@ -194,7 +206,7 @@ def _plot_tier_curves(axis: plt.Axes, config: dict) -> None:
         high = rows["bootstrap_ci95_high"].to_numpy(dtype=float)
         color = color_map.get(method, "#333333")
         marker = marker_map.get(method, "o")
-        is_gpt = (method == "GPT-5.4")
+        is_gpt = method.startswith("GPT-")
         axis.fill_between(x, low, high, color=color, alpha=ci_alpha * (0.8 if is_gpt else 1.0), zorder=2)
         axis.plot(
             x,
@@ -254,7 +266,8 @@ def _heatmap(
         finite=(value_column, valid_column, total_column),
         expected_rows=42,
     )
-    if set(frame["display_method"]) != set(METHOD_ORDER):
+    method_order = get_method_order(frame)
+    if set(frame["display_method"]) != set(method_order):
         raise ValueError(f"Figure 6{panel} methods do not match the plotting contract")
     if set(frame["protocol"]) != set(PROTOCOL_ORDER):
         raise ValueError(f"Figure 6{panel} protocols do not match the plotting contract")
@@ -277,17 +290,17 @@ def _heatmap(
 
     values = (
         frame.pivot(index="display_method", columns="protocol", values=value_column)
-        .reindex(index=METHOD_ORDER, columns=PROTOCOL_ORDER)
+        .reindex(index=method_order, columns=PROTOCOL_ORDER)
         .to_numpy(dtype=float)
     )
     valid = (
         frame.pivot(index="display_method", columns="protocol", values=valid_column)
-        .reindex(index=METHOD_ORDER, columns=PROTOCOL_ORDER)
+        .reindex(index=method_order, columns=PROTOCOL_ORDER)
         .to_numpy(dtype=int)
     )
     total = (
         frame.pivot(index="display_method", columns="protocol", values=total_column)
-        .reindex(index=METHOD_ORDER, columns=PROTOCOL_ORDER)
+        .reindex(index=method_order, columns=PROTOCOL_ORDER)
         .to_numpy(dtype=int)
     )
     # Append Overall Protocol Mean column
@@ -337,11 +350,11 @@ def _heatmap(
             )
     axis.set_xticks(range(len(ext_labels)))
     axis.set_xticklabels(ext_labels, rotation=42, ha="right", fontweight="bold")
-    axis.set_yticks(range(len(METHOD_ORDER)))
-    axis.set_yticklabels(METHOD_ORDER, fontweight="bold")
+    axis.set_yticks(range(len(method_order)))
+    axis.set_yticklabels(method_order, fontweight="bold")
     axis.set_title(title, pad=7, fontweight="bold")
     axis.set_xticks(np.arange(-0.5, len(ext_labels), 1), minor=True)
-    axis.set_yticks(np.arange(-0.5, len(METHOD_ORDER), 1), minor=True)
+    axis.set_yticks(np.arange(-0.5, len(method_order), 1), minor=True)
     cell_border_color = hm_cfg.get("cell_border_color", "white")
     cell_border_width = float(hm_cfg.get("cell_border_width", 0.8))
     axis.grid(which="minor", color=cell_border_color, linewidth=cell_border_width)

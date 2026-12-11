@@ -1,5 +1,51 @@
-"""Compatibility imports for the reusable top-level regression module."""
+"""Compatibility imports for the reusable top-level regression package."""
 
-from regression import Fit, cluster_bootstrap, design, fit, shapley, standardize
+from regression import (
+    BootstrapResult,
+    Fit,
+    RelationFit,
+    RelationSpec,
+    ResidualizedFit,
+    ResidualizedSystem,
+    VarianceDecomposition,
+    bootstrap_relation,
+    build_baseline_design,
+    cluster_bootstrap,
+    decompose_variance,
+    design,
+    fit,
+    fit_relation,
+    fit_residualized,
+    normalize_interactions,
+    predict_partial_response,
+    prepare_frame,
+    residualize,
+    resolve_weights,
+    shapley,
+    standardize,
+)
 
-__all__ = ["Fit", "cluster_bootstrap", "design", "fit", "shapley", "standardize"]
+__all__ = [
+    "BootstrapResult",
+    "Fit",
+    "RelationFit",
+    "RelationSpec",
+    "ResidualizedFit",
+    "ResidualizedSystem",
+    "VarianceDecomposition",
+    "bootstrap_relation",
+    "build_baseline_design",
+    "cluster_bootstrap",
+    "decompose_variance",
+    "design",
+    "fit",
+    "fit_relation",
+    "fit_residualized",
+    "normalize_interactions",
+    "predict_partial_response",
+    "prepare_frame",
+    "residualize",
+    "resolve_weights",
+    "shapley",
+    "standardize",
+]

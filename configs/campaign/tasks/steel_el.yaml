@@ -1,0 +1,102 @@
+task_id: Steel-El
+raw_data: datasets/cleaned/steel_clean.csv
+data:
+  id_column: clean_id
+  target: El(%)
+  property_columns: [YS(MPa), UTS(MPa), El(%)]
+  feature_roles:
+    Al(wt%): composition
+    As(wt%): composition
+    B(wt%): composition
+    Bi(wt%): composition
+    C(wt%): composition
+    Ca(wt%): composition
+    Ce(wt%): composition
+    Cl(wt%): composition
+    Co(wt%): composition
+    Cr(wt%): composition
+    Cu(wt%): composition
+    F(wt%): composition
+    Fe(wt%): composition
+    H(wt%): composition
+    La(wt%): composition
+    Mg(wt%): composition
+    Mn(wt%): composition
+    Mo(wt%): composition
+    N(wt%): composition
+    Na(wt%): composition
+    Nb(wt%): composition
+    Ni(wt%): composition
+    O(wt%): composition
+    P(wt%): composition
+    Pb(wt%): composition
+    S(wt%): composition
+    Sb(wt%): composition
+    Si(wt%): composition
+    Sn(wt%): composition
+    Ta(wt%): composition
+    Ti(wt%): composition
+    V(wt%): composition
+    W(wt%): composition
+    Y(wt%): composition
+    Zn(wt%): composition
+    Zr(wt%): composition
+  identity_columns:
+    - Al(wt%)
+    - As(wt%)
+    - B(wt%)
+    - Bi(wt%)
+    - C(wt%)
+    - Ca(wt%)
+    - Ce(wt%)
+    - Cl(wt%)
+    - Co(wt%)
+    - Cr(wt%)
+    - Cu(wt%)
+    - F(wt%)
+    - Fe(wt%)
+    - H(wt%)
+    - La(wt%)
+    - Mg(wt%)
+    - Mn(wt%)
+    - Mo(wt%)
+    - N(wt%)
+    - Na(wt%)
+    - Nb(wt%)
+    - Ni(wt%)
+    - O(wt%)
+    - P(wt%)
+    - Pb(wt%)
+    - S(wt%)
+    - Sb(wt%)
+    - Si(wt%)
+    - Sn(wt%)
+    - Ta(wt%)
+    - Ti(wt%)
+    - V(wt%)
+    - W(wt%)
+    - Y(wt%)
+    - Zn(wt%)
+    - Zr(wt%)
+    - Processing_Description
+  top_fraction: 0.05
+  high_quantile: 0.80
+  clusters: {count: 5, seed: 42, n_init: 10}
+model:
+  name: rf
+  parameters:
+    n_estimators: 100
+    max_depth: 3
+    max_features: sqrt
+    min_samples_split: 3
+    min_samples_leaf: 4
+campaign:
+  batch_size: 5
+  rounds: 15
+  initial_fraction: 0.30
+  pool_budget_fraction: 0.50
+  neighbors: 5
+  coverage_quantile: 0.95
+  exploration_fraction: 0.25
+  kappa: 1.0
+  max_per_cluster: 1
